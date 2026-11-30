@@ -1,5 +1,5 @@
 {
-  "last_update": "29 novembre 2026 à 15h30",
+  "last_update": "30 novembre 2026 à 18h21",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -723,8 +723,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -903,8 +903,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -922,16 +922,66 @@
       "isSas": false,
       "source": "Agence Henry",
       "title": "Appartement 94 m² Saint-Michel avec vue rade et garage",
-      "price": "Prix sur demande",
-      "priceVal": 0,
-      "prixM2": 0,
-      "dvfComparison": null,
+      "price": "281 000 €",
+      "priceVal": 281000,
+      "prixM2": 3003,
+      "dvfComparison": {
+        "prixM2": 3003,
+        "medianM2": 1686,
+        "diffPct": 78,
+        "sampleCount": 240,
+        "scopeLabel": "Saint-Michel",
+        "yearsLabel": "2024–2025",
+        "comparables": [
+          {
+            "date": "2025-07-03",
+            "adresse": "48 BD GAMBETTA",
+            "surface": 92,
+            "prix": 209030,
+            "prixM2": 2272
+          },
+          {
+            "date": "2025-11-27",
+            "adresse": "5 PL DE LA LIBERTE",
+            "surface": 109,
+            "prix": 309964,
+            "prixM2": 2844
+          },
+          {
+            "date": "2025-11-13",
+            "adresse": "18 RUE BRANDA",
+            "surface": 100,
+            "prix": 260000,
+            "prixM2": 2600
+          },
+          {
+            "date": "2025-11-03",
+            "adresse": "13 RUE D ABOVILLE",
+            "surface": 105,
+            "prix": 103000,
+            "prixM2": 982
+          },
+          {
+            "date": "2025-10-28",
+            "adresse": "125 RUE JEAN JAURES",
+            "surface": 90,
+            "prix": 250000,
+            "prixM2": 2778
+          }
+        ]
+      },
       "priceHistory": [
         {
           "date": "14 novembre 2026",
           "dateTs": 1794659252859,
           "price": "Prix sur demande",
           "priceVal": 0
+        },
+        {
+          "date": "30 novembre 2026",
+          "dateTs": 1796059268322,
+          "price": "281 000 €",
+          "priceVal": 281000
         }
       ],
       "score": 6.8,
@@ -946,8 +996,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1501,6 +1551,18 @@
           "dateTs": 1795962641607,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "30 novembre 2026",
+          "dateTs": 1796059273928,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "30 novembre 2026",
+          "dateTs": 1796059277112,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1515,8 +1577,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -1858,8 +1920,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Fenêtres coulissantes Abri de voiture",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
@@ -2925,8 +2987,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3018,8 +3080,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3103,8 +3165,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3913,8 +3975,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-2)",
@@ -4451,8 +4513,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Vidéophone Fenêtre PVC",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "29 novembre 2026 à 15h30",
-      "dateVal": 1795962600000,
+      "dateLast": "30 novembre 2026 à 18h21",
+      "dateVal": 1796059260000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
