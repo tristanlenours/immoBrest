@@ -1,6 +1,6 @@
-﻿# Fetch quotidien de Leboncoin (qui bloque les IP de datacenter), puis mise à jour du site.
+﻿# Fetch quotidien complet en local (Leboncoin, Agence Henry, Barraine, Luxior), puis mise à jour du site.
 # Human est en pause : son site répond 403 aux scrapers, y compris depuis ce PC.
-# Lancé par la tâche planifiée « ImmoBrest - Fetch Leboncoin » (voir install_local_task.ps1).
+# Lancé par l'automatisation quotidienne Antigravity (« Veille quotidienne ImmoBrest »).
 #
 # Usage manuel :
 #   powershell -File scripts\run_local_fetch.ps1            # exécution complète
@@ -76,8 +76,8 @@ try {
     Invoke-Native 'git' @('pull', '--rebase', '--autostash', 'origin', 'main')
   }
 
-  # 3. Fetch Leboncoin (le code de sortie est non nul si une source échoue ; on continue pour mettre le site à jour)
-  $fetchArgs = @('--env-file=.env', '.agents/skills/leboncoin_fetch/scripts/fetch_listings.js', '--sources=leboncoin')
+  # 3. Fetch complet (le code de sortie est non nul si une source échoue ; on continue pour mettre le site à jour)
+  $fetchArgs = @('--env-file=.env', '.agents/skills/leboncoin_fetch/scripts/fetch_listings.js', '--sources=leboncoin,henry,barraine,luxior')
   if ($DryRun) { $fetchArgs += '--dry-run' }
   & node @fetchArgs 2>&1 | Out-Host
   if ($LASTEXITCODE -ne 0) {

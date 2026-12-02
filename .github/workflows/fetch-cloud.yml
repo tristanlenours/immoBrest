@@ -1,13 +1,9 @@
 name: Fetch cloud sources
 
-# Sources interrogeables depuis le cloud (Henry, Barraine, Luxior).
-# Leboncoin et Human restent sur le PC (tâche planifiée Windows) : ils bloquent les IP de datacenter
-# (Human renvoie 403 sur ses fiches depuis GitHub Actions).
+# Exécution manuelle uniquement : la veille quotidienne (Leboncoin, Henry, Barraine, Luxior)
+# tourne désormais entièrement en local via l'automatisation Antigravity sur le PC RAFIKII.
 
 on:
-  schedule:
-    # Tous les jours à 05:30 UTC (06:30 ou 07:30 en France selon la saison)
-    - cron: '30 5 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

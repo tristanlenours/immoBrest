@@ -50,7 +50,7 @@ outline: deep
 
 ---
 
-## 📊 Positionnement Marché vs Ventes Réelles (DVF 2024–2025)
+## 📊 Positionnement Marché vs Ventes Réelles (DVF 2025–2026)
 
 <div class="dvf-comp-panel">
   <div class="dvf-comp-metrics">
@@ -60,12 +60,12 @@ outline: deep
     </div>
     <div class="dvf-metric">
       <span class="dvf-metric-label">Médiane DVF (Liberté)</span>
-      <span class="dvf-metric-val">1 778 €/m²</span>
-      <span class="dvf-metric-sub">sur 165 ventes (appartements)</span>
+      <span class="dvf-metric-val">2 477 €/m²</span>
+      <span class="dvf-metric-sub">sur 131 ventes (appartements)</span>
     </div>
     <div class="dvf-metric">
       <span class="dvf-metric-label">Écart vs Notaires</span>
-      <span class="dvf-badge dvf-high">+72% (Au-dessus de la médiane notariale)</span>
+      <span class="dvf-badge dvf-high">+23% (Au-dessus de la médiane notariale)</span>
     </div>
   </div>
   
@@ -74,11 +74,11 @@ outline: deep
     <div class="price-history-wrap">
       <table class="price-history-table">
         <thead><tr><th>Date</th><th>Adresse</th><th>Surface</th><th>Prix net vendeur</th><th>Prix/m²</th></tr></thead>
-        <tbody><tr><td>24/11/2025</td><td>2 RUE ALAIN FOURNIER</td><td>137 m²</td><td><strong>125 000 €</strong></td><td>915 €/m²</td></tr>
-<tr><td>30/10/2025</td><td>14 RUE BRANDA</td><td>123 m²</td><td><strong>177 000 €</strong></td><td>1 444 €/m²</td></tr>
-<tr><td>02/10/2025</td><td>4 RUE MOSTAGANEM</td><td>134 m²</td><td><strong>133 500 €</strong></td><td>998 €/m²</td></tr>
-<tr><td>24/09/2025</td><td>24 RUE BRANDA</td><td>117 m²</td><td><strong>160 000 €</strong></td><td>1 365 €/m²</td></tr>
-<tr><td>14/08/2025</td><td>26 RUE ALGESIRAS</td><td>122 m²</td><td><strong>365 000 €</strong></td><td>2 984 €/m²</td></tr>
+        <tbody><tr><td>28/05/2026</td><td>11 RUE FELIX LE DANTEC</td><td>114 m²</td><td><strong>296 800 €</strong></td><td>2 604 €/m²</td></tr>
+<tr><td>10/04/2026</td><td>5 RUE DE LA 2EME DB</td><td>138 m²</td><td><strong>330 000 €</strong></td><td>2 386 €/m²</td></tr>
+<tr><td>08/04/2026</td><td>2 RUE BRANDA</td><td>107 m²</td><td><strong>310 000 €</strong></td><td>2 885 €/m²</td></tr>
+<tr><td>20/02/2026</td><td>14 RUE BRANDA</td><td>115 m²</td><td><strong>340 000 €</strong></td><td>2 954 €/m²</td></tr>
+<tr><td>29/01/2026</td><td>46 RUE DU CHATEAU</td><td>117 m²</td><td><strong>275 000 €</strong></td><td>2 350 €/m²</td></tr>
 </tbody>
       </table>
     </div>

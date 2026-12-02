@@ -627,19 +627,19 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
   let detailOpened = 0;
   let filteredFromCache = 0;
   let targets = await waitForPort(9222);
-  // Seul un onglet de recherche convient : une fiche ouverte à la main ne donne aucun résultat.
-  let target = targets.find(t => t.type === 'page' && /leboncoin\.fr\/(my-searches|recherches?\b)/.test(t.url));
+  // Seul un onglet de recherche ou d'accueil convient : une fiche ouverte à la main ne donne aucun résultat.
+  let target = targets.find(t => t.type === 'page' && /leboncoin\.fr\/(my-searches|recherches?\b|$)/.test(t.url));
 
   if (!target) {
-    console.log('No active Leboncoin tab found. Opening a new one at saved searches...');
-    const res = await fetch('http://127.0.0.1:9222/json/new?https://www.leboncoin.fr/my-searches', { method: 'PUT' });
+    console.log('No active Leboncoin tab found. Opening a new one at leboncoin.fr...');
+    const res = await fetch('http://127.0.0.1:9222/json/new?https://www.leboncoin.fr/', { method: 'PUT' });
     target = await res.json();
     console.log('Waiting 10 seconds for Cloudflare bypass...');
     await sleep(10000);
     
     // Refresh targets
     targets = await waitForPort(9222);
-    target = targets.find(t => t.type === 'page' && (t.url.includes('leboncoin.fr/my-searches') || t.url.includes('leboncoin.fr/recherche'))) || target;
+    target = targets.find(t => t.type === 'page' && t.url.includes('leboncoin.fr') && !t.url.includes('/ad/')) || target;
   }
   
   console.log('Connecting to Leboncoin tab WebSocket...');
