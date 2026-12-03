@@ -1,5 +1,5 @@
 {
-  "last_update": "2 décembre 2026 à 23h32",
+  "last_update": "3 décembre 2026 à 10h08",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "2 décembre 2026 à 01h13",
-      "dateVal": 1796170380000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -723,8 +723,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "2 décembre 2026 à 01h13",
-      "dateVal": 1796170380000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -903,8 +903,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "2 décembre 2026 à 01h13",
-      "dateVal": 1796170380000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -996,8 +996,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "2 décembre 2026 à 01h13",
-      "dateVal": 1796170380000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1194,13 +1194,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 138 m² Triangle d'Or avec parking",
-      "price": "331 500 €",
-      "priceVal": 331500,
-      "prixM2": 2402,
+      "price": "327 000 €",
+      "priceVal": 327000,
+      "prixM2": 2370,
       "dvfComparison": {
-        "prixM2": 2402,
+        "prixM2": 2370,
         "medianM2": 2763,
-        "diffPct": -13,
+        "diffPct": -14,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -1254,11 +1254,17 @@
           "dateTs": 1793787539276,
           "price": "331 500 €",
           "priceVal": 331500
+        },
+        {
+          "date": "3 décembre 2026",
+          "dateTs": 1796288914205,
+          "price": "327 000 €",
+          "priceVal": 327000
         }
       ],
       "score": 5.3,
       "status": "Actif",
-      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "location": "Brest 29200 Saint-Michel",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3288105575",
@@ -1268,8 +1274,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1287,13 +1293,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 119 m² Triangle d'Or, seul à l'étage",
-      "price": "309 900 €",
-      "priceVal": 309900,
-      "prixM2": 2604,
+      "price": "336 900 €",
+      "priceVal": 336900,
+      "prixM2": 2832,
       "dvfComparison": {
-        "prixM2": 2604,
+        "prixM2": 2832,
         "medianM2": 2763,
-        "diffPct": -6,
+        "diffPct": 2,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -1581,31 +1587,36 @@
           "dateTs": 1796250763213,
           "price": "309 900 €",
           "priceVal": 309900
+        },
+        {
+          "date": "3 décembre 2026",
+          "dateTs": 1796288914963,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
-      "score": 6.1,
+      "score": 7.6,
       "status": "Actif",
-      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "location": "Brest - BRANDA",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3167557505",
       "type": "Appartement",
-      "surface": "119 m²",
-      "surfaceVal": 119,
+      "surface": "118.95 m²",
+      "surfaceVal": 118.95,
       "pieces": "5 pièces",
-      "prestations": "Chambres: 3 ch.",
+      "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
-        "Pas de terrasse/jardin (-1.5)",
         "Pas de parking/garage (-1.13)",
         "Malus état (à rafraîchir) (-0.5)",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
-      "description": "Appartement 5 pièces 119 m²\n\nEt si vous profitiez d'un appartement lumineux, au coeur de la ville, avec une vue dégagée et une vraie sensation d'espace ?\n\nSitué en hyper-centre, dans le secteur recherché Quartz / Branda, cet appartement de type 5 prend place au 4? étage avec ascenseur d'une petite copropriété bien entretenue. Seul sur son palier, il offre un cadre de vie calme et privilégié.\n\nDès l'entrée, vous découvrez un vaste salon-séjour d'environ 40 m², baigné de lumière grâce à son exposition sud-ouest, idéal pour profiter de fins de journée ensoleillées. La cuisine indépendante permet une organisation fonctionnelle et peut facilement être repensée selon vos envies.\n\nL'espace nuit se compose de deux chambres avec salle d'eau à proximité, ainsi que d'un espace parental distinct comprenant une chambre, sa salle d'eau attenante et des WC, offrant confort et intimité.\n\nL'appartement bénéficie d'une belle vue dégagée, renforçant la sensation de volume et de luminosité.\n\nDes travaux de rafraîchissement sont à prévoir, laissant entrevoir un fort potentiel de valorisation pour créer un bien à votre image.\n\nChauffage individuel électrique.\n\n? Une opportunité rare en hyper-centre, idéale pour une résidence principale de qualité ou un projet patrimonial.\n\nContactez-nous pour plus d'informations ou organiser une visite.\n\nSurface : 119 m²\n\nA propos de la copropriété :\nPas de procédure en cours\nStatut provisoire du syndicat : Pas de procédure en cours\nNombre de lots : 24\nDate de réalisation du diagnostic énergétique : 09/10/2025\n\nConsommation énergie primaire : 178 kWh/m²/an\nConsommation énergie finale : 77 kWh/m²/an\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 650 € et 2 250 € sur les années 2021, 2022 et 2023 (abonnements compris).\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
+      "description": "BREST – BRANDA. Réf : SI00487-PDM Situé dans secteur Branda, à proximité immédiate de la gare de Brest (29200), venez découvrir cet appartement T5 de 118,95 m² habitables situé au quatrième étage d'une résidence avec ascenseur des années 1990. Seul sur pallier, il se compose d'une large entrée avec rangement, salon-séjour de 38,90 m² baigné de lumière et cuisine attenante de 13,40 m². Côté nuit, 3 chambres allants de 13,70 à 17 m² dont 2 avec balcons, 2 salle d'eaux dont une avec WC, WC indépendants. Les menuiseries sont en aluminium double vitrage et le chauffage est individuel électrique. Sur le plan énergétique, l'appartement présente une consommation énergétique de 147,4 kWh/m²/an, correspondant à une classe énergétique C. Les émissions de gaz à effet de serre sont classées A, avec une valeur de 5 kg CO?/m²/an. Idéalement situé, cet appartement se trouve à seulement 3 minutes à pied de l'arrêt de tramway 'Liberté' et à moins d'un km des commerces. Les écoles sont accessibles en 5 minutes, et vous trouverez également plusieurs restaurants et boulangeries à proximité. Ne manquez pas cette opportunité rare sur le marché ! Contactez Barraine IMMO – Brest pour plus d'informations. (5.28 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 14 lots – dont 14 lots habitation. (Pas de procédure en cours). Charges annuelles : 2399.76 euros. Risque sismique ou radon Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques . * 336 900 € honoraires inclus dont à la charge de l'acquéreur : 16 900 € - Prix hors honoraires : 320 000 €."
     },
     {
       "folder": "leboncoin_3119799071",
@@ -1681,8 +1692,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1928,7 +1939,7 @@
           "priceVal": 319900
         }
       ],
-      "score": 6.3,
+      "score": 7,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest",
       "quartier": "Saint-Martin",
@@ -1940,16 +1951,15 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Fenêtres coulissantes Abri de voiture",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
-        "Pas d'ascenseur (-0.75)",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
-      "description": "Appartement 5 pièces 122 m²\n\nBREST, secteur St MARTIN - JEAN JAURES, dans une petite rue au calme, seul à l'étage, cet appartement de 122 m2 en dalle béton, se compose d'une belle pièce de vie bien orientée avec un accès à une terrasse pour profiter pleinement des belles journées, 3 chambres, une cuisine équipée et aménagée, une salle de bains, une buanderie, une seconde de terrasse à l'arrière , menuiseries en pvc , chauffage individuel au gaz, son plus : un garage au pied de l'immeuble, faible…\n\nVoir plus\nPasser la liste des médias\nListe des médias\nPhotos (10)\nLes informations clés\n\nType de bien\n\nAppartement\n\nSurface habitable\n\n122 m²\n\nNombre de pièces\n\n5\n\nNombre de chambres\n\n3 ch.\n\nNombre de salles de bain\n\n1\n\nNombre de salles d'eau\n\n0\n\nCaractéristiques\n\nCuisine séparée, Plusieurs toilettes\n\nType de chauffage\n\nIndividuel\n\nVoir les 7 critères supplémentaires\nDiagnostics\n\nClasse énergie\n\nA\nB\nC\nD\nE\nF\nG\n\nGES\n\nA\nB\nC\nD\nE\nF\nG"
+      "description": "Appartement 5 pièces 116 m²\n\nRéférence : SI00707-WS.\n\nPrenez de la hauteur et redécouvrez Brest sous un autre angle !\n\nBarraine Immo vous propose de découvrir ce spacieux appartement de 115,61 m², situé au 6ème étage d'un immeuble des années 50 avec ascenseur, dans le quartier prisé de Branda, à deux pas de la place de la Liberté.\n\nDès l'entrée, vous apprécierez les volumes généreux de cet appartement et sa luminosité naturelle.\n\nVéritable pièce maîtresse du bien, le salon-séjour de plus de 38 m², exposé sud-est et largement ouvert sur l'extérieur, bénéficie d'un balcon offrant une superbe vue dégagée sur la ville et la rade de Brest.\n\nLa cuisine, indépendante, aménagée et équipée, dispose d'un accès à un autre balcon fermé et filant.\n\nL'espace nuit se compose de trois chambres confortables, d'un bureau idéal pour le télétravail, de deux salles d'eau et deux WC.\n\nUn garage rue des onze martyrs ainsi deux caves viennent compléter l'ensemble.\n\nSi l'appartement offre aujourd'hui un état convenable, quelques aménagements décoratifs vous permettront de le moderniser selon vos envies et d'en révéler tout le potentiel.\n\nÀ seulement quelques pas des commerces, des restaurants, des écoles et des transports en commun, cet appartement vous permettra de profiter pleinement de la vie brestoise, sans dépendre de votre voiture.\n\nUne belle opportunité pour les amateurs de grands volumes, de lumière et de vie citadine, avec la rade de Brest pour horizon.\n\nÀ découvrir avec votre agence Barraine Immo Brest Siam.\n\nPrix : 323 300 € honoraires d'agence inclus, dont 6 % TTC à la charge de l'acquéreur, soit 305 000 € net vendeur.\n\nCopropriété comprenant 18 lots d'habitation.\nCharges courantes : 1 660,56 € par an.\nTaxe foncière : 1 235 €.\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site www.georisques.gouv.fr.\n\nSurface : 116 m²\n\nA propos de la copropriété :\nPas de procédure en cours\nStatut provisoire du syndicat : Pas de procédure en cours\nNombre de lots : 27\nDate de réalisation du diagnostic énergétique : 20/11/2026\n\nConsommation énergie primaire : 194 kWh/m²/an\nConsommation énergie finale : 177 kWh/m²/an\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
     },
     {
       "folder": "leboncoin_3172038629",
@@ -2031,8 +2041,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -2133,24 +2143,38 @@
       "ref": "A20261101-10",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 103 m² Triangle d'Or avec vue rade",
-      "price": "330 000 €",
-      "priceVal": 330000,
-      "prixM2": 3204,
+      "title": "Appartement 97 m² Triangle d'Or avec vue rade",
+      "price": "395 200 €",
+      "priceVal": 395200,
+      "prixM2": 4074,
       "dvfComparison": {
-        "prixM2": 3204,
+        "prixM2": 4074,
         "medianM2": 2763,
-        "diffPct": 16,
+        "diffPct": 47,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
         "comparables": [
+          {
+            "date": "2026-06-12",
+            "adresse": "15 RUE KERABECAM",
+            "surface": 84,
+            "prix": 206850,
+            "prixM2": 2469
+          },
           {
             "date": "2026-06-04",
             "adresse": "26 RUE D AIGUILLON",
             "surface": 101,
             "prix": 128990,
             "prixM2": 1277
+          },
+          {
+            "date": "2026-05-21",
+            "adresse": "2 RUE LOUIS PASTEUR",
+            "surface": 84,
+            "prix": 200000,
+            "prixM2": 2381
           },
           {
             "date": "2026-05-20",
@@ -2165,20 +2189,6 @@
             "surface": 110,
             "prix": 256000,
             "prixM2": 2327
-          },
-          {
-            "date": "2026-05-04",
-            "adresse": "63 RUE DE LYON",
-            "surface": 99,
-            "prix": 370000,
-            "prixM2": 3737
-          },
-          {
-            "date": "2026-04-28",
-            "adresse": "41 RUE DU CHATEAU",
-            "surface": 98,
-            "prix": 320700,
-            "prixM2": 3272
           }
         ]
       },
@@ -2200,32 +2210,36 @@
           "dateTs": 1794767437504,
           "price": "330 000 €",
           "priceVal": 330000
+        },
+        {
+          "date": "3 décembre 2026",
+          "dateTs": 1796288914398,
+          "price": "395 200 €",
+          "priceVal": 395200
         }
       ],
-      "score": 5.6,
+      "score": 6.3,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3184384560",
       "type": "Appartement",
-      "surface": "103 m²",
-      "surfaceVal": 103,
-      "pieces": "5 pièces",
-      "prestations": "Chambres: 3 ch.",
+      "surface": "97 m²",
+      "surfaceVal": 97,
+      "pieces": "4 pièces",
+      "prestations": "Chambres: 2 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
-        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
-        "Pas d'ascenseur (-0.75)",
-        "Pas de parking/garage (-1.13)",
+        "Malus chambres (4 pièces, 2 chambres) (-2.0)",
         "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
-      "description": "Dpt Finistère (29), à vendre BREST Triangle D'Or  Appartement T5 103m²\n\nBREST – HYPER CENTRE SIAM – TRIANGLE D'OR – RUE DE CHÂTEAU\n\nAPPARTEMENT T5 DE CARACTÈRE – 103 m² .\n\nIdéalement situé en plein cœur du très recherché Triangle d'Or, à deux pas des commerces, restaurants et avec un accès direct au port du Château, découvrez ce superbe appartement de caractère de 103 m².\n\nDès l'entrée, vous serez séduit par ses volumes généreux et son charme authentique. L'appartement s'articule autour d'un vaste séjour salon salle à manger de 40 m², baigné de lumière, idéal pour recevoir.\n\nUne cuisine séparée, entièrement équipée, complète cet espace de vie.\n\nCôté nuit, vous disposerez de 3 belles chambres, d'une salle d'eau ainsi que de nombreux rangements.\n\nEn complément, une chambre de bonne avec vue sur la rade offre un espace idéal pour une chambre d'adolescent, un bureau ou une chambre d'amis.\n\nLe bien bénéficie de prestations de qualité : parquet, cheminées, hauteur sous plafond, apportant tout le cachet de l'ancien dans un emplacement d'exception.\n\nUne cave vient compléter ce bien.\n\nLes + :\n\nEmplacement premium en hyper centre\nCharme de l'ancien (parquet, cheminées)\nBeaux volumes\nChambre avec vue rade\nProximité immédiate commerces & port.\n\nA  VOIR RAPIDEMENT  !!!!!\n\nUn bien rare sur le secteur.\n\nÀ visiter sans tarder ! Nombre de lots de la copropriété : 5, Montant moyen annuel de la quote-part de charges (budget prévisionnel) : 1512€ soit 126€ par mois. Les honoraires d'agence sont à la charge de l'acquéreur, soit 4,76% TTC du prix hors honoraires.\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www. georisques. gouv. fr.\n\nRéseau Immobilier CAPIFRANCE - Votre agent commercial (RSAC N°511 367 005 - Greffe de BREST) Gaetan ANNE Entrepreneur Individuel [Coordonnées masquées] - Réf.951759\nRéférence annonce : 340938780696\nDate de réalisation du diagnostic : 29/04/2026\nPrix hors honoraires : 315 000 €\n\nA propos de la copropriété :\nNombre de lots : 5\nCharges prévisionnelles annuelles : 1512 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 200 € et 1 670 € sur les années 2021, 2022 et 2023 (abonnements compris)."
+      "description": "Idéalement situé sur la très prisée Place Wilson, au coeur du Triangle d&rsquo;Or de Brest, cet élégant appartement d&rsquo;environ 97 m² occupe à lui seul le 4ème et dernier étage d&rsquo;une petite copropriété. Accessible directement par un ascenseur privatif, il offre un confort de vie rare, alliant intimité, luminosité et prestations de qualité. Dès l&rsquo;entrée, les beaux volumes, le parquet massif et la lumière traversante séduisent immédiatement. L&rsquo;appartement comprend : Une grande pièce de vie baignée de lumière bénéficiant d&rsquo;une vue dégagée sur la Place Wilson. Une grande cuisine indépendante entièrement aménagée et équipée, prolongée par une arrière-cuisine. Deux belles chambres avec parquet dont une avec placard. Une salle de bains. Un WC indépendant. Traversant, il offre également, depuis une chambre et depuis la cuisine une agréable vue sur la mer, renforçant le caractère privilégié de cette adresse. Les prestations sont complétées par : Cave accessible par ascenseur. Petite copropriété bien entretenue. Possibilité d&rsquo;acquérir un garage privatif situé à quelques pas de l&rsquo;immeuble. A deux pas des commerces, des écoles, des restaurants et du cours Dajot, cet appartement conjugue parfaitement élégance, emplacement et qualité de vie.REFERENCE LUXIOR 26609JM (4.00 % honoraires TTC à la charge de l&rsquo;acquéreur.) Copropriété de 12 lots &#8211; dont 5 lots habitation. (Pas de procédure en cours).Charges annuelles : 2305 euros."
     },
     {
       "folder": "leboncoin_3188337958",
@@ -2478,8 +2492,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
@@ -2674,8 +2688,8 @@
       "pieces": "6 pièces",
       "prestations": "Ascenseur, parkings privatifs souterrains, cave",
       "dateFirst": "18 juillet 2026 à 21h15",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3007,8 +3021,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -3185,8 +3199,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
@@ -3473,8 +3487,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 2 ch.",
       "dateFirst": "23 septembre 2026 à 21h00",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -3559,8 +3573,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -3994,8 +4008,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.5)",
@@ -4257,8 +4271,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4360,14 +4374,14 @@
       "ref": "M20261029-4",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Maison 103 m² Saint-Michel avec jardin et terrasse",
-      "price": "359 900 €",
-      "priceVal": 359900,
-      "prixM2": 3494,
+      "title": "Maison 105 m² Saint-Michel avec jardin et terrasse",
+      "price": "358 000 €",
+      "priceVal": 358000,
+      "prixM2": 3410,
       "dvfComparison": {
-        "prixM2": 3494,
+        "prixM2": 3410,
         "medianM2": 2633,
-        "diffPct": 33,
+        "diffPct": 30,
         "sampleCount": 11,
         "scopeLabel": "Saint-Michel",
         "yearsLabel": "2025–2026",
@@ -4387,6 +4401,13 @@
             "prixM2": 2633
           },
           {
+            "date": "2025-10-23",
+            "adresse": "36 RUE YVES COLLET",
+            "surface": 130,
+            "prix": 355000,
+            "prixM2": 2731
+          },
+          {
             "date": "2025-03-21",
             "adresse": "11 RUE MARIE LENERU",
             "surface": 91,
@@ -4399,13 +4420,6 @@
             "surface": 94,
             "prix": 243000,
             "prixM2": 2585
-          },
-          {
-            "date": "2025-10-23",
-            "adresse": "36 RUE YVES COLLET",
-            "surface": 130,
-            "prix": 355000,
-            "prixM2": 2731
           }
         ]
       },
@@ -4523,29 +4537,35 @@
           "dateTs": 1796250762520,
           "price": "359 900 €",
           "priceVal": 359900
+        },
+        {
+          "date": "3 décembre 2026",
+          "dateTs": 1796288909509,
+          "price": "358 000 €",
+          "priceVal": 358000
         }
       ],
       "score": 6.9,
       "status": "Actif",
-      "location": "Brest 29200 Saint-Michel",
+      "location": "Brest",
       "quartier": "Saint-Michel",
       "tier": 2,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3289666199",
       "type": "Maison",
-      "surface": "103 m²",
-      "surfaceVal": 103,
+      "surface": "105 m²",
+      "surfaceVal": 105,
       "pieces": "5 pièces",
-      "prestations": "Chambres: 3 ch.",
+      "prestations": "Double vitrage Vidéophone Fenêtre PVC",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
-      "description": "Maison T5 des années 30\n\nSituée entre St-Michel et le Pilier Rouge, cette maison T5  de 1932 est en bon état d'usage. Elevée sur cave, son rez-de-chaussée se compose d'un salon-séjour bénéficiant d'une double exposition, d'une cuisine aménagée -équipée avec coin repas, et d'une véranda. au 1er étage, le palier dessert deux chambres de belle taille ainsi qu'une salle d'eau avec wc. Enfin, au 2ème étage, vous disposerez d'une grande chambre et d'un bureau/dressing. Jardin arboré avec terrasse sur l'arrière (4.32 % honoraires TTC à la charge de l'acquéreur.)\nRéférence annonce : 5672\nDate de réalisation du diagnostic : 15/07/2026\nLe prix indiqué comprend les honoraires à la charge de l'acquéreur : 4,32% TTC du prix du bien hors honoraires\nPrix hors honoraires : 345 000 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 2 060 € et 2 800 € sur les années 2021, 2022 et 2023 (abonnements compris)."
+      "description": "EXCLUSIVITÉ, BREST, PILIER ROUGE, proche du centre ville, le charme de l'ancien associé au contemporain pour cette maison de 1930 en parfait état. Elle se compose au rez de chaussée d'une cuisine contemporaine équipée et aménagée ouverte sur le coin repas, d'un salon avec sa bibliothèque sur mesure, d'une véranda, à l'étage vous profiterez de deux chambres et d'une salle d'eau, d'un WC et au dernier étage se trouvent une grande chambre ainsi qu'un bureau ou dressing. Pour plus de rangements vous bénéficierez d'une grande cave. chaudière gaz de 2025.Joli jardin arboré et clos de murs proche du centre ville, collèges , lycées et transports en communs RARE SUR LE SECTEUR ."
     },
     {
       "folder": "leboncoin_3301219475",
@@ -4627,8 +4647,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "8 novembre 2026 à 18h06",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4797,8 +4817,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "14 novembre 2026 à 10h24",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4883,8 +4903,8 @@
       "pieces": "7 pièces",
       "prestations": "Chambres: 5 ch.",
       "dateFirst": "2 décembre 2026 à 23h32",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Malus surface (> 130m²) (-1.0)",
@@ -4968,8 +4988,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "2 décembre 2026 à 23h32",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "3 décembre 2026 à 10h08",
+      "dateVal": 1796288880000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
         "Pas d'ascenseur (-1.5)",
