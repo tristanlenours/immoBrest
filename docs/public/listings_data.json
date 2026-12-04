@@ -1607,7 +1607,7 @@
           "priceVal": 336900
         }
       ],
-      "score": 8.1,
+      "score": 7.9,
       "status": "Actif",
       "location": "Brest - BRANDA",
       "quartier": "Triangle d'Or",
@@ -1622,7 +1622,7 @@
       "dateLast": "4 décembre 2026 à 10h17",
       "dateVal": 1796375820000,
       "maluses": [
-        "Pas dernier étage (-0.75)",
+        "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
       ],
