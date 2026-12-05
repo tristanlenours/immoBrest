@@ -1,5 +1,5 @@
 {
-  "last_update": "4 décembre 2026 à 10h17",
+  "last_update": "5 décembre 2026 à 10h24",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -723,8 +723,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h23",
+      "dateVal": 1796462580000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -903,8 +903,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h23",
+      "dateVal": 1796462580000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -996,8 +996,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h23",
+      "dateVal": 1796462580000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1274,8 +1274,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1605,6 +1605,18 @@
           "dateTs": 1796375832957,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "5 décembre 2026",
+          "dateTs": 1796462637211,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "5 décembre 2026",
+          "dateTs": 1796462642144,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1619,8 +1631,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -1962,8 +1974,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Fenêtres coulissantes Abri de voiture",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -2054,8 +2066,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -2249,8 +2261,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas de terrasse/jardin (-1.5)",
         "Pas de parking/garage (-1.5)",
@@ -2417,8 +2429,8 @@
       "pieces": "6 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 21h46",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2510,8 +2522,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
@@ -2620,8 +2632,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "4 novembre 2026 à 11h18",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2706,8 +2718,8 @@
       "pieces": "6 pièces",
       "prestations": "Ascenseur, parkings privatifs souterrains, cave",
       "dateFirst": "18 juillet 2026 à 21h15",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3039,8 +3051,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -3217,8 +3229,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
@@ -3591,8 +3603,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -4026,8 +4038,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.5)",
@@ -4289,8 +4301,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4575,8 +4587,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Vidéophone Fenêtre PVC",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h23",
+      "dateVal": 1796462580000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
@@ -4591,15 +4603,15 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 119 m² Gare avec vue mer",
-      "price": "346 500 €",
-      "priceVal": 346500,
-      "prixM2": 2912,
+      "price": "336 000 €",
+      "priceVal": 336000,
+      "prixM2": 2824,
       "dvfComparison": {
-        "prixM2": 2912,
-        "medianM2": 2542,
-        "diffPct": 15,
-        "sampleCount": 114,
-        "scopeLabel": "Gare",
+        "prixM2": 2824,
+        "medianM2": 2763,
+        "diffPct": 2,
+        "sampleCount": 182,
+        "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
         "comparables": [
           {
@@ -4617,25 +4629,25 @@
             "prixM2": 2350
           },
           {
-            "date": "2025-04-29",
-            "adresse": "7 RUE COMTESSE CARBONNIERES",
-            "surface": 110,
-            "prix": 305000,
-            "prixM2": 2773
+            "date": "2026-06-04",
+            "adresse": "26 RUE D AIGUILLON",
+            "surface": 101,
+            "prix": 128990,
+            "prixM2": 1277
           },
           {
-            "date": "2025-04-18",
-            "adresse": "47 RUE VICTOR HUGO",
-            "surface": 118,
-            "prix": 315000,
-            "prixM2": 2670
-          },
-          {
-            "date": "2026-05-06",
-            "adresse": "47 RUE VICTOR HUGO",
-            "surface": 92,
+            "date": "2026-05-20",
+            "adresse": "5 RUE BENJAMIN DELESSERT",
+            "surface": 100,
             "prix": 300000,
-            "prixM2": 3257
+            "prixM2": 2990
+          },
+          {
+            "date": "2026-05-07",
+            "adresse": "5 RUE JEAN MACE",
+            "surface": 110,
+            "prix": 256000,
+            "prixM2": 2327
           }
         ]
       },
@@ -4651,12 +4663,18 @@
           "dateTs": 1794389678579,
           "price": "346 500 €",
           "priceVal": 346500
+        },
+        {
+          "date": "5 décembre 2026",
+          "dateTs": 1796462641430,
+          "price": "336 000 €",
+          "priceVal": 336000
         }
       ],
       "score": 7.9,
       "status": "Actif",
-      "location": "Brest 29200 Centre-ville - Port",
-      "quartier": "Gare",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3301219475",
       "type": "Appartement",
@@ -4665,8 +4683,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "8 novembre 2026 à 18h06",
-      "dateLast": "3 décembre 2026 à 10h08",
-      "dateVal": 1796288880000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -5006,8 +5024,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "2 décembre 2026 à 23h32",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "5 décembre 2026 à 10h24",
+      "dateVal": 1796462640000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
         "Pas d'ascenseur (-1.5)",
@@ -5104,5 +5122,89 @@
       "description": "Nouveauté Luxior. En plein coeur de Brest, à deux pas de la place de la Liberté, découvrez ce superbe appartement de 126 m² entièrement rénové, situé au 4e étage avec ascenseur et seul sur son palier. Dès l'entrée, il séduit par ses volumes remarquables, sa luminosité et la qualité de ses prestations. La pièce maîtresse : près de 58 m² de pièce de vie, avec une cuisine ouverte entièrement équipée et parfaitement intégrée à l'ensemble. Un espace généreux et chaleureux, prolongé par une arrière-cuisine et une buanderie. La partie nuit offre trois belles chambres, de nombreux rangements et menuiseries sur mesure, ainsi qu'une salle de bains avec baignoire et douche. Décoration aboutie, belles finitions, double vitrage, dalle béton, cave : un appartement clé en main où chaque détail a été pensé pour conjuguer esthétique, confort et fonctionnalité. Un bien rare en centre-ville, aussi agréable à vivre qu'à regarder. REFERENCE LUXIOR IMMOBILIER 26657BH (4.05 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 6 lots – dont 5 lots habitation. (Pas de procédure en cours).Charges annuelles : 1800 euros."
     }
   ],
-  "sas_listings": []
+  "sas_listings": [
+    {
+      "folder": "henry_87676837",
+      "ref": "M20261205",
+      "isSas": true,
+      "source": "Agence Henry",
+      "title": "Maison 130 m² Guelmeur avec jardin et garage",
+      "price": "429 500 €",
+      "priceVal": 429500,
+      "prixM2": 3304,
+      "dvfComparison": {
+        "prixM2": 3304,
+        "medianM2": 2883,
+        "diffPct": 15,
+        "sampleCount": 59,
+        "scopeLabel": "Guelmeur",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2026-06-11",
+            "adresse": "1 RUE ALBERT DE MUN",
+            "surface": 141,
+            "prix": 457750,
+            "prixM2": 3246
+          },
+          {
+            "date": "2026-04-30",
+            "adresse": "35 RUE DE VERDUN",
+            "surface": 134,
+            "prix": 310000,
+            "prixM2": 2313
+          },
+          {
+            "date": "2026-03-19",
+            "adresse": "13 RUE DU GUELMEUR",
+            "surface": 120,
+            "prix": 513000,
+            "prixM2": 4275
+          },
+          {
+            "date": "2026-01-09",
+            "adresse": "15 RUE LITTRE",
+            "surface": 120,
+            "prix": 439500,
+            "prixM2": 3663
+          },
+          {
+            "date": "2025-10-20",
+            "adresse": "9 RUE GEORGES CUVIER",
+            "surface": 127,
+            "prix": 387110,
+            "prixM2": 3048
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "5 décembre 2026",
+          "dateTs": 1796462632653,
+          "price": "429 500 €",
+          "priceVal": 429500
+        }
+      ],
+      "score": 6.4,
+      "status": "Sas d'attente",
+      "location": "Brest",
+      "quartier": "Guelmeur",
+      "tier": 3,
+      "url": "https://agence-henry.com/fr/propriete/vente+maison+brest+brest-le-guelmeur-maison-familiale+87676837",
+      "type": "Maison",
+      "surface": "130 m²",
+      "surfaceVal": 130,
+      "pieces": "5 pièces",
+      "prestations": "Cheminée Double vitrage Fenêtre PVC Internet Ventilation simple flux Volets roulants électriques Fibre optique",
+      "dateFirst": "5 décembre 2026 à 10h23",
+      "dateLast": "5 décembre 2026 à 10h23",
+      "dateVal": 1796462580000,
+      "maluses": [
+        "Localisation : -4.0 Tiers 3",
+        "Bonus qualité : beaux volumes, baignée de lumière (+0.4)"
+      ],
+      "hasScreenshot": true,
+      "description": "BREST – LE GUELMEUR | MAISON FAMILIALE AVEC EXTENSION Située dans le quartier prisé du Guelmeur à Brest, cette maison familiale offre de beaux volumes et une organisation idéale pour la vie de famille. Dès l’entrée, vous découvrirez un bel espace de vie baigné de lumière grâce à son exposition plein sud. Dans son prolongement, la cuisine communique directement avec une belle extension réalisée en 2022, accueillant un espace salle à manger et un salon ouvert sur le jardin. Un véritable atout pour profiter de cet espace en toute saison ! Ce niveau dispose également d’un WC indépendant et d’un espace bureau avec placard aménagé. À l’étage, vous trouverez trois chambres, une salle de bains ainsi qu’un WC indépendant. Le rez-de-chaussée complète l’ensemble avec une quatrième chambre, une salle d’eau, un espace buanderie et un garage avec espace de rangement. Les atouts de cette maison : - Un emplacement recherché dans le quartier du Guelmeur - Une belle luminosité grâce à son exposition plein sud - Une extension récente (2022), tournée vers le jardin - Quatre chambres pour accueillir toute la famille - De nombreux espaces de rangement et de stockage Une maison familiale aux beaux volumes, dans un environnement recherché ! N'attendez plus pour venir la découvrir avec l'Agence Henry !"
+    }
+  ]
 }
