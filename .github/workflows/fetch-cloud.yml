@@ -22,7 +22,8 @@ env:
   TZ: Europe/Paris
   SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
   SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-  # Analyse IA des annonces (facultatif : sans ce secret, l'étape est ignorée)
+  # Analyse IA des annonces (facultatif : sans secret Gemini, l'étape est ignorée)
+  GEMINI_PREMIUM_API_KEY: ${{ secrets.GEMINI_PREMIUM_API_KEY }}
   GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
   OPENROUTER_PREMIUM_API_KEY: ${{ secrets.OPENROUTER_PREMIUM_API_KEY }}
 

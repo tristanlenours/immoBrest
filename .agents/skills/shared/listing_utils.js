@@ -795,6 +795,7 @@ function normalizeComplement(text = '') {
   return String(text || '')
     .trim()
     .replace(/\.$/, '')
+    .replace(/(?:un\s+|seule?\s+)(?:logement|appartement)\s+par\s+[eé]tage/i, "seul à l'étage")
     .replace(/(seule?)\s+(?:logement|appartement)\s+(?=[aà]\s+l['’]|sur\s|au\s)/i, '$1 ')
     .replace(new RegExp(`\\s+et\\s+${FLOOR_PHRASE}`, 'i'), ', $1')
     .replace(new RegExp(`^avec\\s+${FLOOR_PHRASE}`, 'i'), '$1')

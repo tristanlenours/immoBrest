@@ -19,7 +19,7 @@ const { analyzeListing, buildAnalysisRecord, analysisInput, needsAnalysis } = re
 
 // Sources dont les fiches sont lisibles par une simple requête HTTP.
 const FETCHABLE_PHOTO_SOURCES = ['henry', 'luxior', 'barraine'];
-const AI_CONCURRENCY = 2;
+const AI_CONCURRENCY = 4;
 
 function audit(store, row, type, detail) {
   store.audit({ type, source: row.source, id: row.id, url: row.url, title: row.title, price: row.price, detail });
@@ -88,7 +88,7 @@ async function analyzeAll(store, rows, { force = false } = {}) {
   }
   const gemini = createGemini();
   const queue = rows.filter(r => r.description && (force || needsAnalysis(r)));
-  console.log(`[IA] ${queue.length} annonce(s) à analyser avec ${gemini.model} (${gemini.keyCount} clé(s)).`);
+  console.log(`[IA] ${queue.length} annonce(s) à analyser avec ${gemini.model} (${gemini.hasPremium ? 'clé premium + ' : ''}${gemini.keyCount} clé(s) au total).`);
 
   let analyzed = 0;
   let failed = 0;
@@ -100,7 +100,7 @@ async function analyzeAll(store, rows, { force = false } = {}) {
         if (row.ai_analysis?.photo_banner) ai_analysis.photo_banner = row.ai_analysis.photo_banner;
         await store.update(row.id, { ai_analysis });
         analyzed++;
-        console.log(`[IA] ${row.id} : ${ai_analysis.complement_titre || '(pas de complément)'} | état ${ai_analysis.etat}`);
+        console.log(`[IA] ${row.id} [${ai_analysis.model}] : ${ai_analysis.complement_titre || '(pas de complément)'} | état ${ai_analysis.etat}`);
         audit(store, row, 'enriched', 'analyse IA de la description');
       } catch (err) {
         failed++;
@@ -148,7 +148,7 @@ async function detectSoldBanners(store, rows) {
     if (!image) continue;
     let res;
     try {
-      res = await gemini.generateJson([{ text: BANNER_PROMPT }, image], BANNER_SCHEMA, { maxOutputTokens: 200 });
+      res = await gemini.generateJson([{ text: BANNER_PROMPT }, image], BANNER_SCHEMA, { maxOutputTokens: 2048 });
     } catch (err) {
       console.error(`[BANDEAU] ${row.id} en échec : ${err.message}`);
       audit(store, row, 'warning', `lecture du bandeau de la photo Henry en échec : ${err.message}`);

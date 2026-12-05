@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { normalizeComplement } = require('./listing_utils');
 
 // À incrémenter quand le prompt ou le schéma change : les annonces sont alors réanalysées.
-const AI_VERSION = 1;
+const AI_VERSION = 2;
 
 const TRI = { type: 'STRING', enum: ['oui', 'non', 'inconnu'] };
 
@@ -19,37 +19,37 @@ const SCHEMA = {
     },
     accroche: {
       type: 'STRING',
-      description: "Une phrase factuelle de 160 caractères max qui résume le bien pour un acheteur (sans superlatifs publicitaires)."
+      description: "Une phrase factuelle et dense (160 caractères max) qui synthétise pour un acheteur les 3 ou 4 faits les plus décisifs du bien (volumes/pièce de vie, atout majeur, état réel, éventuelle limite). Zéro superlatif publicitaire."
     },
-    dernier_etage: { ...TRI, description: "Appartement au dernier étage de l'immeuble. « oui » pour une maison." },
+    dernier_etage: { ...TRI, description: "Appartement au dernier étage de l'immeuble (y compris duplex/triplex au dernier niveau, ou quand étage == nb_etages > 0). « non » si étage inférieur au dernier ou RDC d'un immeuble à étages. « oui » pour une maison." },
     seul_a_l_etage: { ...TRI, description: "Seul logement du palier / un appartement par étage. « oui » pour une maison." },
     ascenseur: { ...TRI, description: "Immeuble avec ascenseur. « oui » pour une maison." },
     exterieur: {
       type: 'STRING',
       enum: ['terrasse', 'balcon', 'jardin', 'aucun', 'inconnu'],
-      description: "Meilleur espace extérieur privatif du logement (une cour commune ne compte pas)."
+      description: "Meilleur espace extérieur privatif du logement : jardin > terrasse > balcon (une cour commune ou un jardin partagé ne compte pas)."
     },
     stationnement: {
       type: 'STRING',
       enum: ['garage', 'parking', 'aucun', 'inconnu'],
-      description: "Garage / box fermé, place de parking privative, ou rien. Le stationnement dans la rue ne compte pas."
+      description: "Garage / box fermé, place de parking privative (aérienne, sous-sol ou couverte), ou rien. Le stationnement dans la rue ou « facilité de stationnement » ne compte pas."
     },
-    vue_mer: { ...TRI, description: 'Vue sur la mer ou la rade depuis le logement.' },
+    vue_mer: { ...TRI, description: 'Vue sur la mer, la rade ou le port depuis le logement (une simple « proximité mer/port » ne suffit pas).' },
     etat: {
       type: 'STRING',
       enum: ['neuf', 'renove', 'bon', 'a_rafraichir', 'travaux', 'inconnu'],
-      description: "État intérieur : neuf (< 5 ans), renove (rénovation récente complète), bon (habitable sans travaux), a_rafraichir (décoration, cuisine ou salle de bain à reprendre), travaux (gros travaux)."
+      description: "État intérieur réel (au-delà du jargon d'agence) : neuf (< 5 ans ou VEFA), renove (rénovation récente complète ou prestations refaites à neuf), bon (habitable en l'état sans travaux), a_rafraichir (décoration datée, cuisine/SdB à reprendre, « à remettre au goût du jour », « beau potentiel »), travaux (gros travaux / rénovation complète)."
     },
     dpe: { type: 'STRING', enum: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'inconnu'], description: 'Classe énergie (DPE).' },
-    etage: { type: 'INTEGER', nullable: true, description: "Étage du logement (0 = rez-de-chaussée), null si inconnu ou maison." },
-    nb_etages: { type: 'INTEGER', nullable: true, description: "Nombre d'étages de l'immeuble, null si inconnu." },
-    chambres: { type: 'INTEGER', nullable: true, description: 'Nombre de chambres, null si inconnu.' },
-    annee_construction: { type: 'INTEGER', nullable: true, description: 'Année ou décennie de construction (ex. 1930), null si inconnue.' },
-    points_forts: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 à 4 points forts concrets, 6 mots max chacun.' },
+    etage: { type: 'INTEGER', nullable: true, description: "Étage du logement (0 = rez-de-chaussée / rez-de-jardin), null si inconnu ou maison." },
+    nb_etages: { type: 'INTEGER', nullable: true, description: "Nombre d'étages de l'immeuble (hors RDC : un R+4 vaut 4), null si inconnu." },
+    chambres: { type: 'INTEGER', nullable: true, description: 'Nombre de chambres (hors bureau non compté comme chambre sauf mention claire), null si inconnu.' },
+    annee_construction: { type: 'INTEGER', nullable: true, description: 'Année ou décennie de construction (ex. 1930, 1955), null si inconnue.' },
+    points_forts: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 à 4 points forts concrets et discriminants (volumes, exposition, vue, extérieur, stationnement, prestations rares, DPE performant), 7 mots max chacun.' },
     points_faibles: {
       type: 'ARRAY',
       items: { type: 'STRING' },
-      description: "0 à 4 points faibles ou incertitudes concrets (charges élevées, travaux, vis-à-vis, information manquante…), 6 mots max chacun."
+      description: "1 à 4 points faibles, risques ou angles morts décisifs pour un acheteur (travaux, DPE/chauffage énergivore, charges ou copro, pas d'ascenseur/parking/extérieur, étage bas, peu de chambres, information clé absente comme l'étage ou le DPE…), 7 mots max chacun."
     }
   },
   required: [
@@ -81,9 +81,13 @@ function needsAnalysis(row) {
 
 function buildPrompt(row) {
   return [
-    "Tu analyses une annonce immobilière à Brest pour un acheteur exigeant. Réponds uniquement à partir du texte fourni.",
-    "Règle essentielle : n'invente rien. Si l'annonce ne dit pas clairement qu'une caractéristique est présente ou absente, réponds « inconnu ».",
-    "Une négation explicite (« sans ascenseur », « pas de garage ») vaut « non » / « aucun ».",
+    "Tu es un analyste immobilier indépendant qui évalue une annonce à Brest pour un acheteur exigeant (budget 300-600 k€, 85-150 m²).",
+    "Réponds uniquement à partir des informations fournies, avec un regard lucide qui décode le jargon d'agence sans jamais inventer de fait.",
+    "Règles strictes :",
+    "- Si une caractéristique n'est pas clairement affirmée ni niée, réponds « inconnu » (ne déduis jamais un « non » par simple omission, sauf contradiction logique claire comme un 2e étage sur 5 qui exclut le dernier étage).",
+    "- Une négation explicite (« sans ascenseur », « pas de garage », « aucun extérieur ») vaut « non » / « aucun ».",
+    "- Recoupe les champs structurés (`etage`, `prestations`, `pieces`) et le corps de la description : un indice fiable dans l'un des deux suffit (ex. « 4/4 » => `etage: 4`, `nb_etages: 4`, `dernier_etage: oui`).",
+    "- Pour `points_forts` et `points_faibles`, privilégie les éléments concrets qui aident à décider d'une visite (luminosité/exposition, volumes, nuisances, travaux à prévoir, charges/copropriété, DPE/chauffage, informations clés manquantes) plutôt que des banalités.",
     '',
     'Annonce (JSON) :',
     JSON.stringify(analysisInput(row), null, 2)
@@ -111,6 +115,10 @@ function buildAnalysisRecord(row, raw, model = 'antigravity-agent') {
 }
 
 async function analyzeListing(gemini, row) {
+  if (typeof gemini.generateJsonWithMeta === 'function') {
+    const { data, model } = await gemini.generateJsonWithMeta(buildPrompt(row), SCHEMA);
+    return buildAnalysisRecord(row, data, model || gemini.model);
+  }
   const raw = await gemini.generateJson(buildPrompt(row), SCHEMA);
   return buildAnalysisRecord(row, raw, gemini.model);
 }

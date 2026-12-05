@@ -321,7 +321,7 @@
           "priceVal": 440000
         }
       ],
-      "score": 7.3,
+      "score": 6.8,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest",
       "quartier": "Château",
@@ -340,7 +340,7 @@
         "Pas seul à l'étage (-0.75)",
         "Malus surface (< 95m²) (-1.0)",
         "Malus chambres (2 chambres) (-1.0)",
-        "Bonus qualité : neuf, vue mer (+1.0)"
+        "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
       "description": "Dans une résidence très récente idéalement située, découvrez cet appartement lumineux offrant une vue imprenable sur la mer, le château et le jardin des Explorateurs.\n\n\nCe bien rare allie modernité, confort et emplacement exceptionnel.\n\nIl se compose d'une pièce de vie lumineuse agrémentée d'une verrière et d'une cuisine toute équipée aux lignes épurées et aux couleurs tendances. Les larges baies vitrées donnent la sensation d'être au-dessus de l'eau . Dans le prolongement du salon un confortable balcon vous invite à vous prélassez tout en étant à l'abri du vent.\n\n\nCôté nuit vous saurez apprécier la grandeur et le confort des deux chambres équipées de grands placards. D'une spacieuse salle de bains contemporaine . Un cellier et un WC complète l'ensemble.\n\n\nVous profiterez d’un cadre de vie unique, au calme, tout en restant à proximité immédiate du centre-ville, des commerces et des transports.\n\nLa résidence sécurisée dispose également d’un ascenseur, d’un parking privatif avec stationnement privé sous abri, et de prestations de qualité.\n\nUne visite s'impose!"
@@ -350,7 +350,7 @@
       "ref": "A20260621-7",
       "isSas": false,
       "source": "Agence Henry",
-      "title": "Appartement 126 m² Siam avec vue mer et terrasse",
+      "title": "Appartement 126 m² Siam avec terrasse et deux parkings",
       "price": "Prix sur demande",
       "priceVal": 0,
       "prixM2": 0,
@@ -363,7 +363,7 @@
           "priceVal": 0
         }
       ],
-      "score": 9.8,
+      "score": 9.3,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest",
       "quartier": "Siam",
@@ -379,7 +379,7 @@
       "dateVal": 1790190000000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
-        "Bonus qualité : vue mer (+0.5)"
+        "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
       "description": "Rare, Siam-Triangle d'Or, superbe appartement de 126 M2 au 4ème et dernier étage avec ascenseur dans une copropriété bien tenue, très beau salon-séjour et cheminée donnant sur une belle terrasse côté mer.\n\nBonne exposition, 3 chambres et un bureau, dalle béton.\n\nDeux places de parkings privé.\n\nÀ proximité du tramway, du port, du château et des commodités du centre-ville.\n\nCoup de coeur agence henry !!!"
@@ -389,7 +389,7 @@
       "ref": "A20260719-2",
       "isSas": false,
       "source": "Agence Henry",
-      "title": "Appartement 150 m² Siam avec garage et balcon",
+      "title": "Appartement 150 m² Siam avec 2 garages et balcon",
       "price": "445 000 €",
       "priceVal": 445000,
       "prixM2": 2967,
@@ -446,7 +446,7 @@
           "priceVal": 445000
         }
       ],
-      "score": 4.8,
+      "score": 5,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest",
       "quartier": "Siam",
@@ -461,7 +461,7 @@
       "dateLast": "23 septembre 2026 à 21h00",
       "dateVal": 1790190000000,
       "maluses": [
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas d'ascenseur (-1.5)",
         "Malus surface (> 130m²) (-1.0)",
@@ -1193,7 +1193,7 @@
       "ref": "A20261101-2",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 138 m² Triangle d'Or avec parking",
+      "title": "Appartement 138 m² Triangle d'Or avec parking souterrain",
       "price": "327 000 €",
       "priceVal": 327000,
       "prixM2": 2370,
@@ -1292,7 +1292,7 @@
       "ref": "A20260622-4",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 119 m² Triangle d'Or avec balcon, seul à l'étage",
+      "title": "Appartement 119 m² Triangle d'Or avec deux balcons, seul à l'étage",
       "price": "336 900 €",
       "priceVal": 336900,
       "prixM2": 2832,
@@ -1646,7 +1646,7 @@
       "ref": "A20261101",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 140 m² Triangle d'Or avec garage et balcons",
+      "title": "Appartement 140 m² Triangle d'Or avec garage et deux balcons",
       "price": "369 000 €",
       "priceVal": 369000,
       "prixM2": 2636,
@@ -1733,7 +1733,7 @@
       "ref": "A20260718",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 114 m² Triangle d'Or avec terrasse, dernier étage",
+      "title": "Appartement 114 m² Triangle d'Or avec terrasse 80 m², dernier étage",
       "price": "449 800 €",
       "priceVal": 449800,
       "prixM2": 3946,
@@ -1875,7 +1875,7 @@
           "priceVal": 598000
         }
       ],
-      "score": 5,
+      "score": 6.5,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Siam",
@@ -1893,7 +1893,6 @@
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
-        "Pas de parking/garage (-1.5)",
         "Malus surface (> 130m²) (-1.0)",
         "Bonus qualité : rénové (+0.5)"
       ],
@@ -1991,7 +1990,7 @@
       "ref": "A20260621-2",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 123 m² Saint-Michel avec parking et balcons",
+      "title": "Appartement 123 m² Saint-Michel avec parking sous-sol et balcons",
       "price": "295 000 €",
       "priceVal": 295000,
       "prixM2": 2398,
@@ -2276,7 +2275,7 @@
       "ref": "M20261029-2",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Maison 115 m² Saint-Martin avec terrasse et jardin",
+      "title": "Maison 115 m² Saint-Martin avec jardin et terrasse ouest",
       "price": "349 000 €",
       "priceVal": 349000,
       "prixM2": 3035,
@@ -2447,7 +2446,7 @@
       "ref": "A20260621-4",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 114 m² Triangle d'Or, seul à l'étage",
+      "title": "Appartement 114 m² Triangle d'Or avec palier privatif",
       "price": "317 000 €",
       "priceVal": 317000,
       "prixM2": 2781,
@@ -2620,7 +2619,7 @@
           "priceVal": 380000
         }
       ],
-      "score": 7.3,
+      "score": 7,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -2635,7 +2634,7 @@
       "dateLast": "5 décembre 2026 à 10h24",
       "dateVal": 1796462640000,
       "maluses": [
-        "Pas dernier étage (-0.75)",
+        "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
         "Pas d'ascenseur (-0.75)",
         "Malus surface (< 95m²) (-1.0)",
@@ -2649,7 +2648,7 @@
       "ref": "A20260718-3",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 124 m² Capucins avec terrasse et parkings",
+      "title": "Appartement 124 m² Capucins avec terrasse et 3 parkings",
       "price": "595 000 €",
       "priceVal": 595000,
       "prixM2": 4798,
@@ -2734,7 +2733,7 @@
       "ref": "A20260718-5",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 97 m² Triangle d'Or avec vue mer, dernier étage",
+      "title": "Appartement 97 m² Triangle d'Or avec vue mer, seul au dernier étage",
       "price": "395 200 €",
       "priceVal": 395200,
       "prixM2": 4074,
@@ -2869,7 +2868,7 @@
           "priceVal": 395200
         }
       ],
-      "score": 6,
+      "score": 6.5,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -2884,7 +2883,7 @@
       "dateLast": "28 novembre 2026 à 15h29",
       "dateVal": 1795876140000,
       "maluses": [
-        "Pas de terrasse/jardin (-2)",
+        "Pas de terrasse/jardin (-1.5)",
         "Pas de parking/garage (-1.5)",
         "Malus chambres (2 chambres) (-1.0)",
         "Bonus qualité : vue mer (+0.5)"
@@ -3039,7 +3038,7 @@
           "priceVal": 304500
         }
       ],
-      "score": 5.6,
+      "score": 5.9,
       "status": "Actif",
       "location": "Brest - CENTRE VILLE",
       "quartier": "Gare",
@@ -3054,7 +3053,7 @@
       "dateLast": "5 décembre 2026 à 10h24",
       "dateVal": 1796462640000,
       "maluses": [
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas de parking/garage (-1.13)",
         "Malus surface (> 130m²) (-1.0)",
@@ -3217,7 +3216,7 @@
           "priceVal": 378000
         }
       ],
-      "score": 4.5,
+      "score": 4.8,
       "status": "Actif",
       "location": "Brest - CENTRE VILLE",
       "quartier": "Branda",
@@ -3233,7 +3232,7 @@
       "dateVal": 1796462640000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas d'ascenseur (-0.75)",
         "Malus surface (> 130m²) (-1.0)",
@@ -3505,7 +3504,7 @@
           "priceVal": 430000
         }
       ],
-      "score": 5.3,
+      "score": 5.5,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Siam",
@@ -3520,7 +3519,7 @@
       "dateLast": "4 décembre 2026 à 10h17",
       "dateVal": 1796375820000,
       "maluses": [
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas de parking/garage (-1.5)",
         "Malus chambres (4 pièces, 2 chambres) (-2.0)",
@@ -3702,7 +3701,7 @@
       "ref": "A20260718-15",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 121 m² Kérinou avec garage et balcon",
+      "title": "Appartement 121 m² Kérinou avec garage et deux balcons",
       "price": "333 900 €",
       "priceVal": 333900,
       "prixM2": 2760,
@@ -3759,7 +3758,7 @@
           "priceVal": 333900
         }
       ],
-      "score": 4.5,
+      "score": 5,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest - KERINOU",
       "quartier": "Kérinou",
@@ -3777,7 +3776,7 @@
         "Localisation : -4.0 Tiers 3",
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
-        "Bonus qualité (+0.0)"
+        "Bonus qualité : rénové (+0.5)"
       ],
       "hasScreenshot": false,
       "description": "EXCLUSIVITÉ. Réf : PC00572-PF A Brest Kérinou, découvrez ce superbe appartement traversant de 121 m² très lumineux, avec deux balcons, garage fermé et parking privatif, dans une résidence avec ascenseur parfaitement entretenue. Dès l'entrée, vous serez séduits par ses volumes généreux, sa luminosité grâce à son exposition sud-ouest et son agencement idéal pour une vie de famille confortable. Vous n'avez plus qu'à poser vos valises. L'appartement se compose d'un grand séjour, d'une cuisine indépendante entièrement équipée, de 3 belles chambres dont une avec grand dressing de 16 m², d'une salle de bains, d'une salle d'eau, et d'un WC séparé. Aucun travaux à prévoir, menuiseries aluminium double vitrage, cuisine et sols rénovés récemment, chauffage électrique, volets roulants électriques, fibre installée. Vous profiterez également de prestations rares sur le secteur de deux balcons, un garage fermé, une place de stationnement privative et une cave. Résidence calme, sécurisée et très bien entretenue. A proximité immédiate des commerces, transports, établissements scolaires et commodités. DPE C : un vrai confort énergétique au quotidien. Un appartement spacieux, lumineux et clé en main, idéal pour ceux qui recherchent confort, tranquillité et praticité en plein Brest. Le quartier Kerinou est bien desservi et proche de nombreux points d'intérêt : collèges Cours Galien et Elytis, crèche de Kerigonan, ainsi que plusieurs parcs, restaurants, pharmacies, boulangeries, supermarchés et établissements de santé. Prix de vente : 333 900 euros. Contactez dès maintenant Barraine IMMO – Brest (6.00 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 39 lots – dont 10 lots habitation. (Pas de procédure en cours). Charges annuelles : 1594 euros. * 333 900 € honoraires inclus dont à la charge de l'acquéreur : 18 900 € - Prix hors honoraires : 315 000 €."
@@ -3850,7 +3849,7 @@
           "priceVal": 318000
         }
       ],
-      "score": 7.1,
+      "score": 7.4,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -3865,7 +3864,7 @@
       "dateLast": "2 décembre 2026 à 23h32",
       "dateVal": 1796250720000,
       "maluses": [
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -3941,7 +3940,7 @@
           "priceVal": 299963
         }
       ],
-      "score": 6.8,
+      "score": 7,
       "status": "Actif",
       "location": "Brest 29200 Saint-Martin",
       "quartier": "Saint-Martin",
@@ -3957,7 +3956,7 @@
       "dateVal": 1796250720000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Bonus qualité : rénové (+0.5)"
       ],
@@ -3969,7 +3968,7 @@
       "ref": "A20261008",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 144 m² Triangle d'Or, seul à l'étage",
+      "title": "Appartement 144 m² Triangle d'Or avec palier privatif",
       "price": "400 000 €",
       "priceVal": 400000,
       "prixM2": 2778,
@@ -4026,7 +4025,7 @@
           "priceVal": 400000
         }
       ],
-      "score": 6,
+      "score": 6.6,
       "status": "Actif",
       "location": "BREST",
       "quartier": "Triangle d'Or",
@@ -4041,8 +4040,8 @@
       "dateLast": "5 décembre 2026 à 10h24",
       "dateVal": 1796462640000,
       "maluses": [
-        "Pas dernier étage (-1)",
-        "Pas de parking/garage (-1.5)",
+        "Pas dernier étage (-0.75)",
+        "Pas de parking/garage (-1.13)",
         "Malus surface (> 130m²) (-1.0)",
         "Malus état (à rafraîchir) (-0.5)",
         "Bonus qualité (+0.0)"
@@ -4289,7 +4288,7 @@
           "priceVal": 305550
         }
       ],
-      "score": 6,
+      "score": 7.5,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -4306,7 +4305,6 @@
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
-        "Pas de parking/garage (-1.5)",
         "Malus surface (> 130m²) (-1.0)",
         "Bonus qualité (+0.0)"
       ],
@@ -4784,7 +4782,7 @@
       "ref": "A20261114",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 125 m² Gare avec terrasse et jardin",
+      "title": "Appartement 125 m² Gare avec jardin et terrasse",
       "price": "419 000 €",
       "priceVal": 419000,
       "prixM2": 3352,
@@ -4870,7 +4868,7 @@
       "ref": "M20261202",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Maison 150 m² Fac de Médecine avec garage",
+      "title": "Maison 150 m² Fac de Médecine avec grand garage",
       "price": "374 000 €",
       "priceVal": 374000,
       "prixM2": 2493,
