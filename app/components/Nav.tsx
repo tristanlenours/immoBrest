@@ -6,6 +6,8 @@ const LINKS = [
   { href: '/sas', label: 'Sas', withCount: true },
   { href: '/archives', label: 'Archives' },
   { href: '/corbeille', label: 'Corbeille' },
+  { href: '/enquete', label: 'Enquête' },
+  { href: '/permis', label: 'Permis' },
   { href: '/releves', label: 'Relevés' }
 ];
 

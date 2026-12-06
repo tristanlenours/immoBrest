@@ -13,7 +13,11 @@ Ce skill télécharge les données DVF (Demandes de Valeurs Foncières) officiel
 ## Exécution
 
 ```bash
-node .agents/skills/dvf/scripts/fetch_dvf.js
+# Télécharge tous les millésimes disponibles (>= 2021, dont 2026 S1), met à jour dvf_data/ + docs/public/dvf/ et synchronise Supabase :
+node --env-file=.env .agents/skills/dvf/scripts/fetch_dvf.js --sync-supabase
+
+# Mise à jour partielle sur une ou plusieurs années :
+node --env-file=.env .agents/skills/dvf/scripts/fetch_dvf.js --years=2025,2026 --sync-supabase
 ```
 
 Puis régénérer le site :

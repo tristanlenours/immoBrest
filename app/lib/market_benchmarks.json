@@ -1,0 +1,215 @@
+{
+  "updatedAt": "2026-12-02T22:15:37.811Z",
+  "dvfLatest": {
+    "period": "DVF 2026 S1",
+    "appartM2": 2226,
+    "maisonM2": 2381
+  },
+  "dvfByYear": {
+    "2021": {
+      "total": 1935,
+      "appartM2": 1892,
+      "maisonM2": 2324
+    },
+    "2022": {
+      "total": 3460,
+      "appartM2": 2071,
+      "maisonM2": 2446
+    },
+    "2023": {
+      "total": 2786,
+      "appartM2": 2059,
+      "maisonM2": 2401
+    },
+    "2024": {
+      "total": 2372,
+      "appartM2": 2080,
+      "maisonM2": 2338
+    },
+    "2025": {
+      "total": 2854,
+      "appartM2": 2165,
+      "maisonM2": 2407
+    },
+    "2026": {
+      "total": 1130,
+      "appartM2": 2226,
+      "maisonM2": 2381
+    }
+  },
+  "loyers": {
+    "appartM2": 12.18,
+    "appart3pM2": 10.66,
+    "maisonM2": 10.85,
+    "source": "Carte des loyers ANIL 2025"
+  },
+  "vefa": {
+    "sampleAds": 34,
+    "medianM2": 4193,
+    "medianAllBrestM2": 4193,
+    "minM2": 3705,
+    "maxM2": 6016,
+    "programmes": [
+      {
+        "nom": "LIVRAISON IMMEDIATE POUR CE T3 DE HAUT STANDING",
+        "promoteur": null,
+        "secteur": "Saint-Marc - Kérampéré",
+        "prixMin": 558000,
+        "prixMax": 558000,
+        "surfaceMax": 78,
+        "prixM2": 7154,
+        "url": "https://www.bienici.com/annonce/mgc-BPBRTREJA281474977587659"
+      },
+      {
+        "nom": "Brest au coeur d'un parc arboré avec piscine chauffée",
+        "promoteur": null,
+        "secteur": "Saint-Marc - Kérampéré",
+        "prixMin": 340000,
+        "prixMax": 590000,
+        "surfaceMax": 77,
+        "prixM2": 6852,
+        "url": "https://www.bienici.com/annonce/visiteonline-p_6210331"
+      },
+      {
+        "nom": "T3 RESIDENCE GRAND STANDING - PISCINE ET PARC PRIVE",
+        "promoteur": null,
+        "secteur": "Saint-Marc - Kérampéré",
+        "prixMin": 379000,
+        "prixMax": 379000,
+        "surfaceMax": 60,
+        "prixM2": 6317,
+        "url": "https://www.bienici.com/annonce/mgc-BPBRTREJA281474977587658"
+      },
+      {
+        "nom": "[A VENDRE] Appartement 2 chambres terrasse parking Brest vue mer",
+        "promoteur": null,
+        "secteur": "Arc'Hantel",
+        "prixMin": 409000,
+        "prixMax": 409000,
+        "surfaceMax": 63,
+        "prixM2": 6206,
+        "url": "https://www.bienici.com/annonce/immo-facile-59426846"
+      },
+      {
+        "nom": "T3 DERNIER ETAGE TERRASSE VUE MER",
+        "promoteur": null,
+        "secteur": "Arc'Hantel",
+        "prixMin": 379000,
+        "prixMax": 379000,
+        "surfaceMax": 63,
+        "prixM2": 6016,
+        "url": "https://www.bienici.com/annonce/mgc-BPBRTREJA281474977587627"
+      },
+      {
+        "nom": "Brest adresse exceptionnelle en plein centre-ville proche gare",
+        "promoteur": null,
+        "secteur": "Saint-Marc - Kérampéré",
+        "prixMin": 286202,
+        "prixMax": 355243,
+        "surfaceMax": 75,
+        "prixM2": 4753,
+        "url": "https://www.bienici.com/annonce/visiteonline-p_6209836"
+      },
+      {
+        "nom": "Brest au coeur du quartier de Saint-Pierre",
+        "promoteur": null,
+        "secteur": "Kérourien",
+        "prixMin": 268000,
+        "prixMax": 360000,
+        "surfaceMax": 75,
+        "prixM2": 4633,
+        "url": "https://www.bienici.com/annonce/visiteonline-p_6209828"
+      },
+      {
+        "nom": "LIVRAISON IMMEDIATE - T3 VUE MER - FRAIS DE NOTAIRES REDUITS",
+        "promoteur": null,
+        "secteur": "Kerbonne - Mesdoun",
+        "prixMin": 325000,
+        "prixMax": 325000,
+        "surfaceMax": 72,
+        "prixM2": 4514,
+        "url": "https://www.bienici.com/annonce/mgc-BPBRTREJA281474977587647"
+      },
+      {
+        "nom": "Brest Rive Droite face à la Rade",
+        "promoteur": null,
+        "secteur": "Kerbonne - Mesdoun",
+        "prixMin": 325000,
+        "prixMax": 325000,
+        "surfaceMax": 72,
+        "prixM2": 4506,
+        "url": "https://www.bienici.com/annonce/visiteonline-p_6405073"
+      },
+      {
+        "nom": "Brest à moins de 2km de la plage de Sainte-Anne du Porzic",
+        "promoteur": null,
+        "secteur": "Saint-Pierre - Hildy",
+        "prixMin": 262000,
+        "prixMax": 269000,
+        "surfaceMax": 62,
+        "prixM2": 4419,
+        "url": "https://www.bienici.com/annonce/visiteonline-p_6391093"
+      },
+      {
+        "nom": "NOUVEAUTÉ - T3 NEUF AU DERNIER ÉTAGE SUD-OUEST",
+        "promoteur": null,
+        "secteur": "Kéranroux",
+        "prixMin": 279000,
+        "prixMax": 279000,
+        "surfaceMax": 64,
+        "prixM2": 4359,
+        "url": "https://www.bienici.com/annonce/mgc-BPBRTREJA281474977587633"
+      },
+      {
+        "nom": "La Vigie",
+        "promoteur": null,
+        "secteur": "Kervichen",
+        "prixMin": 268000,
+        "prixMax": 360000,
+        "surfaceMax": 83,
+        "prixM2": 4333,
+        "url": "https://www.bienici.com/annonce/dp2i-neuf-333_3388"
+      },
+      {
+        "nom": "T3 NEUF DERNIER ETAGE - TERRASSE PLAIN SUD",
+        "promoteur": null,
+        "secteur": "Kérourien",
+        "prixMin": 290000,
+        "prixMax": 290000,
+        "surfaceMax": 67,
+        "prixM2": 4328,
+        "url": "https://www.bienici.com/annonce/mgc-BPBRTREJA281474977587643"
+      },
+      {
+        "nom": "APPARTEMENT T3 NEUF A VENDRE BREST",
+        "promoteur": null,
+        "secteur": "Saint-Marc - Kérampéré",
+        "prixMin": 259000,
+        "prixMax": 259000,
+        "surfaceMax": 60,
+        "prixM2": 4288,
+        "url": "https://www.bienici.com/annonce/immo-facile-60754431"
+      },
+      {
+        "nom": "Brest à deux pas du tramway",
+        "promoteur": null,
+        "secteur": "Brest",
+        "prixMin": 264000,
+        "prixMax": 289000,
+        "surfaceMax": 65,
+        "prixM2": 4280,
+        "url": "https://www.bienici.com/annonce/visiteonline-p_6391092"
+      }
+    ]
+  },
+  "askingAncien": {
+    "appart85_150": {
+      "count": 95,
+      "medianM2": 2224
+    },
+    "maison85_150": {
+      "count": 97,
+      "medianM2": 2543
+    }
+  }
+}

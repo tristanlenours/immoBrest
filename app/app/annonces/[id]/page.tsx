@@ -8,6 +8,7 @@ import { siteLabel } from '@/lib/links';
 import ListingPhoto from '@/components/ListingPhoto';
 import { CriteriaPills, QuartierBadge, ScoreBadge, SourceBadge } from '@/components/Ui';
 import { compareWithDvf } from '@/lib/dvf';
+import { findDpeAddressCandidates } from '@/lib/dpe_match';
 import {
   daysAgo,
   formatDate,
@@ -37,10 +38,11 @@ export default async function ListingPage({ params }: { params: { id: string } }
   const listing = await getListing(id);
   if (!listing) notFound();
 
-  const [history, dvf, suspects] = await Promise.all([
+  const [history, dvf, suspects, dpeCandidates] = await Promise.all([
     getHistory(listing.id),
     compareWithDvf(listing),
-    listing.review_status === 'sas' ? getDuplicateSuspects([listing]) : Promise.resolve(undefined)
+    listing.review_status === 'sas' ? getDuplicateSuspects([listing]) : Promise.resolve(undefined),
+    findDpeAddressCandidates(listing)
   ]);
   const duplicateSuspects = suspectViews(suspects?.get(listing.id));
   const criteria = summarizeCriteria(listing.score_criteria, (listing.type || '').toLowerCase().includes('maison'));
@@ -233,6 +235,52 @@ export default async function ListingPage({ params }: { params: { id: string } }
         )}
 
         {listing.ai_analysis && <AiSection ai={listing.ai_analysis} />}
+
+        {dpeCandidates.length > 0 && (
+          <section className="card p-5">
+            <h2 className="font-semibold">Pistes d&apos;adresse probable (croisement DPE ADEME)</h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Rapprochement automatique par surface (±2,5 m²), type de bien, quartier et étiquette DPE. Cliquer sur « Enquêter » pour ouvrir la fiche immeuble complète (BDNB, DVF, copro, PLU).
+            </p>
+            <ul className="mt-3 divide-y divide-slate-100 text-sm dark:divide-slate-800">
+              {dpeCandidates.map(c => (
+                <li key={c.numero} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`chip text-[11px] font-semibold ${
+                          c.confidence === 'fort'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                            : c.confidence === 'moyen'
+                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200'
+                              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                        }`}
+                      >
+                        {c.confidence}
+                      </span>
+                      <span className="font-medium">{c.adresse}</span>
+                      <span className="text-xs text-slate-500">
+                        · {c.surface} m² · DPE {c.etiquetteDpe}/{c.etiquetteGes}
+                        {c.etage ? ` · ét. ${c.etage}` : ''}
+                        {c.annee ? ` · ${c.annee}` : ''}
+                      </span>
+                    </div>
+                    <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      DPE du {formatDate(c.date)}
+                      {c.reasons.length > 0 ? ` · ${c.reasons.join(', ')}` : ''}
+                    </div>
+                  </div>
+                  <Link
+                    href={`/enquete?q=${encodeURIComponent(c.adresse)}`}
+                    className="btn-ghost min-h-[36px] shrink-0 px-3 text-xs"
+                  >
+                    Enquêter →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="card p-5">
           <h2 className="font-semibold">Caractéristiques</h2>

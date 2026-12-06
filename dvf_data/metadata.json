@@ -1,74 +1,87 @@
 {
   "commune": "Brest",
   "code_commune": "29019",
-  "last_fetch": "2026-07-19T20:41:48.376Z",
+  "last_fetch": "2026-12-02T22:08:45.936Z",
   "years": [
     2021,
     2022,
     2023,
     2024,
-    2025
+    2025,
+    2026
   ],
   "stats_by_year": {
     "2021": {
-      "total": 3638,
-      "appartements": 2701,
-      "maisons": 734,
-      "garages": 203,
-      "prixMedian": 121000,
-      "prixMedianAppart": 112000,
-      "prixMedianMaison": 209500,
-      "prixM2MedianAppart": 1631,
-      "prixM2MedianMaison": 2243,
-      "surfaceMedianeAppart": 74
+      "total": 1935,
+      "appartements": 1432,
+      "maisons": 402,
+      "garages": 101,
+      "prixMedian": 124900,
+      "prixMedianAppart": 115000,
+      "prixMedianMaison": 214500,
+      "prixM2MedianAppart": 1892,
+      "prixM2MedianMaison": 2324,
+      "surfaceMedianeAppart": 64
     },
     "2022": {
-      "total": 3470,
-      "appartements": 2545,
-      "maisons": 718,
-      "garages": 207,
-      "prixMedian": 131528,
-      "prixMedianAppart": 122950,
-      "prixMedianMaison": 227325,
-      "prixM2MedianAppart": 1841,
-      "prixM2MedianMaison": 2445,
-      "surfaceMedianeAppart": 70.18
+      "total": 3460,
+      "appartements": 2546,
+      "maisons": 717,
+      "garages": 197,
+      "prixMedian": 131560,
+      "prixMedianAppart": 122975,
+      "prixMedianMaison": 227000,
+      "prixM2MedianAppart": 2071,
+      "prixM2MedianMaison": 2446,
+      "surfaceMedianeAppart": 63
     },
     "2023": {
-      "total": 2788,
+      "total": 2786,
       "appartements": 1982,
       "maisons": 604,
-      "garages": 202,
+      "garages": 200,
       "prixMedian": 131500,
       "prixMedianAppart": 122000,
       "prixMedianMaison": 225000,
-      "prixM2MedianAppart": 1656,
-      "prixM2MedianMaison": 2399,
-      "surfaceMedianeAppart": 78
+      "prixM2MedianAppart": 2059,
+      "prixM2MedianMaison": 2401,
+      "surfaceMedianeAppart": 64
     },
     "2024": {
-      "total": 2377,
-      "appartements": 1731,
-      "maisons": 498,
-      "garages": 148,
-      "prixMedian": 131690,
-      "prixMedianAppart": 121300,
-      "prixMedianMaison": 226225,
-      "prixM2MedianAppart": 1686,
-      "prixM2MedianMaison": 2335,
-      "surfaceMedianeAppart": 77
+      "total": 2372,
+      "appartements": 1732,
+      "maisons": 497,
+      "garages": 143,
+      "prixMedian": 131600,
+      "prixMedianAppart": 121650,
+      "prixMedianMaison": 226000,
+      "prixM2MedianAppart": 2080,
+      "prixM2MedianMaison": 2338,
+      "surfaceMedianeAppart": 63
     },
     "2025": {
-      "total": 2785,
-      "appartements": 1979,
-      "maisons": 619,
-      "garages": 187,
+      "total": 2854,
+      "appartements": 2040,
+      "maisons": 630,
+      "garages": 184,
       "prixMedian": 135000,
-      "prixMedianAppart": 125000,
+      "prixMedianAppart": 125215,
       "prixMedianMaison": 230000,
-      "prixM2MedianAppart": 1728,
-      "prixM2MedianMaison": 2402,
-      "surfaceMedianeAppart": 79
+      "prixM2MedianAppart": 2165,
+      "prixM2MedianMaison": 2407,
+      "surfaceMedianeAppart": 63
+    },
+    "2026": {
+      "total": 1130,
+      "appartements": 822,
+      "maisons": 235,
+      "garages": 73,
+      "prixMedian": 135000,
+      "prixMedianAppart": 126000,
+      "prixMedianMaison": 225000,
+      "prixM2MedianAppart": 2226,
+      "prixM2MedianMaison": 2381,
+      "surfaceMedianeAppart": 62
     }
   }
 }
