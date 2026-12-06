@@ -1934,7 +1934,7 @@
       "ref": "A20260622",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 122 m² Branda avec vue rade et garage",
+      "title": "Appartement 122 m² Branda avec deux terrasses et garage",
       "price": "319 900 €",
       "priceVal": 319900,
       "prixM2": 2622,
@@ -2003,7 +2003,7 @@
           "priceVal": 319900
         }
       ],
-      "score": 7.3,
+      "score": 6.3,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest",
       "quartier": "Branda",
@@ -2019,9 +2019,9 @@
       "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
-        "Pas dernier étage (-0.75)",
-        "Malus état (à rafraîchir) (-0.5)",
-        "Bonus qualité : vue mer (+0.5)"
+        "Pas dernier étage (-1)",
+        "Pas d'ascenseur (-0.75)",
+        "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
       "description": "BREST, secteur St MARTIN - JEAN JAURES, dans une petite rue au calme, seul à l'étage, cet appartement de 122 m2 en dalle béton, se compose d'une belle pièce de vie bien orientée avec un accès à une terrasse pour profiter pleinement des belles journées, 3 chambres, une cuisine équipée et aménagée, une salle de bains, une buanderie, une seconde de terrasse à l'arrière , menuiseries en pvc , chauffage individuel au gaz, son plus : un garage au pied de l'immeuble, faibles charges de copropriété. PROCHE TOUTES COMMODITÉS"
@@ -2208,7 +2208,7 @@
       "ref": "A20261101-10",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 103 m² Triangle d'Or avec vue mer, dernier étage",
+      "title": "Appartement 103 m² Triangle d'Or avec vue mer, seul au dernier étage",
       "price": "330 000 €",
       "priceVal": 330000,
       "prixM2": 3204,
@@ -5262,7 +5262,7 @@
       "ref": "M20261206-2",
       "isSas": true,
       "source": "Leboncoin",
-      "title": "Maison 150 m² Triangle d'Or avec garage",
+      "title": "Maison 150 m² Triangle d'Or avec grand garage",
       "price": "372 000 €",
       "priceVal": 372000,
       "prixM2": 2480,
@@ -5319,7 +5319,7 @@
           "priceVal": 372000
         }
       ],
-      "score": 7,
+      "score": 7.8,
       "status": "Sas d'attente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -5334,10 +5334,10 @@
       "dateLast": "6 décembre 2026 à 13h19",
       "dateVal": 1796559540000,
       "maluses": [
-        "Pas de terrasse/jardin (-1)",
+        "Pas de terrasse/jardin (-0.75)",
         "Malus surface (> 130m²) (-1.0)",
         "Malus chambres (5 chambres) (-1.0)",
-        "Bonus qualité (+0.0)"
+        "Bonus qualité : rénové (+0.5)"
       ],
       "hasScreenshot": true,
       "description": "Maison de ville rénovée, proche tram, quartier fac de médecine\n3 niveaux de 60m2\n5 chambres\n3 salles de bain\n2 toilettes\nGrand garage\nCave toute surface"
@@ -5347,7 +5347,7 @@
       "ref": "M20261206",
       "isSas": true,
       "source": "Leboncoin",
-      "title": "Maison 150 m² Triangle d'Or avec terrasse",
+      "title": "Maison 150 m² Triangle d'Or avec jardin et terrasse",
       "price": "530 000 €",
       "priceVal": 530000,
       "prixM2": 3533,
@@ -5419,10 +5419,10 @@
       "dateLast": "6 décembre 2026 à 13h19",
       "dateVal": 1796559540000,
       "maluses": [
-        "Pas de parking/garage (-1.5)",
+        "Pas de parking/garage (-1.13)",
         "Malus surface (> 130m²) (-1.0)",
         "Malus chambres (5 chambres) (-1.0)",
-        "Bonus qualité : environnement calme, unique (+0.4)"
+        "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
       "description": "Maison de ville 7 pièces 150 m²\n\nEXCLUSIVITÉ   Brest hypercentre   Maison de caractère avec jardin et 5 chambres\n Entre la rue Colbert et la rue de Lyon, dans une rue calme à sens unique, cette maison de ville de 1950 cache, à l'arrière, un jardin arboré avec terrasse. Parquets, portes à panneaux, escalier en bois et hauteur sous plafond de 2,80 m donnent du caractère à l'ensemble.\n Au rez-de-chaussée, là pièce de vie totalise 35 m2 et profitent d'une double exposition est-ouest. Côté jardin, la cuisine de 15 m2 accueille une table pour les repas du quotidien. Le séjour  s'organise autour de la cheminée.\n Les deux étages se partagent cinq chambres, un dressing, une salle de bains et une salle d'eau. Chaque niveau dispose de WC.\n Accessible depuis l'intérieur, le sous-sol offre près de 44 m2 répartis en deux espaces, dont une buanderie.\n La maison est équipée de fenêtres en PVC à double vitrage, de volets persiennes et d'une ventilation double flux. Le chauffage est assuré par une chaudière au gaz de ville de 2006, entretenue. La toiture en zinc a été vérifiée. Le budget d'énergie communiqué est d'environ 1 600 EUR par an. La taxe foncière s'élève à 1 946 EUR.\n A noter la possibilité d'extension sur le rez-de-chaussée ou de surélévation.\n\nSurface : 150 m²\n\nConsommation énergie primaire : Non communiqué\nConsommation énergie finale : 0 kWh/m²/an"
