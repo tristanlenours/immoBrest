@@ -1,5 +1,5 @@
 {
-  "last_update": "5 décembre 2026 à 10h24",
+  "last_update": "6 décembre 2026 à 13h19",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -723,8 +723,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -903,8 +903,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -996,8 +996,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1179,8 +1179,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité : rénové (+0.5)"
@@ -1194,13 +1194,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 138 m² Triangle d'Or avec parking souterrain",
-      "price": "327 000 €",
-      "priceVal": 327000,
-      "prixM2": 2370,
+      "price": "331 500 €",
+      "priceVal": 331500,
+      "prixM2": 2402,
       "dvfComparison": {
-        "prixM2": 2370,
+        "prixM2": 2402,
         "medianM2": 2763,
-        "diffPct": -14,
+        "diffPct": -13,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -1260,11 +1260,17 @@
           "dateTs": 1796288914205,
           "price": "327 000 €",
           "priceVal": 327000
+        },
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559588458,
+          "price": "331 500 €",
+          "priceVal": 331500
         }
       ],
       "score": 5.3,
       "status": "Actif",
-      "location": "Brest 29200 Saint-Michel",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3288105575",
@@ -1274,8 +1280,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1629,6 +1635,18 @@
           "dateTs": 1796547737378,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559583381,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559589823,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1643,8 +1661,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -1727,8 +1745,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1899,8 +1917,8 @@
       "pieces": "7 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1916,18 +1934,25 @@
       "ref": "A20260622",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 116 m² Branda avec vue rade et garage",
-      "price": "323 300 €",
-      "priceVal": 323300,
-      "prixM2": 2796,
+      "title": "Appartement 122 m² Branda avec vue rade et garage",
+      "price": "319 900 €",
+      "priceVal": 319900,
+      "prixM2": 2622,
       "dvfComparison": {
-        "prixM2": 2796,
+        "prixM2": 2622,
         "medianM2": 2446,
-        "diffPct": 14,
+        "diffPct": 7,
         "sampleCount": 120,
         "scopeLabel": "Branda",
         "yearsLabel": "2025–2026",
         "comparables": [
+          {
+            "date": "2026-04-10",
+            "adresse": "5 RUE DE LA 2EME DB",
+            "surface": 138,
+            "prix": 330000,
+            "prixM2": 2386
+          },
           {
             "date": "2026-04-08",
             "adresse": "2 RUE BRANDA",
@@ -1936,32 +1961,25 @@
             "prixM2": 2885
           },
           {
+            "date": "2026-03-10",
+            "adresse": "38 RUE YVES COLLET",
+            "surface": 134,
+            "prix": 229000,
+            "prixM2": 1705
+          },
+          {
+            "date": "2026-02-25",
+            "adresse": "46 BD GAMBETTA",
+            "surface": 137,
+            "prix": 298000,
+            "prixM2": 2170
+          },
+          {
             "date": "2026-02-20",
             "adresse": "14 RUE BRANDA",
             "surface": 115,
             "prix": 340000,
             "prixM2": 2954
-          },
-          {
-            "date": "2026-01-27",
-            "adresse": "79 RUE VICTOR HUGO",
-            "surface": 113,
-            "prix": 480000,
-            "prixM2": 4248
-          },
-          {
-            "date": "2025-11-28",
-            "adresse": "12 RUE DE GLASGOW",
-            "surface": 113,
-            "prix": 311500,
-            "prixM2": 2757
-          },
-          {
-            "date": "2025-11-27",
-            "adresse": "5 PL DE LA LIBERTE",
-            "surface": 109,
-            "prix": 309964,
-            "prixM2": 2844
           }
         ]
       },
@@ -1977,31 +1995,36 @@
           "dateTs": 1796547737568,
           "price": "323 300 €",
           "priceVal": 323300
+        },
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559579084,
+          "price": "319 900 €",
+          "priceVal": 319900
         }
       ],
-      "score": 6.5,
+      "score": 7.3,
       "status": "Vendu ou retiré de la vente",
-      "location": "Brest - BRANDA",
+      "location": "Brest",
       "quartier": "Branda",
       "tier": 2,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3150523582",
       "type": "Appartement",
-      "surface": "115.61 m²",
-      "surfaceVal": 115.61,
+      "surface": "122 m²",
+      "surfaceVal": 122,
       "pieces": "5 pièces",
-      "prestations": "Chambres: 3",
+      "prestations": "Double vitrage Fenêtre PVC Fenêtres coulissantes Abri de voiture",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
-        "Pas seul à l'étage (-0.75)",
         "Malus état (à rafraîchir) (-0.5)",
         "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
-      "description": "Référence : SI00707-WS. Prenez de la hauteur et redécouvrez Brest sous un autre angle ! Barraine Immo vous propose de découvrir ce spacieux appartement de 115,61 m², situé au 6ème étage d'un immeuble des années 50 avec ascenseur, dans le quartier prisé de Branda, à deux pas de la place de la Liberté. Dès l'entrée, vous apprécierez les volumes généreux de cet appartement et sa luminosité naturelle. Véritable pièce maîtresse du bien, le salon-séjour de plus de 38 m², exposé sud-est et largement ouvert sur l'extérieur, bénéficie d'un balcon offrant une superbe vue dégagée sur la ville et la rade de Brest. La cuisine, indépendante, aménagée et équipée, dispose d'un accès à un autre balcon fermé et filant. L'espace nuit se compose de trois chambres confortables, d'un bureau idéal pour le télétravail, de deux salles d'eau et deux WC. Un garage rue des onze martyrs ainsi deux caves viennent compléter l'ensemble. Si l'appartement offre aujourd'hui un état convenable, quelques aménagements décoratifs vous permettront de le moderniser selon vos envies et d'en révéler tout le potentiel. A seulement quelques pas des commerces, des restaurants, des écoles et des transports en commun, cet appartement vous permettra de profiter pleinement de la vie brestoise, sans dépendre de votre voiture. Une belle opportunité pour les amateurs de grands volumes, de lumière et de vie citadine, avec la rade de Brest pour horizon. A découvrir avec votre agence Barraine Immo Brest Siam. Prix : 323 300 euros honoraires d'agence inclus, dont 6 % TTC à la charge de l'acquéreur, soit 305 000 euros net vendeur. Copropriété comprenant 18 lots d'habitation. Charges courantes : 1 660,56 euros par an. Taxe foncière : 1 235 euros. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site www.georisques.gouv.fr. (6.00 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 27 lots – dont 18 lots habitation. (Pas de procédure en cours). Charges annuelles : 1660.67 euros. Risque sismique ou radon Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques . * 323 300 € honoraires inclus dont à la charge de l'acquéreur : 18 300 € - Prix hors honoraires : 305 000 €."
+      "description": "BREST, secteur St MARTIN - JEAN JAURES, dans une petite rue au calme, seul à l'étage, cet appartement de 122 m2 en dalle béton, se compose d'une belle pièce de vie bien orientée avec un accès à une terrasse pour profiter pleinement des belles journées, 3 chambres, une cuisine équipée et aménagée, une salle de bains, une buanderie, une seconde de terrasse à l'arrière , menuiseries en pvc , chauffage individuel au gaz, son plus : un garage au pied de l'immeuble, faibles charges de copropriété. PROCHE TOUTES COMMODITÉS"
     },
     {
       "folder": "leboncoin_3172038629",
@@ -2083,8 +2106,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -2264,6 +2287,18 @@
           "dateTs": 1796375832244,
           "price": "330 000 €",
           "priceVal": 330000
+        },
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559588279,
+          "price": "320 500 €",
+          "priceVal": 320500
+        },
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559589174,
+          "price": "330 000 €",
+          "priceVal": 330000
         }
       ],
       "score": 7.5,
@@ -2278,8 +2313,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas de terrasse/jardin (-1.5)",
         "Pas de parking/garage (-1.5)",
@@ -2446,8 +2481,8 @@
       "pieces": "6 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 21h46",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2539,8 +2574,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
@@ -2649,8 +2684,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "4 novembre 2026 à 11h18",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -2735,8 +2770,8 @@
       "pieces": "6 pièces",
       "prestations": "Ascenseur, parkings privatifs souterrains, cave",
       "dateFirst": "18 juillet 2026 à 21h15",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -2983,8 +3018,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
@@ -3068,8 +3103,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3161,8 +3196,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3246,8 +3281,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3333,8 +3368,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "4 novembre 2026 à 11h18",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
@@ -3534,8 +3569,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 2 ch.",
       "dateFirst": "23 septembre 2026 à 21h00",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3620,8 +3655,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -3788,8 +3823,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -4.0 Tiers 3",
         "Pas dernier étage (-0.75)",
@@ -3879,8 +3914,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3970,8 +4005,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4055,8 +4090,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4147,8 +4182,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3, Exposition: Sud Est, Garage: 1",
       "dateFirst": "7 septembre 2026 à 21h33",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Malus surface (> 130m²) (-1.0)",
@@ -4231,8 +4266,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "2 décembre 2026 à 23h32",
-      "dateVal": 1796250720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4318,8 +4353,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4603,8 +4638,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Vidéophone Fenêtre PVC",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
@@ -4699,8 +4734,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "8 novembre 2026 à 18h06",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4869,8 +4904,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "14 novembre 2026 à 10h24",
-      "dateLast": "4 décembre 2026 à 10h17",
-      "dateVal": 1796375820000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -5040,8 +5075,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "2 décembre 2026 à 23h32",
-      "dateLast": "5 décembre 2026 à 10h24",
-      "dateVal": 1796462640000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
         "Pas d'ascenseur (-1.5)",
@@ -5213,14 +5248,184 @@
       "pieces": "5 pièces",
       "prestations": "Cheminée Double vitrage Fenêtre PVC Internet Ventilation simple flux Volets roulants électriques Fibre optique",
       "dateFirst": "5 décembre 2026 à 10h23",
-      "dateLast": "6 décembre 2026 à 10h02",
-      "dateVal": 1796547720000,
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
       "maluses": [
         "Localisation : -4.0 Tiers 3",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
       "description": "BREST – LE GUELMEUR | MAISON FAMILIALE AVEC EXTENSION Située dans le quartier prisé du Guelmeur à Brest, cette maison familiale offre de beaux volumes et une organisation idéale pour la vie de famille. Dès l’entrée, vous découvrirez un bel espace de vie baigné de lumière grâce à son exposition plein sud. Dans son prolongement, la cuisine communique directement avec une belle extension réalisée en 2022, accueillant un espace salle à manger et un salon ouvert sur le jardin. Un véritable atout pour profiter de cet espace en toute saison ! Ce niveau dispose également d’un WC indépendant et d’un espace bureau avec placard aménagé. À l’étage, vous trouverez trois chambres, une salle de bains ainsi qu’un WC indépendant. Le rez-de-chaussée complète l’ensemble avec une quatrième chambre, une salle d’eau, un espace buanderie et un garage avec espace de rangement. Les atouts de cette maison : - Un emplacement recherché dans le quartier du Guelmeur - Une belle luminosité grâce à son exposition plein sud - Une extension récente (2022), tournée vers le jardin - Quatre chambres pour accueillir toute la famille - De nombreux espaces de rangement et de stockage Une maison familiale aux beaux volumes, dans un environnement recherché ! N'attendez plus pour venir la découvrir avec l'Agence Henry !"
+    },
+    {
+      "folder": "leboncoin_3323471413",
+      "ref": "M20261206-2",
+      "isSas": true,
+      "source": "Leboncoin",
+      "title": "Maison 150 m² Triangle d'Or avec garage",
+      "price": "372 000 €",
+      "priceVal": 372000,
+      "prixM2": 2480,
+      "dvfComparison": {
+        "prixM2": 2480,
+        "medianM2": 2874,
+        "diffPct": -14,
+        "sampleCount": 9,
+        "scopeLabel": "Triangle d'Or",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2026-05-28",
+            "adresse": "18 RUE DE LYON",
+            "surface": 136,
+            "prix": 220000,
+            "prixM2": 1618
+          },
+          {
+            "date": "2025-10-23",
+            "adresse": "36 RUE YVES COLLET",
+            "surface": 130,
+            "prix": 355000,
+            "prixM2": 2731
+          },
+          {
+            "date": "2025-08-28",
+            "adresse": "21 RUE REMY COPPIN",
+            "surface": 113,
+            "prix": 412850,
+            "prixM2": 3654
+          },
+          {
+            "date": "2025-07-23",
+            "adresse": "11 RUE REMY COPPIN",
+            "surface": 111,
+            "prix": 348000,
+            "prixM2": 3135
+          },
+          {
+            "date": "2025-12-12",
+            "adresse": "37 RUE LANNOURON",
+            "surface": 81,
+            "prix": 200000,
+            "prixM2": 2469
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559588059,
+          "price": "372 000 €",
+          "priceVal": 372000
+        }
+      ],
+      "score": 7,
+      "status": "Sas d'attente",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "quartier": "Triangle d'Or",
+      "tier": 1,
+      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3323471413",
+      "type": "Maison",
+      "surface": "150 m²",
+      "surfaceVal": 150,
+      "pieces": "7 pièces",
+      "prestations": "Chambres: 5 ch.",
+      "dateFirst": "6 décembre 2026 à 13h19",
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
+      "maluses": [
+        "Pas de terrasse/jardin (-1)",
+        "Malus surface (> 130m²) (-1.0)",
+        "Malus chambres (5 chambres) (-1.0)",
+        "Bonus qualité (+0.0)"
+      ],
+      "hasScreenshot": true,
+      "description": "Maison de ville rénovée, proche tram, quartier fac de médecine\n3 niveaux de 60m2\n5 chambres\n3 salles de bain\n2 toilettes\nGrand garage\nCave toute surface"
+    },
+    {
+      "folder": "leboncoin_3324254808",
+      "ref": "M20261206",
+      "isSas": true,
+      "source": "Leboncoin",
+      "title": "Maison 150 m² Triangle d'Or avec terrasse",
+      "price": "530 000 €",
+      "priceVal": 530000,
+      "prixM2": 3533,
+      "dvfComparison": {
+        "prixM2": 3533,
+        "medianM2": 2874,
+        "diffPct": 23,
+        "sampleCount": 9,
+        "scopeLabel": "Triangle d'Or",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2026-05-28",
+            "adresse": "18 RUE DE LYON",
+            "surface": 136,
+            "prix": 220000,
+            "prixM2": 1618
+          },
+          {
+            "date": "2025-10-23",
+            "adresse": "36 RUE YVES COLLET",
+            "surface": 130,
+            "prix": 355000,
+            "prixM2": 2731
+          },
+          {
+            "date": "2025-08-28",
+            "adresse": "21 RUE REMY COPPIN",
+            "surface": 113,
+            "prix": 412850,
+            "prixM2": 3654
+          },
+          {
+            "date": "2025-07-23",
+            "adresse": "11 RUE REMY COPPIN",
+            "surface": 111,
+            "prix": 348000,
+            "prixM2": 3135
+          },
+          {
+            "date": "2025-12-12",
+            "adresse": "37 RUE LANNOURON",
+            "surface": 81,
+            "prix": 200000,
+            "prixM2": 2469
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "6 décembre 2026",
+          "dateTs": 1796559587538,
+          "price": "530 000 €",
+          "priceVal": 530000
+        }
+      ],
+      "score": 6.9,
+      "status": "Sas d'attente",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "quartier": "Triangle d'Or",
+      "tier": 1,
+      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3324254808",
+      "type": "Maison",
+      "surface": "150 m²",
+      "surfaceVal": 150,
+      "pieces": "7 pièces",
+      "prestations": "Chambres: 5 ch.",
+      "dateFirst": "6 décembre 2026 à 13h19",
+      "dateLast": "6 décembre 2026 à 13h19",
+      "dateVal": 1796559540000,
+      "maluses": [
+        "Pas de parking/garage (-1.5)",
+        "Malus surface (> 130m²) (-1.0)",
+        "Malus chambres (5 chambres) (-1.0)",
+        "Bonus qualité : environnement calme, unique (+0.4)"
+      ],
+      "hasScreenshot": true,
+      "description": "Maison de ville 7 pièces 150 m²\n\nEXCLUSIVITÉ   Brest hypercentre   Maison de caractère avec jardin et 5 chambres\n Entre la rue Colbert et la rue de Lyon, dans une rue calme à sens unique, cette maison de ville de 1950 cache, à l'arrière, un jardin arboré avec terrasse. Parquets, portes à panneaux, escalier en bois et hauteur sous plafond de 2,80 m donnent du caractère à l'ensemble.\n Au rez-de-chaussée, là pièce de vie totalise 35 m2 et profitent d'une double exposition est-ouest. Côté jardin, la cuisine de 15 m2 accueille une table pour les repas du quotidien. Le séjour  s'organise autour de la cheminée.\n Les deux étages se partagent cinq chambres, un dressing, une salle de bains et une salle d'eau. Chaque niveau dispose de WC.\n Accessible depuis l'intérieur, le sous-sol offre près de 44 m2 répartis en deux espaces, dont une buanderie.\n La maison est équipée de fenêtres en PVC à double vitrage, de volets persiennes et d'une ventilation double flux. Le chauffage est assuré par une chaudière au gaz de ville de 2006, entretenue. La toiture en zinc a été vérifiée. Le budget d'énergie communiqué est d'environ 1 600 EUR par an. La taxe foncière s'élève à 1 946 EUR.\n A noter la possibilité d'extension sur le rez-de-chaussée ou de surélévation.\n\nSurface : 150 m²\n\nConsommation énergie primaire : Non communiqué\nConsommation énergie finale : 0 kWh/m²/an"
     }
   ]
 }
