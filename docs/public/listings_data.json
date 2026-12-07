@@ -1946,7 +1946,7 @@
       "ref": "A20260622",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 122 m² Branda avec deux terrasses et garage",
+      "title": "Appartement 122 m² Branda avec vue rade et garage",
       "price": "319 900 €",
       "priceVal": 319900,
       "prixM2": 2622,
@@ -2015,7 +2015,7 @@
           "priceVal": 319900
         }
       ],
-      "score": 7,
+      "score": 6.3,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest",
       "quartier": "Branda",
@@ -2032,7 +2032,9 @@
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
-        "Bonus qualité (+0.0)"
+        "Pas seul à l'étage (-0.75)",
+        "Malus état (à rafraîchir) (-0.5)",
+        "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
       "description": "Appartement 5 pièces 116 m²\n\nRéférence : SI00707-WS.\n\nPrenez de la hauteur et redécouvrez Brest sous un autre angle !\n\nBarraine Immo vous propose de découvrir ce spacieux appartement de 115,61 m², situé au 6ème étage d'un immeuble des années 50 avec ascenseur, dans le quartier prisé de Branda, à deux pas de la place de la Liberté.\n\nDès l'entrée, vous apprécierez les volumes généreux de cet appartement et sa luminosité naturelle.\n\nVéritable pièce maîtresse du bien, le salon-séjour de plus de 38 m², exposé sud-est et largement ouvert sur l'extérieur, bénéficie d'un balcon offrant une superbe vue dégagée sur la ville et la rade de Brest.\n\nLa cuisine, indépendante, aménagée et équipée, dispose d'un accès à un autre balcon fermé et filant.\n\nL'espace nuit se compose de trois chambres confortables, d'un bureau idéal pour le télétravail, de deux salles d'eau et deux WC.\n\nUn garage rue des onze martyrs ainsi deux caves viennent compléter l'ensemble.\n\nSi l'appartement offre aujourd'hui un état convenable, quelques aménagements décoratifs vous permettront de le moderniser selon vos envies et d'en révéler tout le potentiel.\n\nÀ seulement quelques pas des commerces, des restaurants, des écoles et des transports en commun, cet appartement vous permettra de profiter pleinement de la vie brestoise, sans dépendre de votre voiture.\n\nUne belle opportunité pour les amateurs de grands volumes, de lumière et de vie citadine, avec la rade de Brest pour horizon.\n\nÀ découvrir avec votre agence Barraine Immo Brest Siam.\n\nPrix : 323 300 € honoraires d'agence inclus, dont 6 % TTC à la charge de l'acquéreur, soit 305 000 € net vendeur.\n\nCopropriété comprenant 18 lots d'habitation.\nCharges courantes : 1 660,56 € par an.\nTaxe foncière : 1 235 €.\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site www.georisques.gouv.fr.\n\nSurface : 116 m²\n\nA propos de la copropriété :\nPas de procédure en cours\nStatut provisoire du syndicat : Pas de procédure en cours\nNombre de lots : 27\nDate de réalisation du diagnostic énergétique : 20/11/2026\n\nConsommation énergie primaire : 194 kWh/m²/an\nConsommation énergie finale : 177 kWh/m²/an\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
@@ -2318,7 +2320,7 @@
           "priceVal": 395200
         }
       ],
-      "score": 5.5,
+      "score": 7,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -2334,7 +2336,6 @@
       "dateVal": 1796634720000,
       "maluses": [
         "Pas de terrasse/jardin (-1.5)",
-        "Pas de parking/garage (-1.5)",
         "Malus chambres (4 pièces, 2 chambres) (-2.0)",
         "Bonus qualité : vue mer (+0.5)"
       ],
