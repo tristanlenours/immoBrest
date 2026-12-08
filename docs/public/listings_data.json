@@ -2350,7 +2350,7 @@
           "priceVal": 330000
         }
       ],
-      "score": 9,
+      "score": 7.5,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -2366,6 +2366,7 @@
       "dateVal": 1796721660000,
       "maluses": [
         "Pas de terrasse/jardin (-1.5)",
+        "Pas de parking/garage (-1.5)",
         "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
@@ -3232,7 +3233,7 @@
           "priceVal": 323300
         }
       ],
-      "score": 8.5,
+      "score": 8.3,
       "status": "Vendu ou retiré de la vente",
       "location": "12 Rue Branda, 29200 Brest",
       "quartier": "Triangle d'Or",
@@ -3248,7 +3249,7 @@
       "dateVal": 1796559540000,
       "maluses": [
         "Pas dernier étage (-0.75)",
-        "Pas seul à l'étage (-0.75)",
+        "Pas seul à l'étage (-1)",
         "Malus état (à rafraîchir) (-0.5)",
         "Bonus qualité : vue mer (+0.5)"
       ],
@@ -4680,7 +4681,7 @@
           "priceVal": 359900
         }
       ],
-      "score": 6.9,
+      "score": 7.4,
       "status": "Actif",
       "location": "Brest 29200 Saint-Michel",
       "quartier": "Saint-Michel",
@@ -4697,7 +4698,7 @@
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
-        "Bonus qualité (+0.0)"
+        "Bonus qualité : rénové (+0.5)"
       ],
       "hasScreenshot": true,
       "description": "EXCLUSIVITÉ, BREST, PILIER ROUGE, proche du centre ville, le charme de l'ancien associé au contemporain pour cette maison de 1930 en parfait état. Elle se compose au rez de chaussée d'une cuisine contemporaine équipée et aménagée ouverte sur le coin repas, d'un salon avec sa bibliothèque sur mesure, d'une véranda, à l'étage vous profiterez de deux chambres et d'une salle d'eau, d'un WC et au dernier étage se trouvent une grande chambre ainsi qu'un bureau ou dressing. Pour plus de rangements vous bénéficierez d'une grande cave. chaudière gaz de 2025.Joli jardin arboré et clos de murs proche du centre ville, collèges , lycées et transports en communs RARE SUR LE SECTEUR ."
