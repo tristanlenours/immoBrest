@@ -97,34 +97,38 @@ async function waitForPort(port, maxRetries = 15, delay = 1000) {
 async function evaluateInTab(webSocketDebuggerUrl, expression, options = {}) {
   const { waitForExpr = null, maxWaitMs = 15000 } = options;
   const ws = new global.WebSocket(webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-    setTimeout(() => reject(new Error('WebSocket timeout connecting to tab')), 5000);
-  });
-  
-  let msgId = 1;
-  function sendCommand(method, params = {}) {
-    return new Promise((resolve, reject) => {
-      const id = msgId++;
-      const handler = (event) => {
-        const msg = JSON.parse(event.data);
-        if (msg.id === id) {
-          ws.removeEventListener('message', handler);
-          if (msg.error) reject(new Error(JSON.stringify(msg.error)));
-          else resolve(msg.result);
-        }
-      };
-      ws.addEventListener('message', handler);
-      setTimeout(() => {
-        ws.removeEventListener('message', handler);
-        reject(new Error(`Chrome ne répond pas à ${method} (${CDP_TIMEOUT_MS / 1000} s)`));
-      }, CDP_TIMEOUT_MS).unref();
-      ws.send(JSON.stringify({ id, method, params }));
-    });
-  }
-  
   try {
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('WebSocket timeout connecting to tab')), 5000);
+      t.unref();
+      ws.onopen = () => { clearTimeout(t); resolve(); };
+      ws.onerror = (err) => { clearTimeout(t); reject(err); };
+    });
+    
+    let msgId = 1;
+    function sendCommand(method, params = {}) {
+      return new Promise((resolve, reject) => {
+        const id = msgId++;
+        let t;
+        const handler = (event) => {
+          const msg = JSON.parse(event.data);
+          if (msg.id === id) {
+            clearTimeout(t);
+            ws.removeEventListener('message', handler);
+            if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+            else resolve(msg.result);
+          }
+        };
+        ws.addEventListener('message', handler);
+        t = setTimeout(() => {
+          ws.removeEventListener('message', handler);
+          reject(new Error(`Chrome ne répond pas à ${method} (${CDP_TIMEOUT_MS / 1000} s)`));
+        }, CDP_TIMEOUT_MS);
+        t.unref();
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+    }
+    
     await sendCommand('Runtime.enable');
     
     // Attendre que la page cible soit réellement chargée (pas about:blank ni en cours d'hydratation).
@@ -142,8 +146,8 @@ async function evaluateInTab(webSocketDebuggerUrl, expression, options = {}) {
       await sleep(1000);
     }
     
-    // Mimic human reading delay
-    const readingDelay = Math.floor(Math.random() * 2000) + 2000;
+    // Temps de lecture naturel avant extraction
+    const readingDelay = Math.floor(Math.random() * 2500) + 2500;
     await sleep(readingDelay);
     
     const evalRes = await sendCommand('Runtime.evaluate', {
@@ -151,44 +155,46 @@ async function evaluateInTab(webSocketDebuggerUrl, expression, options = {}) {
       returnByValue: true
     });
     
-    ws.close();
     return evalRes.result.value;
-  } catch (err) {
-    ws.close();
-    throw err;
+  } finally {
+    try { ws.close(); } catch {}
   }
 }
 
 async function captureScreenshotInTab(webSocketDebuggerUrl) {
   const ws = new global.WebSocket(webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-    setTimeout(() => reject(new Error('WebSocket timeout connecting to tab')), 5000);
-  });
-  
-  let msgId = 1;
-  function sendCommand(method, params = {}) {
-    return new Promise((resolve, reject) => {
-      const id = msgId++;
-      const handler = (event) => {
-        const msg = JSON.parse(event.data);
-        if (msg.id === id) {
-          ws.removeEventListener('message', handler);
-          if (msg.error) reject(new Error(JSON.stringify(msg.error)));
-          else resolve(msg.result);
-        }
-      };
-      ws.addEventListener('message', handler);
-      setTimeout(() => {
-        ws.removeEventListener('message', handler);
-        reject(new Error(`Chrome ne répond pas à ${method} (${CDP_TIMEOUT_MS / 1000} s)`));
-      }, CDP_TIMEOUT_MS).unref();
-      ws.send(JSON.stringify({ id, method, params }));
-    });
-  }
-  
   try {
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('WebSocket timeout connecting to tab')), 5000);
+      t.unref();
+      ws.onopen = () => { clearTimeout(t); resolve(); };
+      ws.onerror = (err) => { clearTimeout(t); reject(err); };
+    });
+    
+    let msgId = 1;
+    function sendCommand(method, params = {}) {
+      return new Promise((resolve, reject) => {
+        const id = msgId++;
+        let t;
+        const handler = (event) => {
+          const msg = JSON.parse(event.data);
+          if (msg.id === id) {
+            clearTimeout(t);
+            ws.removeEventListener('message', handler);
+            if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+            else resolve(msg.result);
+          }
+        };
+        ws.addEventListener('message', handler);
+        t = setTimeout(() => {
+          ws.removeEventListener('message', handler);
+          reject(new Error(`Chrome ne répond pas à ${method} (${CDP_TIMEOUT_MS / 1000} s)`));
+        }, CDP_TIMEOUT_MS);
+        t.unref();
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+    }
+    
     await sendCommand('Page.enable');
     
     // Poll for document.readyState
@@ -338,11 +344,9 @@ async function captureScreenshotInTab(webSocketDebuggerUrl) {
       if (clipParams) captureParams.clip = clipParams;
     }
     const result = await sendCommand('Page.captureScreenshot', captureParams);
-    ws.close();
     return Buffer.from(result.data, 'base64');
-  } catch (err) {
-    ws.close();
-    throw err;
+  } finally {
+    try { ws.close(); } catch {}
   }
 }
 
@@ -592,14 +596,39 @@ async function scrapeHenry() {
 }
 
 // Recherche fixe, alignée sur les critères du projet : la dernière vue de chaque annonce en dépend,
-// elle ne doit varier ni selon l'onglet ouvert ni selon une recherche enregistrée. Elle part de
-// 250 k€ pour revoir les biens suivis passés sous le budget ; les autres sont filtrés sans ouvrir leur fiche.
-const LEBONCOIN_SEARCH_URL = 'https://www.leboncoin.fr/recherche?category=9&locations=Brest_29200__48.39043_-4.48658_5000&price=250000-600000&square=85-150&immo_sell_type=old&real_estate_type=1%2C2&owner_type=all&sort=time&order=desc';
+// elle ne doit varier ni selon l'onglet ouvert ni selon une recherche enregistrée.
+// - locations=Brest_29200 (sans rayon 5 km) évite de charger les communes limitrophes hors Brest.
+// - real_estate_type peut être découpé en deux passes : maisons (1) ou appartements (2), ou les deux (1,2).
+// - Prix à partir de 250 k€ pour revoir les biens suivis passés sous 300 k€ ; les autres sont filtrés sans ouvrir leur fiche.
+function buildLeboncoinSearchUrl(realEstateType = 'all') {
+  const typeParam = realEstateType === 'maisons' ? '1' : realEstateType === 'appartements' ? '2' : '1%2C2';
+  return `https://www.leboncoin.fr/recherche?category=9&locations=Brest_29200&price=250000-600000&square=85-150&immo_sell_type=old&real_estate_type=${typeParam}&owner_type=all&sort=time&order=desc`;
+}
 const LEBONCOIN_MAX_PAGES = 10;
+const LEBONCOIN_PAGE_SIZE = 35;
 
-// Annonces Leboncoin écartées après ouverture de leur fiche (secteur exclu, quartier non reconnu,
-// surface) : mémorisées localement pour ne pas rouvrir la fiche à chaque passage, ce qui multiplie
-// les pages chargées et déclenche le contrôle anti-robot. Une annonce est réexaminée si son prix ou
+// Rythme modéré et bornes de sécurité pour éviter de solliciter Leboncoin trop rapidement.
+const LEBONCOIN_PAGE_DELAY_MIN_MS = Number(process.env.LEBONCOIN_PAGE_DELAY_MIN_MS) || 12_000;
+const LEBONCOIN_PAGE_DELAY_MAX_MS = Number(process.env.LEBONCOIN_PAGE_DELAY_MAX_MS) || 22_000;
+const LEBONCOIN_DETAIL_DELAY_MIN_MS = Number(process.env.LEBONCOIN_DETAIL_DELAY_MIN_MS) || 10_000;
+const LEBONCOIN_DETAIL_DELAY_MAX_MS = Number(process.env.LEBONCOIN_DETAIL_DELAY_MAX_MS) || 18_000;
+const LEBONCOIN_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_MAX_DETAIL_OPENS) || 15;
+const LEBONCOIN_MAX_CONSECUTIVE_EMPTY = 2;
+
+function randomDelay(minMs, maxMs) {
+  const lo = Math.min(minMs, maxMs);
+  const hi = Math.max(minMs, maxMs);
+  return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+}
+
+function isBodyTruncated(body) {
+  const txt = String(body || '').trim();
+  if (!txt || txt.length < 40) return true;
+  return /(\.{3}|…)\s*$/.test(txt);
+}
+
+// Annonces Leboncoin écartées (secteur exclu, quartier non reconnu, surface) : mémorisées localement
+// pour ne pas réexaminer la fiche à chaque passage. Une annonce est réexaminée si son prix ou
 // sa date d'indexation change (modification, remontée), ou après FILTERED_RECHECK_DAYS.
 const FILTERED_CACHE_FILE = path.resolve(__dirname, '../../../../.cache/leboncoin_filtered.json');
 const FILTERED_RECHECK_DAYS = 30;
@@ -620,131 +649,194 @@ function saveFilteredCache(cache, dryRun) {
   fs.writeFileSync(FILTERED_CACHE_FILE, JSON.stringify(kept, null, 1));
 }
 
-async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
-  console.log('--- SCRAPING LEBONCOIN ---');
+async function openLeboncoinCdp(target, timeoutMs = CDP_TIMEOUT_MS) {
+  const ws = new global.WebSocket(target.webSocketDebuggerUrl);
+  try {
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('WebSocket timeout connecting to Leboncoin tab')), 5000);
+      t.unref();
+      ws.onopen = () => { clearTimeout(t); resolve(); };
+      ws.onerror = (err) => { clearTimeout(t); reject(err); };
+    });
+
+    let msgId = 1;
+    function sendCommand(method, params = {}, cmdTimeoutMs = timeoutMs) {
+      return new Promise((resolve, reject) => {
+        const id = msgId++;
+        let t;
+        const handler = (event) => {
+          const msg = JSON.parse(event.data);
+          if (msg.id === id) {
+            clearTimeout(t);
+            ws.removeEventListener('message', handler);
+            if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+            else resolve(msg.result);
+          }
+        };
+        ws.addEventListener('message', handler);
+        t = setTimeout(() => {
+          ws.removeEventListener('message', handler);
+          reject(new Error(`Chrome ne répond pas à ${method} (${cmdTimeoutMs / 1000} s)`));
+        }, cmdTimeoutMs);
+        t.unref();
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+    }
+
+    await sendCommand('Runtime.enable', {}, Math.min(timeoutMs, 15_000));
+    await sendCommand('Page.enable', {}, Math.min(timeoutMs, 15_000));
+    return { ws, sendCommand };
+  } catch (err) {
+    try { ws.close(); } catch {}
+    throw err;
+  }
+}
+
+async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateType = 'all' } = {}) {
+  const searchUrl = buildLeboncoinSearchUrl(realEstateType);
+  console.log(`--- SCRAPING LEBONCOIN (type: ${realEstateType}) ---`);
   const filteredCache = loadFilteredCache();
   const recheckCutoff = Date.now() - FILTERED_RECHECK_DAYS * 86400000;
   let detailOpened = 0;
   let filteredFromCache = 0;
+  let filteredFromSearch = 0;
+  let ingestedFromSearch = 0;
+  let blocked = false;
+  let partial = false;
+  let consecutiveEmptyDetails = 0;
+
   let targets = await waitForPort(9222);
   // Seul un onglet de recherche ou d'accueil convient : une fiche ouverte à la main ne donne aucun résultat.
   let target = targets.find(t => t.type === 'page' && /leboncoin\.fr\/(my-searches|recherches?\b|$)/.test(t.url));
+  let openedFreshTab = false;
+
+  async function createFreshLeboncoinTab() {
+    console.log('Opening a fresh Leboncoin tab...');
+    const res = await fetch('http://127.0.0.1:9222/json/new?https://www.leboncoin.fr/', { method: 'PUT' });
+    const fresh = await res.json();
+    openedFreshTab = true;
+    await sleep(8000);
+    const refreshed = await waitForPort(9222);
+    return refreshed.find(t => t.id === fresh.id)
+      || refreshed.find(t => t.type === 'page' && t.url.includes('leboncoin.fr') && !t.url.includes('/ad/'))
+      || fresh;
+  }
 
   if (!target) {
-    console.log('No active Leboncoin tab found. Opening a new one at leboncoin.fr...');
-    const res = await fetch('http://127.0.0.1:9222/json/new?https://www.leboncoin.fr/', { method: 'PUT' });
-    target = await res.json();
-    console.log('Waiting 10 seconds for Cloudflare bypass...');
-    await sleep(10000);
-    
-    // Refresh targets
-    targets = await waitForPort(9222);
-    target = targets.find(t => t.type === 'page' && t.url.includes('leboncoin.fr') && !t.url.includes('/ad/')) || target;
+    target = await createFreshLeboncoinTab();
   }
-  
+
   console.log('Connecting to Leboncoin tab WebSocket...');
-  const ws = new global.WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-    setTimeout(() => reject(new Error('WebSocket timeout connecting to Leboncoin tab')), 5000).unref();
-  });
-  
-  let msgId = 1;
-  function sendCommand(method, params = {}) {
-    return new Promise((resolve, reject) => {
-      const id = msgId++;
-      const handler = (event) => {
-        const msg = JSON.parse(event.data);
-        if (msg.id === id) {
-          ws.removeEventListener('message', handler);
-          if (msg.error) reject(new Error(JSON.stringify(msg.error)));
-          else resolve(msg.result);
-        }
-      };
-      ws.addEventListener('message', handler);
-      setTimeout(() => {
-        ws.removeEventListener('message', handler);
-        reject(new Error(`Chrome ne répond pas à ${method} (${CDP_TIMEOUT_MS / 1000} s)`));
-      }, CDP_TIMEOUT_MS).unref();
-      ws.send(JSON.stringify({ id, method, params }));
-    });
+  let cdp;
+  try {
+    cdp = await openLeboncoinCdp(target);
+  } catch (err) {
+    if (openedFreshTab) throw err;
+    console.warn(`[WARNING] Onglet Leboncoin existant injoignable (${err.message}). Ouverture d'un nouvel onglet propre...`);
+    target = await createFreshLeboncoinTab();
+    cdp = await openLeboncoinCdp(target);
   }
-  
-  await sendCommand('Runtime.enable');
-  
-  // Extract listing URLs and ads from all requested pages
+
   const allAds = [];
   const seenUrls = new Set();
-  await sendCommand('Page.enable');
-  
-  for (let pageNum = 1; pageNum <= LEBONCOIN_MAX_PAGES; pageNum++) {
-    let pageUrl = LEBONCOIN_SEARCH_URL;
-    if (pageNum > 1) {
-      if (pageUrl.includes('?')) {
-        pageUrl += `&page=${pageNum}`;
-      } else {
-        pageUrl += `?page=${pageNum}`;
-      }
-    }
-    
-    console.log(`Navigating to Leboncoin search page ${pageNum}...`);
-    await sendCommand('Page.navigate', { url: pageUrl });
 
-    // Attente adaptative : laisse le temps à Next.js d'hydrater searchData (jusqu'à 18s en page 1, 12s ensuite).
-    await sleep(4000);
-    const maxPolls = pageNum === 1 ? 7 : 4;
-    let ads = null;
-    let diag = null;
-    for (let attempt = 0; attempt <= maxPolls; attempt++) {
-      const nextDataRes = await sendCommand('Runtime.evaluate', {
-        expression: `(() => {
-          const searchData = typeof window.__NEXT_DATA__ !== 'undefined'
-            ? window.__NEXT_DATA__?.props?.pageProps?.searchData
-            : null;
-          if (searchData && Array.isArray(searchData.ads)) {
-            return { ok: true, ads: searchData.ads };
-          }
-          return {
-            ok: false,
-            url: location.href,
-            title: document.title,
-            readyState: document.readyState
-          };
-        })()`,
-        returnByValue: true
-      });
-      const val = nextDataRes?.result?.value;
-      if (val && val.ok) {
-        ads = val.ads;
+  try {
+    const { sendCommand } = cdp;
+    for (let pageNum = 1; pageNum <= LEBONCOIN_MAX_PAGES; pageNum++) {
+      if (pageNum > 1) {
+        const pageDelay = randomDelay(LEBONCOIN_PAGE_DELAY_MIN_MS, LEBONCOIN_PAGE_DELAY_MAX_MS);
+        console.log(`Pause ${(pageDelay / 1000).toFixed(1)}s avant la page ${pageNum}...`);
+        await sleep(pageDelay);
+      }
+
+      let pageUrl = searchUrl;
+      if (pageNum > 1) {
+        pageUrl += (pageUrl.includes('?') ? '&' : '?') + `page=${pageNum}`;
+      }
+
+      console.log(`Navigating to Leboncoin search page ${pageNum}...`);
+      await sendCommand('Page.navigate', { url: pageUrl });
+
+      // Attente adaptative : laisse le temps à Next.js d'hydrater searchData (jusqu'à 18s en page 1, 14s ensuite).
+      await sleep(5000);
+      const maxPolls = pageNum === 1 ? 7 : 5;
+      let ads = null;
+      let maxPages = null;
+      let totalAds = null;
+      let diag = null;
+      for (let attempt = 0; attempt <= maxPolls; attempt++) {
+        const nextDataRes = await sendCommand('Runtime.evaluate', {
+          expression: `(() => {
+            const searchData = typeof window.__NEXT_DATA__ !== 'undefined'
+              ? window.__NEXT_DATA__?.props?.pageProps?.searchData
+              : null;
+            if (searchData && Array.isArray(searchData.ads)) {
+              return {
+                ok: true,
+                ads: searchData.ads,
+                maxPages: typeof searchData.max_pages === 'number' ? searchData.max_pages : null,
+                total: typeof searchData.total === 'number' ? searchData.total : null
+              };
+            }
+            return {
+              ok: false,
+              url: location.href,
+              title: document.title,
+              readyState: document.readyState
+            };
+          })()`,
+          returnByValue: true
+        });
+        const val = nextDataRes?.result?.value;
+        if (val && val.ok) {
+          ads = val.ads;
+          maxPages = val.maxPages;
+          totalAds = val.total;
+          break;
+        }
+        diag = val;
+        if (attempt < maxPolls) await sleep(2000);
+      }
+
+      if (ads === null) {
+        if (diag) {
+          console.warn(`[DIAGNOSTIC] Page ${pageNum} sans searchData (url=${diag.url}, title="${diag.title}", readyState=${diag.readyState})`);
+        }
+        blocked = true;
+        if (pageNum > 1) partial = true;
+        console.warn(`[CIRCUIT BREAKER] Page ${pageNum} sans searchData : arrêt immédiat de la pagination et des ouvertures de fiches.`);
         break;
       }
-      diag = val;
-      if (attempt < maxPolls) await sleep(2000);
-    }
 
-    if (!ads || ads.length === 0) {
-      if (ads === null && diag) {
-        console.warn(`[DIAGNOSTIC] Page ${pageNum} sans searchData (url=${diag.url}, title="${diag.title}", readyState=${diag.readyState})`);
+      if (ads.length === 0) {
+        console.log(`No ads found on page ${pageNum}. Stopping.`);
+        break;
       }
-      console.log(`No ads found on page ${pageNum}. Stopping.`);
-      break;
+
+      console.log(`Page ${pageNum}: Found ${ads.length} ads in Next.js state${totalAds != null ? ` (total annoncé : ${totalAds})` : ''}.`);
+      for (const ad of ads) {
+        if (!ad.url) continue;
+        let adUrl = ad.url;
+        if (!adUrl.startsWith('http')) {
+          adUrl = 'https://www.leboncoin.fr' + adUrl;
+        }
+        if (seenUrls.has(adUrl)) continue;
+        seenUrls.add(adUrl);
+        allAds.push({ ad, url: adUrl });
+      }
+
+      if ((maxPages && pageNum >= maxPages) || ads.length < LEBONCOIN_PAGE_SIZE) {
+        console.log(`Dernière page atteinte (page ${pageNum}, ${ads.length} annonces).`);
+        break;
+      }
     }
-    
-    console.log(`Page ${pageNum}: Found ${ads.length} ads in Next.js state.`);
-    for (const ad of ads) {
-      if (!ad.url) continue;
-      let adUrl = ad.url;
-      if (!adUrl.startsWith('http')) {
-        adUrl = 'https://www.leboncoin.fr' + adUrl;
-      }
-      if (seenUrls.has(adUrl)) continue;
-      seenUrls.add(adUrl);
-      allAds.push({ ad, url: adUrl });
+  } finally {
+    try { cdp.ws.close(); } catch {}
+    if (openedFreshTab && target?.id) {
+      await fetch(`http://127.0.0.1:9222/json/close/${target.id}`).catch(() => {});
     }
   }
-  
-  ws.close();
+
   console.log(`Extracted a total of ${allAds.length} unique ads from search results.`);
   
   const results = [];
@@ -771,26 +863,33 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
       continue;
     }
 
+    const realEstateTypeAttr = ad.attributes && ad.attributes.find(a => a.key === 'real_estate_type');
+    const realEstateTypeLabel = (realEstateTypeAttr?.value_label || '').toLowerCase();
+    const isMaisonFromSearch = realEstateTypeAttr?.value === '1'
+      || realEstateTypeLabel.includes('maison')
+      || url.includes('maison')
+      || (ad.subject || '').toLowerCase().includes('maison');
+    const searchType = isMaisonFromSearch ? 'Maison' : (known?.type || 'Appartement');
+    const city = ad.location?.city_label || ad.location?.city || 'Brest';
+    const pubDateStr = formatLeboncoinDate(ad.first_publication_date || ad.index_date || ad.published_date);
+    const surfaceAttr = ad.attributes && ad.attributes.find(a => a.key === 'square');
+    const surfaceStr = surfaceAttr ? surfaceAttr.value_label : '';
+    const piecesAttr = ad.attributes && ad.attributes.find(a => a.key === 'rooms');
+    const pieces = piecesAttr ? piecesAttr.value_label : '';
+    const floorAttr = ad.attributes && ad.attributes.find(a => a.key === 'floor_number');
+    const floor = floorAttr ? floorAttr.value_label : '';
+    const bedroomsAttr = ad.attributes && ad.attributes.find(a => a.key === 'bedrooms');
+    const bedrooms = bedroomsAttr ? `Chambres: ${bedroomsAttr.value_label}` : '';
+    const searchBody = typeof ad.body === 'string' ? ad.body.trim() : '';
+
     const priceMatches = !!known && known.price === (adPrice !== null ? Number(adPrice) : null);
-    let indexTime = 0;
-    if (ad.index_date) {
-      indexTime = new Date(ad.index_date.replace(' ', 'T')).getTime();
-    }
 
-    if (priceMatches && lastSearchTime > 0 && indexTime < lastSearchTime) {
-      // SKIP DETAIL PAGE LOAD - Listing is already saved and has not been modified since last search
-      const pubDateStr = formatLeboncoinDate(ad.first_publication_date || ad.index_date || ad.published_date);
+    // Annonce déjà suivie au même prix : inutile d'ouvrir la fiche, même si l'agence a remonté l'annonce (index_date).
+    if (known && priceMatches) {
       console.log(`[SKIPPED DETAIL - UNCHANGED] ${ad.subject} (${priceKey} €) | Last seen updated on save.`);
-
-      const realEstateTypeAttr = ad.attributes && ad.attributes.find(a => a.key === 'real_estate_type');
-      const realEstateTypeLabel = (realEstateTypeAttr?.value_label || '').toLowerCase();
-      const isMaison = realEstateTypeAttr?.value === '1'
-        || realEstateTypeLabel.includes('maison')
-        || url.includes('maison')
-        || (ad.subject || '').toLowerCase().includes('maison');
-      const type = isMaison ? 'Maison' : (known?.type || 'Appartement');
-      const city = ad.location.city_label || ad.location.city || 'Brest';
-
+      const bestDesc = (searchBody && searchBody.length > (known.description || '').trim().length)
+        ? searchBody
+        : (known.description || '');
       results.push({
         source: 'Leboncoin',
         url,
@@ -798,20 +897,20 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
         title: ad.subject,
         price: formatPrice(adPrice),
         location: city,
-        description: known.description || '',
-        type,
+        description: bestDesc,
+        type: searchType,
         publicationDate: pubDateStr,
         specs: {
-          surface: (ad.attributes && ad.attributes.find(a => a.key === 'square')) ? ad.attributes.find(a => a.key === 'square').value_label : '',
-          pieces: (ad.attributes && ad.attributes.find(a => a.key === 'rooms')) ? ad.attributes.find(a => a.key === 'rooms').value_label : '',
-          floor: (ad.attributes && ad.attributes.find(a => a.key === 'floor_number')) ? ad.attributes.find(a => a.key === 'floor_number').value_label : '',
-          prestations: (ad.attributes && ad.attributes.find(a => a.key === 'bedrooms')) ? `Chambres: ${ad.attributes.find(a => a.key === 'bedrooms').value_label}` : ''
+          surface: surfaceStr,
+          pieces,
+          floor,
+          prestations: bedrooms
         }
       });
       continue;
     }
 
-    // Déjà écartée sur sa fiche, et inchangée depuis : inutile de la rouvrir.
+    // Déjà écartée précédemment, et inchangée depuis : inutile de la réexaminer.
     const cachedFilter = known ? null : filteredCache[listingId];
     if (cachedFilter && cachedFilter.index_date === (ad.index_date || null) && cachedFilter.price === priceKey
         && Date.parse(cachedFilter.checked_at) >= recheckCutoff) {
@@ -823,9 +922,69 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
       filteredCache[listingId] = { index_date: ad.index_date || null, price: priceKey, reason, checked_at: new Date().toISOString() };
     };
 
+    // Pré-filtrage directement depuis searchData (0 onglet ouvert) :
+    // 1. Surface hors 85-150 m² si connue dans les attributs
+    const searchSurfaceNum = extractSurface(ad.subject || '', searchBody, surfaceStr);
+    if (searchSurfaceNum !== null && (searchSurfaceNum < 85 || searchSurfaceNum > 150)) {
+      const reason = `surface ${searchSurfaceNum} m² hors 85-150 m²`;
+      filteredFromSearch++;
+      logFiltered('Leboncoin', url, ad.subject, adPrice, `${reason} (liste)`);
+      rememberFilter(reason);
+      continue;
+    }
+
+    // 2. Exclusions géographiques ou absence de quartier si la description est complète dans searchData
+    const bodyTruncated = isBodyTruncated(searchBody);
+    const searchExcluded = isExcluded(ad.subject || '', searchBody, city);
+    if (searchExcluded && (!bodyTruncated || searchExcluded !== 'aucun quartier reconnu')) {
+      filteredFromSearch++;
+      logFiltered('Leboncoin', url, ad.subject, adPrice, `${searchExcluded} (liste)`);
+      rememberFilter(searchExcluded);
+      continue;
+    }
+
+    // Si la description complète est déjà dans searchData, on n'ouvre la fiche que pour une capture
+    // d'annonce nouvelle/modifiée à fort score (>= 5/10), et dans la limite du quota d'ouvertures.
+    if (!bodyTruncated) {
+      const quickScore = quickScoreProperty(ad.subject || '', searchBody, city, searchType);
+      const wantsScreenshot = quickScore >= 5.0 && !(known && priceMatches);
+      if (!wantsScreenshot || blocked || detailOpened >= LEBONCOIN_MAX_DETAIL_OPENS) {
+        if (searchSurfaceNum === null) {
+          const reason = 'surface inconnue hors 85-150 m²';
+          filteredFromSearch++;
+          logFiltered('Leboncoin', url, ad.subject, adPrice, `${reason} (liste)`);
+          rememberFilter(reason);
+          continue;
+        }
+        ingestedFromSearch++;
+        results.push({
+          source: 'Leboncoin',
+          url,
+          photos: photosFromLeboncoinAd(ad),
+          title: (ad.subject || '').trim(),
+          price: formatPrice(adPrice),
+          location: city,
+          description: searchBody,
+          type: searchType,
+          publicationDate: pubDateStr,
+          specs: {
+            surface: searchSurfaceNum + ' m²',
+            pieces,
+            floor,
+            prestations: bedrooms
+          },
+          quickScore
+        });
+        continue;
+      }
+    } else if (blocked || detailOpened >= LEBONCOIN_MAX_DETAIL_OPENS) {
+      console.warn(`[SKIPPED - ${blocked ? 'CIRCUIT BREAKER' : 'QUOTA FICHES'}] Ouverture reportée pour ${url}`);
+      continue;
+    }
+
     try {
-      const delayBeforeOpen = Math.floor(Math.random() * 3000) + 3000;
-      console.log(`Waiting ${delayBeforeOpen}ms to mimic human delay...`);
+      const delayBeforeOpen = randomDelay(LEBONCOIN_DETAIL_DELAY_MIN_MS, LEBONCOIN_DETAIL_DELAY_MAX_MS);
+      console.log(`Pause ${(delayBeforeOpen / 1000).toFixed(1)}s avant ouverture de la fiche...`);
       await sleep(delayBeforeOpen);
       
       console.log(`Opening Leboncoin ad: ${url}`);
@@ -872,7 +1031,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
         const text = adData.text || '';
         
         const parsedPrice = adPrice ? adPrice : parsePrice(text.match(/([\d\s\u202f]+)€/)?.[1] || 'Non renseigné');
-        const location = ad.location.city_label || ad.location.city || 'Brest';
+        const location = city;
         
         let description = (adData.nextDesc || '').trim();
         if (!description) {
@@ -890,12 +1049,17 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
             description = descText.substring(0, descEndIndex).trim();
           }
         }
-        if (!description && typeof ad.body === 'string' && ad.body.trim()) {
-          description = ad.body.trim();
+        if (!description && searchBody) {
+          description = searchBody;
         }
 
         const detailEmpty = !rawH1 && !description;
         if (detailEmpty) {
+          consecutiveEmptyDetails++;
+          if (consecutiveEmptyDetails >= LEBONCOIN_MAX_CONSECUTIVE_EMPTY) {
+            blocked = true;
+            console.warn(`[CIRCUIT BREAKER] ${consecutiveEmptyDetails} fiches détail vides consécutives : arrêt des ouvertures Leboncoin.`);
+          }
           if (known) {
             description = known.description || '';
             console.warn(`[WARNING] Fiche détail Leboncoin vide pour ${url} : conservation des données existantes (${known.id}).`);
@@ -903,6 +1067,8 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
             console.warn(`[SKIPPED - DETAIL VIDE] Fiche détail Leboncoin non chargée/bloquée pour ${url} (non mise en cache).`);
             continue;
           }
+        } else {
+          consecutiveEmptyDetails = 0;
         }
         
         // Strict exclusions
@@ -914,8 +1080,6 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
         }
         
         // 2. Surface filter: [85, 150] m²
-        const surfaceAttr = ad.attributes && ad.attributes.find(a => a.key === 'square');
-        const surfaceStr = surfaceAttr ? surfaceAttr.value_label : '';
         const surfaceNum = extractSurface(title, description, surfaceStr);
         if (surfaceNum === null || surfaceNum < 85 || surfaceNum > 150) {
           const reason = `surface ${surfaceNum === null ? 'inconnue' : surfaceNum + ' m²'} hors 85-150 m²`;
@@ -930,17 +1094,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
           continue;
         }
         
-        const piecesAttr = ad.attributes && ad.attributes.find(a => a.key === 'rooms');
-        const pieces = piecesAttr ? piecesAttr.value_label : '';
-        
-        const floorAttr = ad.attributes && ad.attributes.find(a => a.key === 'floor_number');
-        const floor = floorAttr ? floorAttr.value_label : '';
-        
-        const realEstateTypeAttr = ad.attributes && ad.attributes.find(a => a.key === 'real_estate_type');
-        const realEstateTypeLabel = (realEstateTypeAttr?.value_label || '').toLowerCase();
-        const isMaison = realEstateTypeAttr?.value === '1'
-          || realEstateTypeLabel.includes('maison')
-          || url.includes('maison')
+        const isMaison = isMaisonFromSearch
           || title.toLowerCase().includes('maison')
           || text.toLowerCase().includes('type de bien\n\nmaison');
         const type = (detailEmpty && known?.type) ? known.type : (isMaison ? 'Maison' : 'Appartement');
@@ -967,12 +1121,12 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
           location,
           description,
           type,
-          publicationDate: formatLeboncoinDate(ad.first_publication_date || ad.index_date || ad.published_date),
+          publicationDate: pubDateStr,
           specs: {
             surface: surfaceNum + ' m²',
             pieces,
             floor,
-            prestations: (ad.attributes && ad.attributes.find(a => a.key === 'bedrooms')) ? `Chambres: ${ad.attributes.find(a => a.key === 'bedrooms').value_label}` : ''
+            prestations: bedrooms
           },
           screenshotBuffer,
           quickScore: score
@@ -980,7 +1134,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
       } catch (e) {
         console.error(`Error evaluating detail for ${url}:`, e.message);
       } finally {
-        await fetch(`http://127.0.0.1:9222/json/close/${tab.id}`);
+        await fetch(`http://127.0.0.1:9222/json/close/${tab.id}`).catch(() => {});
       }
     } catch (e) {
       console.error(`Error opening tab for ${url}:`, e.message);
@@ -988,8 +1142,8 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false) {
   }
 
   saveFilteredCache(filteredCache, dryRun);
-  console.log(`Leboncoin : ${detailOpened} fiche(s) ouverte(s), ${filteredFromCache} écartée(s) d'après le cache sans ouverture.`);
-  return results;
+  console.log(`Leboncoin : ${detailOpened} fiche(s) ouverte(s), ${ingestedFromSearch} lue(s) depuis la liste, ${filteredFromSearch} filtrée(s) depuis la liste, ${filteredFromCache} écartée(s) d'après le cache.`);
+  return { results, blocked, partial };
 }
 
 async function scrapeLuxior() {
@@ -1013,9 +1167,9 @@ async function scrapeLuxior() {
   
   // Extract all detail links in Chrome tab
   const pageData = await evaluateInTab(tab.webSocketDebuggerUrl, `(() => {
-    // Get all links matching /bien/[slug]
+    // Get all links matching /bien/[slug] (strip #anchors like #cmplz-*)
     const links = Array.from(document.querySelectorAll('a'))
-      .map(a => a.href)
+      .map(a => (a.href || '').split('#')[0])
       .filter(href => href && href.includes('/bien/') && !href.includes('wp-content'));
     return [...new Set(links)];
   })()`);
@@ -1641,13 +1795,22 @@ async function touchRejected(row) {
   await store.update(row.id, { last_seen_at: new Date().toISOString() });
 }
 
+function isCoveredByRun(row, sourcesRun, leboncoinTypeFilter = null) {
+  return Object.keys(linksFromRow(row)).some(key => {
+    const site = siteOfLinkKey(key);
+    if (!sourcesRun.has(site)) return false;
+    if (site === 'leboncoin' && leboncoinTypeFilter && row.type !== leboncoinTypeFilter) return false;
+    return true;
+  });
+}
+
 // Les annonces écartées pour note ≤ 5 ne servent qu'à ne pas être reproposées : une fois disparues
 // des sites (non revues depuis 14 jours), elles sont supprimées, sans archive.
-async function purgeLowScoreRejects(sourcesRun) {
+async function purgeLowScoreRejects(sourcesRun, leboncoinTypeFilter = null) {
   const fourteenDaysAgo = Date.now() - 14 * 24 * 60 * 60 * 1000;
   for (const row of store.byReviewStatus('rejected')) {
     if (row.decided_by !== 'auto' || !(row.reject_reason || '').startsWith(LOW_SCORE_REASON)) continue;
-    if (!Object.keys(linksFromRow(row)).some(key => sourcesRun.has(siteOfLinkKey(key)))) continue;
+    if (!isCoveredByRun(row, sourcesRun, leboncoinTypeFilter)) continue;
     const lastSeenMs = row.last_seen_at ? new Date(row.last_seen_at).getTime() : 0;
     if (lastSeenMs >= fourteenDaysAgo) continue;
     await store.remove(row.id);
@@ -1657,7 +1820,7 @@ async function purgeLowScoreRejects(sourcesRun) {
   }
 }
 
-async function markSoldProperties(seenIds, sourcesRun) {
+async function markSoldProperties(seenIds, sourcesRun, leboncoinTypeFilter = null) {
   console.log('\nChecking for sold/removed properties...');
   const fourteenDaysAgo = Date.now() - 14 * 24 * 60 * 60 * 1000; // 2 semaines (14 jours)
 
@@ -1665,9 +1828,9 @@ async function markSoldProperties(seenIds, sourcesRun) {
     if (seenIds.has(row.id)) continue;
     if (row.market_status === SOLD_STATUS) continue;
 
-    // Une annonce n'est jugée que si l'une de ses sources a été interrogée avec succès dans cette exécution.
+    // Une annonce n'est jugée que si l'une de ses sources (et son type pour Leboncoin) a été interrogée avec succès.
     const links = linksFromRow(row);
-    if (!Object.keys(links).some(key => sourcesRun.has(siteOfLinkKey(key)))) continue;
+    if (!isCoveredByRun(row, sourcesRun, leboncoinTypeFilter)) continue;
 
     let reason = '';
 
@@ -1836,6 +1999,7 @@ async function saveOrUpdateProperty(p) {
   const effectiveSurface = Number.isFinite(surfaceNum) ? surfaceNum : (existing?.surface ?? null);
   const effectiveQuartier = detectQuartier(p.title, effectiveDescription || '', p.location)?.name
     || (existing ? detectQuartier(existing.title, existing.description || '', existing.location)?.name || '' : '');
+  const hasExactAddress = s => /\b\d+[a-z]?\s+(?:rue|avenue|boulevard|place|impasse|all[eé]e|quai|cours|square|passage|route|chemin|venelle)\b/i.test(String(s || ''));
   const fields = {
     source: titlePrefix,
     market_status: marketStatus,
@@ -1846,11 +2010,11 @@ async function saveOrUpdateProperty(p) {
       complement: existing?.ai_analysis ? existing.ai_analysis.complement_titre : keywordComplement(effectiveType, p.title, effectiveDescription || '', p.location)
     }),
     type: effectiveType,
-    location: p.location || existing?.location || 'Brest',
+    location: hasExactAddress(existing?.location) ? existing.location : (p.location || existing?.location || 'Brest'),
     price: priceNum,
     surface: effectiveSurface,
     pieces: piecesNum ?? existing?.pieces ?? null,
-    floor: p.specs.floor || existing?.floor || null,
+    floor: existing?.floor || p.specs.floor || null,
     prestations: p.specs.prestations || existing?.prestations || null,
     description: effectiveDescription,
     url: linkFields.url,
@@ -1895,11 +2059,23 @@ function parseArgs(argv) {
   if (unknown.length > 0) {
     throw new Error(`Sources inconnues : ${unknown.join(', ')} (valeurs possibles : ${all.join(', ')})`);
   }
-  return { sources: new Set(sources), dryRun: argv.includes('--dry-run') };
+  const typeArg = argv.find(a => a.startsWith('--real-estate-type='));
+  const rawType = typeArg ? typeArg.slice('--real-estate-type='.length).trim().toLowerCase() : 'all';
+  const typeMap = {
+    all: 'all', '1,2': 'all', '1%2c2': 'all',
+    maisons: 'maisons', maison: 'maisons', '1': 'maisons',
+    appartements: 'appartements', appartement: 'appartements', '2': 'appartements'
+  };
+  const realEstateType = typeMap[rawType];
+  if (!realEstateType) {
+    throw new Error(`Type de bien inconnu : ${rawType} (valeurs possibles : all, maisons, appartements)`);
+  }
+  return { sources: new Set(sources), dryRun: argv.includes('--dry-run'), realEstateType };
 }
 
-function pipelineName(sources) {
-  if (sources.has('leboncoin')) return sources.size === 1 ? 'fetch-leboncoin' : 'fetch-all';
+function pipelineName(sources, realEstateType = 'all') {
+  const suffix = realEstateType !== 'all' && sources.has('leboncoin') ? `-${realEstateType}` : '';
+  if (sources.has('leboncoin')) return (sources.size === 1 ? 'fetch-leboncoin' : 'fetch-all') + suffix;
   return 'fetch-agencies';
 }
 
@@ -1916,22 +2092,24 @@ function printNewListings() {
 }
 
 async function run() {
-  const { sources, dryRun } = parseArgs(process.argv.slice(2));
-  console.log(`Starting Brest real estate fetch scraper (sources: ${[...sources].join(', ')}${dryRun ? ', DRY-RUN' : ''})...`);
+  const { sources, dryRun, realEstateType } = parseArgs(process.argv.slice(2));
+  const leboncoinTypeFilter = realEstateType === 'maisons' ? 'Maison' : realEstateType === 'appartements' ? 'Appartement' : null;
+  console.log(`Starting Brest real estate fetch scraper (sources: ${[...sources].join(', ')}${realEstateType !== 'all' ? `, type: ${realEstateType}` : ''}${dryRun ? ', DRY-RUN' : ''})...`);
 
   store = new ListingStore({ dryRun });
   await store.load();
   console.log(`${store.rows.size} annonces connues en base.`);
-  await store.startRun(pipelineName(sources));
+  await store.startRun(pipelineName(sources, realEstateType));
 
   const failures = [];
   const sourceRuns = {};
+  let leboncoinBlocked = false;
   try {
     const lastSearchTime = sources.has('leboncoin') ? await store.lastLeboncoinSearch() : 0;
 
     const scrapers = [
       ['henry', () => scrapeHenry()],
-      ['leboncoin', () => scrapeLeboncoin(lastSearchTime, dryRun)],
+      ['leboncoin', () => scrapeLeboncoin(lastSearchTime, dryRun, { realEstateType })],
       ['luxior', () => scrapeLuxior()],
       ['barraine', () => scrapeBarraine()],
       ['human', () => scrapeHuman()]
@@ -1944,21 +2122,38 @@ async function run() {
       if (!sources.has(key)) continue;
       const started_at = new Date().toISOString();
       try {
-        const results = await scrape();
+        const raw = await scrape();
+        const isLbcObj = key === 'leboncoin' && raw && !Array.isArray(raw);
+        const results = isLbcObj ? raw.results : raw;
+        const partial = isLbcObj ? Boolean(raw.partial) : false;
+        const blocked = isLbcObj ? Boolean(raw.blocked) : false;
+        if (blocked) leboncoinBlocked = true;
+
         allResults.push(...results);
         foundBySource[key] = results.length;
-        sourceRuns[key] = { started_at, finished_at: new Date().toISOString(), found: results.length, status: results.length === 0 ? 'empty' : 'ok' };
+        sourceRuns[key] = {
+          started_at,
+          finished_at: new Date().toISOString(),
+          found: results.length,
+          status: results.length === 0 ? 'empty' : (partial ? 'partial' : 'ok')
+        };
         if (results.length === 0) {
           // Une source muette (blocage, page vide) ne doit pas servir à déclarer des annonces vendues.
           console.warn(`[WARNING] Aucune annonce récupérée sur ${key} : source ignorée pour la détection des ventes.`);
           store.audit({ type: 'warning', source: key, title: key, detail: 'aucune annonce récupérée (blocage ou page vide)' });
           if (key === 'leboncoin') {
+            leboncoinBlocked = true;
             failures.push(`${key}: aucune annonce récupérée (blocage anti-bot ou page vide)`);
           }
+        } else if (partial) {
+          console.warn(`[WARNING] Relevé ${key} incomplet (pagination interrompue par le coupe-circuit) : source ignorée pour la détection des ventes.`);
+          store.audit({ type: 'warning', source: key, title: key, detail: 'relevé partiel (pagination interrompue)' });
+          failures.push(`${key}: relevé partiel (pagination interrompue par blocage)`);
         } else {
           succeeded.add(key);
         }
       } catch (err) {
+        if (key === 'leboncoin') leboncoinBlocked = true;
         failures.push(`${key}: ${err.message}`);
         sourceRuns[key] = { started_at, finished_at: new Date().toISOString(), found: 0, status: 'error', error: err.message };
         console.error(`[ERROR] Scraper ${key} en échec :`, err.message);
@@ -2010,8 +2205,8 @@ async function run() {
     }
 
     try {
-      await markSoldProperties(seenIds, succeeded);
-      await purgeLowScoreRejects(succeeded);
+      await markSoldProperties(seenIds, succeeded, leboncoinTypeFilter);
+      await purgeLowScoreRejects(succeeded, leboncoinTypeFilter);
     } catch (err) {
       console.error('Error marking sold properties:', err.message);
     }
@@ -2020,7 +2215,7 @@ async function run() {
     const aiEnabled = !process.argv.includes('--no-ai') && process.env.IMMO_NO_AI !== '1';
     console.log(`\nEnriching listings (photos, ${aiEnabled ? 'AI analysis, ' : 'no-ai, '}titles)...`);
     try {
-      await enrichAll(store, { ai: aiEnabled });
+      await enrichAll(store, { ai: aiEnabled, leboncoinPhotos: !leboncoinBlocked });
     } catch (err) {
       failures.push(`enrichment: ${err.message}`);
       console.error('Error enriching listings:', err.message);

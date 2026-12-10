@@ -3,10 +3,17 @@
 # Lancé par l'automatisation quotidienne Antigravity (« Veille quotidienne ImmoBrest »).
 #
 # Usage manuel :
-#   powershell -File scripts\run_local_fetch.ps1            # exécution complète
-#   powershell -File scripts\run_local_fetch.ps1 -DryRun    # scrape sans rien écrire (base, git)
+#   powershell -File scripts\run_local_fetch.ps1                                              # exécution complète
+#   powershell -File scripts\run_local_fetch.ps1 -RealEstateType maisons                      # passe 1 : maisons + agences
+#   powershell -File scripts\run_local_fetch.ps1 -RealEstateType appartements -Sources leboncoin  # passe 2 : appartements (2h plus tard)
+#   powershell -File scripts\run_local_fetch.ps1 -DryRun                                      # scrape sans rien écrire (base, git)
 
-param([switch]$DryRun)
+param(
+  [switch]$DryRun,
+  [ValidateSet('all', 'maisons', 'appartements')]
+  [string]$RealEstateType = 'all',
+  [string]$Sources = 'leboncoin,henry,barraine,luxior'
+)
 
 # Continue : git écrit sa progression sur stderr, ce que « Stop » traiterait comme une erreur.
 $ErrorActionPreference = 'Continue'
@@ -26,7 +33,8 @@ if ($env:COMPUTERNAME -ne $fetchHost) {
 $logDir = Join-Path $root 'logs'
 New-Item -ItemType Directory -Force $logDir | Out-Null
 Get-ChildItem $logDir -Filter 'local_fetch_*.log' | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) } | Remove-Item -Force
-Start-Transcript -Path (Join-Path $logDir ('local_fetch_{0:yyyyMMdd_HHmmss}.log' -f (Get-Date))) | Out-Null
+$logSuffix = if ($RealEstateType -ne 'all') { "_$RealEstateType" } else { '' }
+Start-Transcript -Path (Join-Path $logDir ('local_fetch_{0:yyyyMMdd_HHmmss}{1}.log' -f (Get-Date), $logSuffix)) | Out-Null
 
 function Invoke-Native([string]$Exe, [string[]]$Arguments) {
   & $Exe @Arguments 2>&1 | Out-Host
@@ -48,10 +56,13 @@ $failed = $false
 $startedChrome = $null
 
 try {
-  Write-Host "=== Fetch local ImmoBrest $(Get-Date -Format 'yyyy-MM-dd HH:mm') $(if ($DryRun) { '(DRY-RUN)' }) ==="
+  $passLabel = if ($RealEstateType -ne 'all') { " [$RealEstateType]" } else { '' }
+  Write-Host "=== Fetch local ImmoBrest $(Get-Date -Format 'yyyy-MM-dd HH:mm')$passLabel $(if ($DryRun) { '(DRY-RUN)' }) ==="
 
-  # 1. Chrome en mode debug (profil dédié, connecté à Leboncoin)
-  if (-not (Test-DebugPort)) {
+  # 1. Chrome en mode debug (profil dédié, connecté à Leboncoin) si une source Chrome est demandée
+  $sourceList = $Sources.Split(',') | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ }
+  $needsChrome = ($sourceList -contains 'leboncoin') -or ($sourceList -contains 'luxior')
+  if ($needsChrome -and -not (Test-DebugPort)) {
     $chrome = @(
       "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
       "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
@@ -76,8 +87,8 @@ try {
     Invoke-Native 'git' @('pull', '--rebase', '--autostash', 'origin', 'main')
   }
 
-  # 3. Fetch complet (le code de sortie est non nul si une source échoue ; on continue pour mettre le site à jour)
-  $fetchArgs = @('--env-file=.env', '.agents/skills/leboncoin_fetch/scripts/fetch_listings.js', '--sources=leboncoin,henry,barraine,luxior')
+  # 3. Fetch (le code de sortie est non nul si une source échoue ; on continue pour mettre le site à jour)
+  $fetchArgs = @('--env-file=.env', '.agents/skills/leboncoin_fetch/scripts/fetch_listings.js', "--sources=$Sources", "--real-estate-type=$RealEstateType")
   if ($DryRun) { $fetchArgs += '--dry-run' }
   & node @fetchArgs 2>&1 | Out-Host
   if ($LASTEXITCODE -ne 0) {
@@ -91,7 +102,8 @@ try {
     Invoke-Native 'git' @('add', '-A', 'docs', 'leboncoin_searches')
     & git diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
-      Invoke-Native 'git' @('commit', '-m', "chore: actualiser les annonces du $(Get-Date -Format 'yyyy-MM-dd') (local)")
+      $commitSuffix = if ($RealEstateType -ne 'all') { " ($RealEstateType, local)" } else { ' (local)' }
+      Invoke-Native 'git' @('commit', '-m', "chore: actualiser les annonces du $(Get-Date -Format 'yyyy-MM-dd')$commitSuffix")
       Invoke-Native 'git' @('pull', '--rebase', '--autostash', 'origin', 'main')
       Invoke-Native 'git' @('push', 'origin', 'HEAD:main')
       Write-Host 'Site mis à jour et poussé.'

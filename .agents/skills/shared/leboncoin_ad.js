@@ -24,25 +24,29 @@ function leboncoinDateToIso(str) {
 
 async function evaluate(wsUrl, expression) {
   const ws = new WebSocket(wsUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-    setTimeout(() => reject(new Error('WebSocket timeout')), 5000);
-  });
   try {
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('WebSocket timeout')), 5000);
+      t.unref();
+      ws.onopen = () => { clearTimeout(t); resolve(); };
+      ws.onerror = (err) => { clearTimeout(t); reject(err); };
+    });
     const result = await new Promise((resolve, reject) => {
+      let t;
       ws.onmessage = (event) => {
         const msg = JSON.parse(event.data);
         if (msg.id !== 1) return;
+        clearTimeout(t);
         if (msg.error) reject(new Error(JSON.stringify(msg.error)));
         else resolve(msg.result.result.value);
       };
-      setTimeout(() => reject(new Error('Chrome ne répond pas (30 s)')), 30_000).unref();
+      t = setTimeout(() => reject(new Error('Chrome ne répond pas (30 s)')), 30_000);
+      t.unref();
       ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true } }));
     });
     return result;
   } finally {
-    ws.close();
+    try { ws.close(); } catch {}
   }
 }
 
@@ -69,7 +73,7 @@ async function readLeboncoinAd(url) {
     };
   } finally {
     await fetch(`${DEBUG_URL}/json/close/${tab.id}`).catch(() => {});
-    await sleep(2000 + Math.floor(Math.random() * 2000));
+    await sleep(8000 + Math.floor(Math.random() * 6000));
   }
 }
 

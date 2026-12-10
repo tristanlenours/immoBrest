@@ -33,21 +33,30 @@ function headlineOf(row) {
   return buildHeadline({ type: row.type, surface: row.surface, quartier, complement });
 }
 
-async function fillPhotos(store, rows) {
+const MAX_LBC_PHOTO_OPENS = 5;
+
+async function fillPhotos(store, rows, { leboncoinPhotos = true } = {}) {
   let filled = 0;
-  const chrome = await chromeDebugAvailable();
+  let lbcOpened = 0;
+  let lbcConsecutiveMisses = 0;
+  const chrome = leboncoinPhotos ? await chromeDebugAvailable() : false;
   for (const row of rows) {
     const hasPhotos = Array.isArray(row.photos) && row.photos.length > 0;
     const links = linksFromRow(row);
 
     // Leboncoin : la fiche ouverte dans Chrome donne les photos et la date de création de l'annonce.
-    if (chrome && links.leboncoin && row.market_status !== SOLD_STATUS && (!hasPhotos || !row.published_at)) {
+    // Plafonné et protégé par coupe-circuit pour ne pas solliciter Leboncoin après un blocage.
+    if (chrome && links.leboncoin && row.market_status !== SOLD_STATUS && (!hasPhotos || !row.published_at)
+        && lbcOpened < MAX_LBC_PHOTO_OPENS && lbcConsecutiveMisses < 2) {
+      lbcOpened++;
       try {
         const ad = await readLeboncoinAd(links.leboncoin);
         if (!ad) {
+          lbcConsecutiveMisses++;
           console.log(`[PHOTOS] ${row.id} : annonce Leboncoin introuvable (${links.leboncoin})`);
           audit(store, row, 'warning', 'fiche Leboncoin introuvable, photos non relevées');
         } else {
+          lbcConsecutiveMisses = 0;
           const patch = {};
           if (!hasPhotos && ad.photos.length > 0) patch.photos = ad.photos;
           if (ad.publishedAt && ad.publishedAt !== row.published_at) patch.published_at = ad.publishedAt;
@@ -60,6 +69,7 @@ async function fillPhotos(store, rows) {
           if (patch.photos) continue;
         }
       } catch (err) {
+        lbcConsecutiveMisses++;
         console.error(`[PHOTOS] ${row.id} : lecture Leboncoin en échec : ${err.message}`);
         audit(store, row, 'warning', `lecture de la fiche Leboncoin en échec : ${err.message}`);
       }
@@ -165,12 +175,12 @@ async function detectSoldBanners(store, rows) {
   return marked;
 }
 
-async function enrichAll(store, { ai = true, photos = true, force = false, only = null } = {}) {
+async function enrichAll(store, { ai = true, photos = true, leboncoinPhotos = true, force = false, only = null } = {}) {
   let rows = store.byReviewStatus('approved', 'sas');
   if (only) rows = rows.filter(r => r.id === only);
 
   const stats = { photos: 0, analyzed: 0, aiFailed: 0, sold: 0, retitled: 0 };
-  if (photos) stats.photos = await fillPhotos(store, rows);
+  if (photos) stats.photos = await fillPhotos(store, rows, { leboncoinPhotos });
   if (ai) {
     const res = await analyzeAll(store, rows, { force });
     stats.analyzed = res.analyzed;
