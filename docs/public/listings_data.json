@@ -1,5 +1,5 @@
 {
-  "last_update": "9 décembre 2026 à 10h23",
+  "last_update": "11 décembre 2026 à 10h10",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -723,8 +723,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -903,8 +903,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1002,8 +1002,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1707,6 +1707,18 @@
           "dateTs": 1796893337059,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "11 décembre 2026",
+          "dateTs": 1796980202428,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "11 décembre 2026",
+          "dateTs": 1796980207048,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1721,8 +1733,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -2075,8 +2087,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Fenêtres coulissantes Abri de voiture",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
@@ -3091,8 +3103,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "6 décembre 2026 à 13h19",
-      "dateVal": 1796559540000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
@@ -3176,8 +3188,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3354,8 +3366,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3728,8 +3740,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "9 décembre 2026 à 10h23",
-      "dateVal": 1796808180000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -4163,8 +4175,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "10 décembre 2026 à 10h02",
-      "dateVal": 1796893320000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -5239,8 +5251,8 @@
       "pieces": "7 pièces",
       "prestations": "Chambres: 5 ch.",
       "dateFirst": "6 décembre 2026 à 13h19",
-      "dateLast": "8 décembre 2026 à 10h21",
-      "dateVal": 1796721660000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas de terrasse/jardin (-0.75)",
         "Malus surface (> 130m²) (-1.0)",
@@ -5324,8 +5336,8 @@
       "pieces": "7 pièces",
       "prestations": "Chambres: 5 ch.",
       "dateFirst": "6 décembre 2026 à 13h19",
-      "dateLast": "6 décembre 2026 à 13h19",
-      "dateVal": 1796559540000,
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Malus surface (> 130m²) (-1.0)",
@@ -5422,5 +5434,89 @@
       "description": "Nouveauté Luxior. En plein coeur de Brest, à deux pas de la place de la Liberté, découvrez ce superbe appartement de 126 m² entièrement rénové, situé au 4e étage avec ascenseur et seul sur son palier. Dès l'entrée, il séduit par ses volumes remarquables, sa luminosité et la qualité de ses prestations. La pièce maîtresse : près de 58 m² de pièce de vie, avec une cuisine ouverte entièrement équipée et parfaitement intégrée à l'ensemble. Un espace généreux et chaleureux, prolongé par une arrière-cuisine et une buanderie. La partie nuit offre trois belles chambres, de nombreux rangements et menuiseries sur mesure, ainsi qu'une salle de bains avec baignoire et douche. Décoration aboutie, belles finitions, double vitrage, dalle béton, cave : un appartement clé en main où chaque détail a été pensé pour conjuguer esthétique, confort et fonctionnalité. Un bien rare en centre-ville, aussi agréable à vivre qu'à regarder. REFERENCE LUXIOR IMMOBILIER 26657BH (4.05 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 6 lots – dont 5 lots habitation. (Pas de procédure en cours).Charges annuelles : 1800 euros."
     }
   ],
-  "sas_listings": []
+  "sas_listings": [
+    {
+      "folder": "leboncoin_3326993422",
+      "ref": "M20261211",
+      "isSas": true,
+      "source": "Leboncoin",
+      "title": "Maison 117 m² Saint-Michel avec vue mer et jardin",
+      "price": "359 000 €",
+      "priceVal": 359000,
+      "prixM2": 3068,
+      "dvfComparison": {
+        "prixM2": 3068,
+        "medianM2": 2633,
+        "diffPct": 17,
+        "sampleCount": 11,
+        "scopeLabel": "Saint-Michel",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2025-11-24",
+            "adresse": "9000 RUE CONSEIL",
+            "surface": 92,
+            "prix": 285000,
+            "prixM2": 3089
+          },
+          {
+            "date": "2025-10-23",
+            "adresse": "36 RUE YVES COLLET",
+            "surface": 130,
+            "prix": 355000,
+            "prixM2": 2731
+          },
+          {
+            "date": "2026-05-21",
+            "adresse": "4 RUE TOUROT",
+            "surface": 150,
+            "prix": 171000,
+            "prixM2": 1140
+          },
+          {
+            "date": "2025-05-15",
+            "adresse": "27 RUE SULLY PRUD HOMME",
+            "surface": 138,
+            "prix": 294573.75,
+            "prixM2": 2135
+          },
+          {
+            "date": "2025-04-30",
+            "adresse": "7 RUE EDOUARD CORBIERE",
+            "surface": 100,
+            "prix": 263260,
+            "prixM2": 2633
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "11 décembre 2026",
+          "dateTs": 1796980206456,
+          "price": "359 000 €",
+          "priceVal": 359000
+        }
+      ],
+      "score": 9,
+      "status": "Sas d'attente",
+      "location": "Brest 29200 Saint-Michel",
+      "quartier": "Saint-Michel",
+      "tier": 2,
+      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3326993422",
+      "type": "Maison",
+      "surface": "117 m²",
+      "surfaceVal": 117,
+      "pieces": "5 pièces",
+      "prestations": "Chambres: 4 ch.",
+      "dateFirst": "11 décembre 2026 à 10h10",
+      "dateLast": "11 décembre 2026 à 10h10",
+      "dateVal": 1796980200000,
+      "maluses": [
+        "Localisation : -2.0 Tiers 2",
+        "Bonus qualité : rénové, vue mer (+1.0)"
+      ],
+      "hasScreenshot": true,
+      "description": "FINISTERE - Brest (29200) - A VENDRE - MAISON DE CHARME DES ANNEES 30 DE 150 M² AVEC JARDIN CLOS ET GARAGE - 4 CHAMBRES - RENOVATION DE 2019  - VUE MER - RARE\n\n***** VIDEO EN LIGNE SUR LE SITE ICOMI FRANCE ***** BREST - GAMBETTA/SAINT MICHEL *****  En couple ou en famille à la recherche d'une maison de charme des années 30 ? Génial ! Cette pépite possède une espace de vie comprenant un salon séjour de 35 m² et une cuisine attenante très tendance. Les volumes sont bien sur amplifiées par la hauteur sous plafond.  A l'étage, les 4 chambres sont généreuses dont celle du 2nd étage de +30m² (usage actuelle salle de jeux). Le garage est très pratique et idéal pour votre voiture, motos, vélo. Le jardin clos de mur pourra accueillir sans souci votre SPA. A noter que le jardin possède une ouverture coté rue permettant un accès aisé pour du stationnement additionnel (1 à 2 voitures, camping car ou bateau). La rénovation date de 2019 et a été faite par des professionnels. Le charme est au rendez-vous dans cette maison historique d'avant guerre. Les services (commerces, écoles, administrations, transports) sont à proximité immédiate. L'accès à la Gare et au centre ville se fait à pied. SURFACES - utile 186m² - habitable 117m² - opérationnelle 134m² - référence 141m².. DPE : D (178) - GES : D (37) - Coût annuel d'énergie entre 1930€ et 2650€. Bien non soumis à la copropriété. Les honoraires sont à la charge de l'acheteur d'un montant de 17000 € soit 342000 € net vendeur (4.97%). Laissez-vous charmer par une visite. . Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques www.georisques.gouv.fr. Prix révisé à la baisse..  Réf.: 188752-314847 - ICOMI FRANCE IMMOBILIER  - MADEC ARNAUD - [Coordonnées masquées]  - [Coordonnées masquées] - Agent Commercial EI - RSAC BREST 442 450 607 -\nRéférence annonce : 314847\nDate de réalisation du diagnostic : 30/07/2025\nPrix hors honoraires : 342 000 €"
+    }
+  ]
 }
