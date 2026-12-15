@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -723,8 +723,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -903,8 +903,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1002,8 +1002,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1755,6 +1755,18 @@
           "dateTs": 1797238964202,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "15 décembre 2026",
+          "dateTs": 1797325347969,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "15 décembre 2026",
+          "dateTs": 1797325352661,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1769,8 +1781,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3224,8 +3236,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3402,8 +3414,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4143,13 +4155,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 144 m² Triangle d'Or avec palier privatif",
-      "price": "400 000 €",
-      "priceVal": 400000,
-      "prixM2": 2778,
+      "price": "367 500 €",
+      "priceVal": 367500,
+      "prixM2": 2552,
       "dvfComparison": {
-        "prixM2": 2778,
+        "prixM2": 2552,
         "medianM2": 2763,
-        "diffPct": 1,
+        "diffPct": -8,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -4197,6 +4209,12 @@
           "dateTs": 1791486316000,
           "price": "400 000 €",
           "priceVal": 400000
+        },
+        {
+          "date": "15 décembre 2026",
+          "dateTs": 1797325352251,
+          "price": "367 500 €",
+          "priceVal": 367500
         }
       ],
       "score": 6.6,
@@ -4211,8 +4229,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "14 décembre 2026 à 10h02",
-      "dateVal": 1797238920000,
+      "dateLast": "15 décembre 2026 à 10h02",
+      "dateVal": 1797325320000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4221,7 +4239,7 @@
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": false,
-      "description": "Appartement 5 pièces 144 m²\n\nAu coeur du centre-ville de Brest, dans le très recherché Triangle d'Or de la ville du Ponant, découvrez cet élégant appartement de 144 m², situé au 2ème étage avec ascenseur d'un immeuble bourgeois en dalle béton.\n\nÀ deux pas des commerces, des écoles, des restaurants et du Cours Dajot, seul appartement à l'étage, il bénéficie d'une configuration particulièrement privilégiée, avec une entrée principale et une entrée de service, offrant à la fois confort, intimité et fonctionnalité.\n\nDès l'entrée, les beaux volumes et les éléments de caractère donnent le ton. Vous serez séduit par sa belle hauteur sous plafond, son parquet à bâtons rompus, sa distribution harmonieuse et les proportions généreuses de chacune des pièces.\n\nTraversant et au calme, l'appartement profite d'une agréable luminosité et d'une atmosphère sereine, tout en bénéficiant d'un emplacement exceptionnel au coeur de la ville.\n\nL'espace familial se compose de quatre chambres, d'une salle de bains et d'une salle d'eau. Une vaste entrée avec placards assure une distribution fluide et élégante de l'ensemble.\n\nLa grande cuisine, prolongée par une loggia, complète cet espace de vie et offre de belles possibilités d'aménagement selon vos envies.\n\nLe confort est complété par un chauffage individuel au gaz de ville ainsi qu'une grande cave en sous-sol, apportant un espace de rangement appréciable.\n\nNécessitant une modernisation, ce bien offre un potentiel remarquable pour qui saura révéler ses volumes, préserver ses éléments anciens et lui insuffler une nouvelle élégance.\nUniquement chez Luxior Immobilier\nREFERENCE LUXIOR IMMOBILIER 26656oc\n\nSurface : 144 m²\nDate de réalisation du diagnostic énergétique : 05/05/2026\n\nConsommation énergie primaire : 167 kWh/m²/an\nConsommation énergie finale : 167 kWh/m²/an\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 2 170 € et 2 936 € sur les années 2021, 2022 et 2023 (abonnements compris).\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
+      "description": "Au coeur du centre-ville de Brest, dans le très recherché Triangle d&rsquo;Or de la ville du Ponant, découvrez cet élégant appartement de 144 m², situé au 2ème étage avec ascenseur d&rsquo;un immeuble bourgeois en dalle béton.A deux pas des commerces, des écoles, des restaurants et du Cours Dajot, seul appartement à l&rsquo;étage, il bénéficie d&rsquo;une configuration particulièrement privilégiée, avec une entrée principale et une entrée de service, offrant à la fois confort, intimité et fonctionnalité.Dès l&rsquo;entrée, les beaux volumes et les éléments de caractère donnent le ton. Vous serez séduit par sa belle hauteur sous plafond, son parquet à bâtons rompus, sa distribution harmonieuse et les proportions généreuses de chacune des pièces.Traversant et au calme, l&rsquo;appartement profite d&rsquo;une agréable luminosité et d&rsquo;une atmosphère sereine, tout en bénéficiant d&rsquo;un emplacement exceptionnel au coeur de la ville.L&rsquo;espace familial se compose de quatre chambres, d&rsquo;une salle de bains et d&rsquo;une salle d&rsquo;eau. Une vaste entrée avec placards assure une distribution fluide et élégante de l&rsquo;ensemble.La grande cuisine, prolongée par une loggia, complète cet espace de vie et offre de belles possibilités d&rsquo;aménagement selon vos envies.Le confort est complété par un chauffage individuel au gaz de ville ainsi qu&rsquo;une grande cave en sous-sol, apportant un espace de rangement appréciable.Nécessitant une modernisation, ce bien offre un potentiel remarquable pour qui saura révéler ses volumes, préserver ses éléments anciens et lui insuffler une nouvelle élégance. Uniquement chez Luxior Immobilier REFERENCE LUXIOR IMMOBILIER 26656oc(5.00 % honoraires TTC à la charge de l&rsquo;acquéreur.)"
     },
     {
       "folder": "leboncoin_3280282904",
