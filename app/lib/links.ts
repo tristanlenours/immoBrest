@@ -8,6 +8,10 @@ const SITES: { key: string; label: string; host: string }[] = [
   { key: 'henry', label: 'Agence Henry', host: 'agence-henry.com' },
   { key: 'luxior', label: 'Luxior', host: 'luxior-immobilier.com' },
   { key: 'barraine', label: 'Barraine', host: 'barraine-immo.com' },
+  { key: 'laforet', label: 'Laforêt', host: 'laforet.com' },
+  { key: 'century21', label: 'Century 21', host: 'century21.fr' },
+  { key: 'espaces_atypiques', label: 'Espaces Atypiques', host: 'espaces-atypiques.com' },
+  { key: 'foncia', label: 'Foncia', host: 'foncia.com' },
   { key: 'human', label: 'Human', host: 'human-immobilier.fr' }
 ];
 

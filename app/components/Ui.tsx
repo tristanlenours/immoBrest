@@ -24,6 +24,10 @@ const SOURCE_STYLES: Record<string, string> = {
   'Agence Henry': 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200',
   Luxior: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200',
   Barraine: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200',
+  Laforêt: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200',
+  'Century 21': 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200',
+  'Espaces Atypiques': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
+  Foncia: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200',
   Human: 'bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-200'
 };
 

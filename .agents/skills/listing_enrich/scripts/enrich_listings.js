@@ -18,7 +18,7 @@ const { createGemini, geminiKeys } = require('../../shared/gemini');
 const { analyzeListing, buildAnalysisRecord, analysisInput, needsAnalysis } = require('../../shared/listing_ai');
 
 // Sources dont les fiches sont lisibles par une simple requête HTTP.
-const FETCHABLE_PHOTO_SOURCES = ['henry', 'luxior', 'barraine'];
+const FETCHABLE_PHOTO_SOURCES = ['henry', 'luxior', 'barraine', 'laforet', 'century21', 'espaces_atypiques', 'foncia'];
 const AI_CONCURRENCY = 4;
 
 function audit(store, row, type, detail) {

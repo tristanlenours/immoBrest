@@ -14,6 +14,10 @@ const SOURCE_KEY_BY_NAME = {
   'Agence Henry': 'henry',
   Luxior: 'luxior',
   Barraine: 'barraine',
+  Laforêt: 'laforet',
+  'Century 21': 'century21',
+  'Espaces Atypiques': 'espaces_atypiques',
+  Foncia: 'foncia',
   Human: 'human',
   Leboncoin: 'leboncoin'
 };
@@ -23,10 +27,14 @@ const LINK_LABELS = {
   henry: 'Agence Henry',
   luxior: 'Luxior',
   barraine: 'Barraine',
+  laforet: 'Laforêt',
+  century21: 'Century 21',
+  espaces_atypiques: 'Espaces Atypiques',
+  foncia: 'Foncia',
   human: 'Human'
 };
 
-const LINK_ORDER = ['leboncoin', 'henry', 'luxior', 'barraine', 'human'];
+const LINK_ORDER = ['leboncoin', 'henry', 'luxior', 'barraine', 'laforet', 'century21', 'espaces_atypiques', 'foncia', 'human'];
 
 const SOLD_STATUS = 'Vendu ou retiré de la vente';
 
@@ -97,6 +105,10 @@ function linkKeyOfUrl(url) {
   if (url.includes('agence-henry.com')) return 'henry';
   if (url.includes('luxior-immobilier.com')) return 'luxior';
   if (url.includes('barraine-immo.com')) return 'barraine';
+  if (url.includes('laforet.com')) return 'laforet';
+  if (url.includes('century21.fr')) return 'century21';
+  if (url.includes('espaces-atypiques.com')) return 'espaces_atypiques';
+  if (url.includes('foncia.com')) return 'foncia';
   if (url.includes('human-immobilier.fr')) return 'human';
   return null;
 }

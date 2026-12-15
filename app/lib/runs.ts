@@ -63,6 +63,10 @@ const SOURCES: { key: string; label: string; paused?: boolean }[] = [
   { key: 'henry', label: 'Agence Henry' },
   { key: 'barraine', label: 'Barraine' },
   { key: 'luxior', label: 'Luxior' },
+  { key: 'laforet', label: 'Laforêt' },
+  { key: 'century21', label: 'Century 21' },
+  { key: 'espaces_atypiques', label: 'Espaces Atypiques' },
+  { key: 'foncia', label: 'Foncia' },
   { key: 'human', label: 'Human', paused: true }
 ];
 

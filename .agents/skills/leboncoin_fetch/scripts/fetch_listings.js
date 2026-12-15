@@ -350,9 +350,22 @@ async function captureScreenshotInTab(webSocketDebuggerUrl) {
   }
 }
 
-async function captureHenryScreenshot(url) {
+let chromeDebugChecked = null;
+async function isChromeDebugReady() {
+  if (chromeDebugChecked !== null) return chromeDebugChecked;
   try {
-    console.log(`Opening Chrome tab to screenshot Henry property: ${url}`);
+    const res = await fetch('http://127.0.0.1:9222/json/version', { signal: AbortSignal.timeout(1500) });
+    chromeDebugChecked = res.ok;
+  } catch {
+    chromeDebugChecked = false;
+  }
+  return chromeDebugChecked;
+}
+
+async function captureHenryScreenshot(url) {
+  if (!(await isChromeDebugReady())) return null;
+  try {
+    console.log(`Opening Chrome tab to screenshot agency property: ${url}`);
     const openRes = await fetch('http://127.0.0.1:9222/json/new?' + encodeURIComponent(url), { method: 'PUT' });
     const tab = await openRes.json();
     
@@ -363,7 +376,7 @@ async function captureHenryScreenshot(url) {
       await fetch(`http://127.0.0.1:9222/json/close/${tab.id}`);
     }
   } catch (e) {
-    console.error(`Error capturing Henry screenshot for ${url}:`, e.message);
+    console.error(`Error capturing agency screenshot for ${url}:`, e.message);
     return null;
   }
 }
@@ -474,6 +487,8 @@ function quickScoreProperty(title, description, detailsText, type) {
 async function scrapeHenry() {
   console.log('--- SCRAPING AGENCE HENRY ---');
   const listings = [];
+  const seenPageIds = new Set();
+  const seenBrestIds = new Set();
   
   for (let page = 1; page <= 10; page++) {
     try {
@@ -488,9 +503,15 @@ async function scrapeHenry() {
       // Page sans aucun bien : la liste est terminée, inutile de charger les suivantes.
       if (res.ok && !/data-property-id="\d+"/.test(html)) break;
 
+      let newOnPage = 0;
       while ((match = liRegex.exec(html)) !== null) {
         const id = match[1];
         const liHtml = match[2];
+        if (!seenPageIds.has(id)) {
+          seenPageIds.add(id);
+          newOnPage++;
+        }
+        if (seenBrestIds.has(id)) continue;
         
         const isAppartement = liHtml.toLowerCase().includes('appartement');
         const isMaison = liHtml.toLowerCase().includes('maison');
@@ -499,12 +520,18 @@ async function scrapeHenry() {
         if ((isAppartement || isMaison) && isBrest) {
           const hrefMatch = liHtml.match(/href="([^"]+)"/);
           if (hrefMatch) {
+            seenBrestIds.add(id);
             listings.push({
               id,
               url: 'https://agence-henry.com' + hrefMatch[1]
             });
           }
         }
+      }
+      // Si la pagination répète la dernière page sans aucun nouvel identifiant, on s'arrête.
+      if (res.ok && newOnPage === 0) {
+        console.log(`Agence Henry : fin de pagination atteinte (page ${page} sans nouvel identifiant).`);
+        break;
       }
       await sleep(300);
     } catch (e) {
@@ -599,12 +626,14 @@ async function scrapeHenry() {
 // elle ne doit varier ni selon l'onglet ouvert ni selon une recherche enregistrée.
 // - locations=Brest_29200 (sans rayon 5 km) évite de charger les communes limitrophes hors Brest.
 // - real_estate_type peut être découpé en deux passes : maisons (1) ou appartements (2), ou les deux (1,2).
-// - Prix à partir de 250 k€ pour revoir les biens suivis passés sous 300 k€ ; les autres sont filtrés sans ouvrir leur fiche.
-function buildLeboncoinSearchUrl(realEstateType = 'all') {
+// - mode=full : prix 250-600 k€ (pour revoir les biens suivis passés sous 300 k€) sur toutes les pages.
+// - mode=recent : prix 300-600 k€, 1 à 2 pages les plus récentes (triées par date), arrêt dès que tout est connu.
+function buildLeboncoinSearchUrl(realEstateType = 'all', { priceMin = 250000, priceMax = 600000 } = {}) {
   const typeParam = realEstateType === 'maisons' ? '1' : realEstateType === 'appartements' ? '2' : '1%2C2';
-  return `https://www.leboncoin.fr/recherche?category=9&locations=Brest_29200&price=250000-600000&square=85-150&immo_sell_type=old&real_estate_type=${typeParam}&owner_type=all&sort=time&order=desc`;
+  return `https://www.leboncoin.fr/recherche?category=9&locations=Brest_29200&price=${priceMin}-${priceMax}&square=85-150&immo_sell_type=old&real_estate_type=${typeParam}&owner_type=all&sort=time&order=desc`;
 }
 const LEBONCOIN_MAX_PAGES = 10;
+const LEBONCOIN_RECENT_MAX_PAGES = Number(process.env.LEBONCOIN_RECENT_MAX_PAGES) || 2;
 const LEBONCOIN_PAGE_SIZE = 35;
 
 // Rythme modéré et bornes de sécurité pour éviter de solliciter Leboncoin trop rapidement.
@@ -613,7 +642,12 @@ const LEBONCOIN_PAGE_DELAY_MAX_MS = Number(process.env.LEBONCOIN_PAGE_DELAY_MAX_
 const LEBONCOIN_DETAIL_DELAY_MIN_MS = Number(process.env.LEBONCOIN_DETAIL_DELAY_MIN_MS) || 10_000;
 const LEBONCOIN_DETAIL_DELAY_MAX_MS = Number(process.env.LEBONCOIN_DETAIL_DELAY_MAX_MS) || 18_000;
 const LEBONCOIN_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_MAX_DETAIL_OPENS) || 15;
+const LEBONCOIN_RECENT_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_RECENT_MAX_DETAIL_OPENS) || 6;
 const LEBONCOIN_MAX_CONSECUTIVE_EMPTY = 2;
+
+function filteredSnippetKey(subject, body) {
+  return normalizeForDup(`${subject || ''}|${String(body || '').slice(0, 120)}`).slice(0, 80);
+}
 
 function randomDelay(minMs, maxMs) {
   const lo = Math.min(minMs, maxMs);
@@ -692,9 +726,15 @@ async function openLeboncoinCdp(target, timeoutMs = CDP_TIMEOUT_MS) {
   }
 }
 
-async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateType = 'all' } = {}) {
-  const searchUrl = buildLeboncoinSearchUrl(realEstateType);
-  console.log(`--- SCRAPING LEBONCOIN (type: ${realEstateType}) ---`);
+async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateType = 'all', mode = 'full', priceMin = null, priceMax = null, maxPagesLimit = null } = {}) {
+  const isRecent = mode === 'recent';
+  const effPriceMin = priceMin ?? (isRecent ? 300000 : 250000);
+  const effPriceMax = priceMax ?? 600000;
+  const effMaxPages = maxPagesLimit ?? (isRecent ? LEBONCOIN_RECENT_MAX_PAGES : LEBONCOIN_MAX_PAGES);
+  const effMaxDetailOpens = isRecent ? LEBONCOIN_RECENT_MAX_DETAIL_OPENS : LEBONCOIN_MAX_DETAIL_OPENS;
+  const skipSoldDetection = isRecent || effPriceMin > 250000 || effPriceMax < 600000 || effMaxPages < LEBONCOIN_MAX_PAGES;
+  const searchUrl = buildLeboncoinSearchUrl(realEstateType, { priceMin: effPriceMin, priceMax: effPriceMax });
+  console.log(`--- SCRAPING LEBONCOIN (type: ${realEstateType}, mode: ${mode}, prix: ${effPriceMin}-${effPriceMax} €, maxPages: ${effMaxPages}) ---`);
   const filteredCache = loadFilteredCache();
   const recheckCutoff = Date.now() - FILTERED_RECHECK_DAYS * 86400000;
   let detailOpened = 0;
@@ -742,7 +782,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
 
   try {
     const { sendCommand } = cdp;
-    for (let pageNum = 1; pageNum <= LEBONCOIN_MAX_PAGES; pageNum++) {
+    for (let pageNum = 1; pageNum <= effMaxPages; pageNum++) {
       if (pageNum > 1) {
         const pageDelay = randomDelay(LEBONCOIN_PAGE_DELAY_MIN_MS, LEBONCOIN_PAGE_DELAY_MAX_MS);
         console.log(`Pause ${(pageDelay / 1000).toFixed(1)}s avant la page ${pageNum}...`);
@@ -814,6 +854,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
       }
 
       console.log(`Page ${pageNum}: Found ${ads.length} ads in Next.js state${totalAds != null ? ` (total annoncé : ${totalAds})` : ''}.`);
+      let newOrChangedOnPage = 0;
       for (const ad of ads) {
         if (!ad.url) continue;
         let adUrl = ad.url;
@@ -823,10 +864,29 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
         if (seenUrls.has(adUrl)) continue;
         seenUrls.add(adUrl);
         allAds.push({ ad, url: adUrl });
+
+        if (isRecent) {
+          const adId = ad.list_id || 'unknown';
+          const listingId = `leboncoin_${adId}`;
+          const adPrice = (ad.price && ad.price.length > 0) ? ad.price[0] : null;
+          const priceKey = adPrice ? adPrice.toString() : 'sur_demande';
+          const known = store.get(listingId);
+          const snippet = filteredSnippetKey(ad.subject, ad.body);
+          const cached = known ? null : filteredCache[listingId];
+          const isKnownSamePrice = known && (known.review_status === 'rejected' || known.price === (adPrice !== null ? Number(adPrice) : null));
+          const isCachedSame = cached && cached.price === priceKey
+            && (cached.snippet ? cached.snippet === snippet : cached.index_date === (ad.index_date || null))
+            && Date.parse(cached.checked_at) >= recheckCutoff;
+          if (!isKnownSamePrice && !isCachedSame) newOrChangedOnPage++;
+        }
       }
 
       if ((maxPages && pageNum >= maxPages) || ads.length < LEBONCOIN_PAGE_SIZE) {
         console.log(`Dernière page atteinte (page ${pageNum}, ${ads.length} annonces).`);
+        break;
+      }
+      if (isRecent && newOrChangedOnPage === 0) {
+        console.log(`Mode léger : aucune annonce nouvelle ou modifiée sur la page ${pageNum}, arrêt de la pagination.`);
         break;
       }
     }
@@ -910,16 +970,19 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
       continue;
     }
 
-    // Déjà écartée précédemment, et inchangée depuis : inutile de la réexaminer.
+    // Déjà écartée précédemment, et inchangée depuis (même prix et même titre/extrait, insensible aux simples remontées index_date).
+    const snippetKey = filteredSnippetKey(ad.subject, searchBody);
     const cachedFilter = known ? null : filteredCache[listingId];
-    if (cachedFilter && cachedFilter.index_date === (ad.index_date || null) && cachedFilter.price === priceKey
-        && Date.parse(cachedFilter.checked_at) >= recheckCutoff) {
+    const cacheMatches = cachedFilter && cachedFilter.price === priceKey
+      && (cachedFilter.snippet ? cachedFilter.snippet === snippetKey : cachedFilter.index_date === (ad.index_date || null))
+      && Date.parse(cachedFilter.checked_at) >= recheckCutoff;
+    if (cacheMatches) {
       filteredFromCache++;
       logFiltered('Leboncoin', url, ad.subject, adPrice, `${cachedFilter.reason} (mémorisé)`);
       continue;
     }
     const rememberFilter = (reason) => {
-      filteredCache[listingId] = { index_date: ad.index_date || null, price: priceKey, reason, checked_at: new Date().toISOString() };
+      filteredCache[listingId] = { index_date: ad.index_date || null, price: priceKey, snippet: snippetKey, reason, checked_at: new Date().toISOString() };
     };
 
     // Pré-filtrage directement depuis searchData (0 onglet ouvert) :
@@ -944,11 +1007,11 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
     }
 
     // Si la description complète est déjà dans searchData, on n'ouvre la fiche que pour une capture
-    // d'annonce nouvelle/modifiée à fort score (>= 5/10), et dans la limite du quota d'ouvertures.
+    // d'annonce nouvelle/modifiée à fort score (>= 5/10) en mode complet, et dans la limite du quota d'ouvertures.
     if (!bodyTruncated) {
       const quickScore = quickScoreProperty(ad.subject || '', searchBody, city, searchType);
-      const wantsScreenshot = quickScore >= 5.0 && !(known && priceMatches);
-      if (!wantsScreenshot || blocked || detailOpened >= LEBONCOIN_MAX_DETAIL_OPENS) {
+      const wantsScreenshot = !isRecent && quickScore >= 5.0 && !(known && priceMatches);
+      if (!wantsScreenshot || blocked || detailOpened >= effMaxDetailOpens) {
         if (searchSurfaceNum === null) {
           const reason = 'surface inconnue hors 85-150 m²';
           filteredFromSearch++;
@@ -977,7 +1040,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
         });
         continue;
       }
-    } else if (blocked || detailOpened >= LEBONCOIN_MAX_DETAIL_OPENS) {
+    } else if (blocked || detailOpened >= effMaxDetailOpens) {
       console.warn(`[SKIPPED - ${blocked ? 'CIRCUIT BREAKER' : 'QUOTA FICHES'}] Ouverture reportée pour ${url}`);
       continue;
     }
@@ -1143,7 +1206,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
 
   saveFilteredCache(filteredCache, dryRun);
   console.log(`Leboncoin : ${detailOpened} fiche(s) ouverte(s), ${ingestedFromSearch} lue(s) depuis la liste, ${filteredFromSearch} filtrée(s) depuis la liste, ${filteredFromCache} écartée(s) d'après le cache.`);
-  return { results, blocked, partial };
+  return { results, rawCount: allAds.length, blocked, partial, skipSoldDetection };
 }
 
 async function scrapeLuxior() {
@@ -1400,6 +1463,528 @@ async function scrapeBarraine() {
     }
   }
   
+  return results;
+}
+
+const AGENCY_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
+function extractJsonLdObjects(html) {
+  const out = [];
+  const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    try {
+      const parsed = JSON.parse(m[1].trim());
+      if (Array.isArray(parsed)) out.push(...parsed);
+      else if (parsed && Array.isArray(parsed['@graph'])) out.push(...parsed['@graph']);
+      else if (parsed) out.push(parsed);
+    } catch {}
+  }
+  return out;
+}
+
+function htmlToLines(html) {
+  return decodeHtmlEntities(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(?:p|div|li|h[1-6]|section|article|tr)>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ')
+  )
+    .split(/\r?\n/)
+    .map(l => l.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
+async function scrapeLaforet() {
+  console.log('--- SCRAPING LAFORÊT BREST ---');
+  const candidates = [];
+  const seenArticleIds = new Set();
+  const seenUrls = new Set();
+
+  for (let page = 1; page <= 8; page++) {
+    try {
+      const pageUrl = page === 1
+        ? 'https://www.laforet.com/agence-immobiliere/brest/acheter'
+        : `https://www.laforet.com/agence-immobiliere/brest/acheter?page=${page}`;
+      console.log(`Fetching Laforêt Brest page ${page}...`);
+      const res = await fetch(pageUrl, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) {
+        console.error(`Error fetching Laforêt page ${page}: Status ${res.status}`);
+        break;
+      }
+      const html = await res.text();
+      const articles = [...html.matchAll(/<article[^>]*data-counter-id-value="(\d+)"[^>]*>([\s\S]*?)<\/article>/gi)];
+      if (articles.length === 0) break;
+
+      let newOnPage = 0;
+      for (const [, artId, cardHtml] of articles) {
+        if (!seenArticleIds.has(artId)) {
+          seenArticleIds.add(artId);
+          newOnPage++;
+        }
+        const href = cardHtml.match(/href="(https:\/\/www\.laforet\.com\/agence-immobiliere\/[^/]+\/acheter\/brest\/(?:appartement|maison)-[^"]+)"/i)?.[1];
+        if (!href || seenUrls.has(href)) continue;
+        seenUrls.add(href);
+
+        const cardPriceMatch = cardHtml.match(/(\d{2,3}[\s\u00a0\u202f]\d{3})\s*(?:€|&euro;)/);
+        const cardSurfMatch = cardHtml.match(/(\d+(?:[.,]\d+)?)\s*m²/i);
+        const cardPrice = cardPriceMatch ? parseInt(cardPriceMatch[1].replace(/\D/g, ''), 10) : null;
+        const cardSurf = cardSurfMatch ? parseFloat(cardSurfMatch[1].replace(',', '.')) : null;
+        if (cardSurf !== null && (cardSurf < 85 || cardSurf > 150)) continue;
+        if (cardPrice !== null && (cardPrice < 250000 || cardPrice > 600000)) continue;
+        candidates.push({ url: href, cardPrice, cardSurf });
+      }
+      if (newOnPage === 0) break;
+      await sleep(300);
+    } catch (e) {
+      console.error(`Error fetching Laforêt page ${page}:`, e.message);
+      break;
+    }
+  }
+
+  console.log(`Found ${candidates.length} Brest candidate(s) in range on Laforêt.`);
+  const results = [];
+
+  for (const item of candidates) {
+    try {
+      await sleep(500);
+      console.log(`Fetching Laforêt property: ${item.url}`);
+      const res = await fetch(item.url, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) continue;
+      const html = await res.text();
+
+      const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+      const titleTagMatch = html.match(/<title>([^<]+)<\/title>/i);
+      const title = decodeHtmlEntities((h1Match ? h1Match[1].replace(/<[^>]+>/g, ' ') : (titleTagMatch?.[1] || '')).replace(/\s+/g, ' ').trim());
+
+      const titlePrice = titleTagMatch?.[1]?.match(/(\d{2,3}[\s\u00a0\u202f]\d{3})\s*€/)?.[1];
+      const htmlPrice = html.match(/(\d{2,3}[\s\u00a0\u202f]\d{3})\s*(?:€|&euro;)/)?.[1];
+      const parsedPrice = parsePrice(titlePrice || htmlPrice || (item.cardPrice ? String(item.cardPrice) : 'Prix sur demande'));
+
+      const lines = htmlToLines(html);
+      const descIdx = lines.findIndex(l => /^description$/i.test(l));
+      let description = '';
+      if (descIdx !== -1) {
+        const stopRe = /^(?:référence annonce|honoraires à la charge|montant moyen des charges|pas de procédure|show#toggle|les informations sur les risques|caractéristiques|bilan énergétique|diagnostics)/i;
+        const collected = [];
+        for (let i = descIdx + 1; i < Math.min(lines.length, descIdx + 35); i++) {
+          if (stopRe.test(lines[i])) break;
+          collected.push(lines[i]);
+        }
+        description = collected.join('\n').trim();
+      }
+      if (!description) {
+        const metaDesc = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/i)?.[1];
+        description = metaDesc ? decodeHtmlEntities(metaDesc) : '';
+      }
+
+      const excluded = isExcluded(title, description, 'Brest');
+      if (excluded) {
+        logFiltered('Laforêt', item.url, title, parsedPrice, excluded);
+        continue;
+      }
+
+      const surfaceNum = extractSurface(title, description, item.cardSurf ? `${item.cardSurf} m²` : '');
+      if (surfaceNum === null || surfaceNum < 85 || surfaceNum > 150) {
+        logFiltered('Laforêt', item.url, title, parsedPrice, `surface ${surfaceNum === null ? 'inconnue' : surfaceNum + ' m²'} hors 85-150 m²`);
+        continue;
+      }
+
+      if (isOutOfBudget(parsedPrice, item.url)) {
+        logFiltered('Laforêt', item.url, title, parsedPrice, `prix ${parsedPrice} € hors 300-600 k€`);
+        continue;
+      }
+
+      const isMaison = item.url.includes('/maison-') || title.toLowerCase().includes('maison');
+      const pieces = (titleTagMatch?.[1] || description).match(/\b(\d+)\s*pi[eè]ce/i)?.[1] || '';
+      const chambres = description.match(/\b(\d+)\s*chambre/i)?.[1] || '';
+      const floor = description.match(/\b(\d+)(?:er|e|[eè]me)\s*[eé]tage/i)?.[1] || '';
+
+      let photos = extractPhotosFromHtml(html);
+      if (photos.length === 0) {
+        photos = [...new Set([...html.matchAll(/https:\/\/laforetbusiness\.laforet-intranet\.com\/[^\s"'<>]+\.(?:jpe?g|webp)/gi)].map(m => m[0]))].slice(0, 12);
+      }
+
+      results.push({
+        source: 'Laforêt',
+        url: item.url,
+        photos,
+        title,
+        price: formatPrice(parsedPrice),
+        location: 'Brest',
+        description,
+        type: isMaison ? 'Maison' : 'Appartement',
+        specs: {
+          surface: surfaceNum + ' m²',
+          pieces,
+          floor,
+          prestations: chambres ? `Chambres: ${chambres}` : ''
+        }
+      });
+    } catch (err) {
+      console.error(`Error scraping Laforêt property ${item.url}:`, err.message);
+    }
+  }
+
+  return results;
+}
+
+async function scrapeCentury21() {
+  console.log('--- SCRAPING CENTURY 21 BREST ---');
+  const candidates = [];
+  const seenUids = new Set();
+
+  for (let page = 1; page <= 8; page++) {
+    try {
+      const pageUrl = page === 1
+        ? 'https://www.century21.fr/annonces/f/achat-maison-appartement/v-brest/'
+        : `https://www.century21.fr/annonces/f/achat-maison-appartement/v-brest/page-${page}/`;
+      console.log(`Fetching Century 21 Brest page ${page}...`);
+      const res = await fetch(pageUrl, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) {
+        if (page > 1 && res.status === 404) break;
+        console.error(`Error fetching Century 21 page ${page}: Status ${res.status}`);
+        break;
+      }
+      const html = await res.text();
+      const chunks = html.split(/data-uid="/).slice(1);
+      if (chunks.length === 0) break;
+
+      let newOnPage = 0;
+      for (const chunk of chunks) {
+        const uid = chunk.slice(0, chunk.indexOf('"'));
+        if (!/^\d+$/.test(uid) || seenUids.has(uid)) continue;
+        seenUids.add(uid);
+        newOnPage++;
+
+        const cardText = decodeHtmlEntities(chunk.slice(0, 5000).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+        const cardSurfMatch = cardText.match(/(\d+(?:[.,]\d+)?)\s*m\s*2\b/i) || cardText.match(/(\d+(?:[.,]\d+)?)\s*m²/i);
+        const cardPriceMatch = cardText.match(/(\d{1,3}(?:[\s\u00a0\u202f]\d{3})+)\s*€/);
+        const cardSurf = cardSurfMatch ? parseFloat(cardSurfMatch[1].replace(',', '.')) : null;
+        const cardPrice = cardPriceMatch ? parseInt(cardPriceMatch[1].replace(/\D/g, ''), 10) : null;
+        if (cardSurf !== null && (cardSurf < 85 || cardSurf > 150)) continue;
+        if (cardPrice !== null && (cardPrice < 250000 || cardPrice > 600000)) continue;
+
+        candidates.push({
+          url: `https://www.century21.fr/trouver_logement/detail/${uid}/`,
+          cardPrice,
+          cardSurf
+        });
+      }
+      if (newOnPage === 0) break;
+      await sleep(300);
+    } catch (e) {
+      console.error(`Error fetching Century 21 page ${page}:`, e.message);
+      break;
+    }
+  }
+
+  console.log(`Found ${candidates.length} Brest candidate(s) in range on Century 21.`);
+  const results = [];
+
+  for (const item of candidates) {
+    try {
+      await sleep(500);
+      console.log(`Fetching Century 21 property: ${item.url}`);
+      const res = await fetch(item.url, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) continue;
+      const html = await res.text();
+
+      const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+      const title = decodeHtmlEntities((h1Match ? h1Match[1].replace(/<[^>]+>/g, ' ') : '').replace(/\s+/g, ' ').trim());
+
+      const priceMatch = html.match(/(\d{1,3}(?:[\s\u00a0\u202f]\d{3})+)\s*(?:€|&euro;)/);
+      const parsedPrice = parsePrice(priceMatch?.[1] || (item.cardPrice ? String(item.cardPrice) : 'Prix sur demande'));
+
+      const lines = htmlToLines(html);
+      const descIdx = lines.findIndex(l => /^description$/i.test(l));
+      let description = '';
+      if (descIdx !== -1) {
+        const stopRe = /^(?:vue globale|caractéristiques|les plus|performance énergétique|diagnostic|localisation|vous êtes intéressé)/i;
+        const collected = [];
+        for (let i = descIdx + 1; i < Math.min(lines.length, descIdx + 30); i++) {
+          if (stopRe.test(lines[i])) break;
+          collected.push(lines[i]);
+        }
+        description = collected.join('\n').trim();
+      }
+      if (!description) {
+        const ogDesc = html.match(/<meta[^>]*property="og:description"[^>]*content="([^"]+)"/i)?.[1];
+        description = ogDesc ? decodeHtmlEntities(ogDesc) : '';
+      }
+
+      const excluded = isExcluded(title, description, 'Brest');
+      if (excluded) {
+        logFiltered('Century 21', item.url, title, parsedPrice, excluded);
+        continue;
+      }
+
+      const surfaceNum = extractSurface(title, description, item.cardSurf ? `${item.cardSurf} m²` : '');
+      if (surfaceNum === null || surfaceNum < 85 || surfaceNum > 150) {
+        logFiltered('Century 21', item.url, title, parsedPrice, `surface ${surfaceNum === null ? 'inconnue' : surfaceNum + ' m²'} hors 85-150 m²`);
+        continue;
+      }
+
+      if (isOutOfBudget(parsedPrice, item.url)) {
+        logFiltered('Century 21', item.url, title, parsedPrice, `prix ${parsedPrice} € hors 300-600 k€`);
+        continue;
+      }
+
+      const isMaison = title.toLowerCase().includes('maison');
+      const fullLines = lines.join('\n');
+      const pieces = (title + '\n' + fullLines).match(/\b(\d+)\s*pi[eè]ce/i)?.[1] || '';
+      const chambres = fullLines.match(/\b(\d+)\s*chambre/i)?.[1] || '';
+      const floor = fullLines.match(/\b(\d+)(?:er|e|[eè]me)\s*[eé]tage/i)?.[1] || '';
+
+      const prestIdx = lines.findIndex(l => /^les plus$/i.test(l));
+      const prestItems = [];
+      if (chambres) prestItems.push(`Chambres: ${chambres}`);
+      if (prestIdx !== -1) {
+        for (let i = prestIdx + 1; i < Math.min(lines.length, prestIdx + 12); i++) {
+          if (/^(?:général|à savoir|diagnostic|performance|vue globale)/i.test(lines[i])) break;
+          if (lines[i].length > 2) prestItems.push(lines[i]);
+        }
+      }
+
+      let photos = extractPhotosFromHtml(html);
+      if (photos.length === 0) {
+        photos = [...new Set([...html.matchAll(/https:\/\/www\.century21\.fr\/imagesBien\/[^\s"'<>]+\.(?:jpe?g|webp)/gi)].map(m => m[0]))].slice(0, 12);
+      }
+
+      results.push({
+        source: 'Century 21',
+        url: item.url,
+        photos,
+        title,
+        price: formatPrice(parsedPrice),
+        location: 'Brest',
+        description,
+        type: isMaison ? 'Maison' : 'Appartement',
+        specs: {
+          surface: surfaceNum + ' m²',
+          pieces,
+          floor,
+          prestations: prestItems.join(', ')
+        }
+      });
+    } catch (err) {
+      console.error(`Error scraping Century 21 property ${item.url}:`, err.message);
+    }
+  }
+
+  return results;
+}
+
+async function scrapeEspacesAtypiques() {
+  console.log('--- SCRAPING ESPACES ATYPIQUES FINISTÈRE (BREST) ---');
+  const links = new Set();
+
+  try {
+    const res = await fetch('https://www.espaces-atypiques.com/finistere/', {
+      headers: { 'User-Agent': AGENCY_UA },
+      signal: AbortSignal.timeout(HTTP_TIMEOUT_MS)
+    });
+    if (!res.ok) {
+      throw new Error(`Status ${res.status}`);
+    }
+    const html = await res.text();
+    const re = /href="(https:\/\/www\.espaces-atypiques\.com\/ventes\/29200-brest[^"]+)"/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      links.add(m[1]);
+    }
+  } catch (e) {
+    console.error('Error fetching Espaces Atypiques Finistère page:', e.message);
+    return [];
+  }
+
+  console.log(`Found ${links.size} Brest property link(s) on Espaces Atypiques.`);
+  const results = [];
+
+  for (const url of links) {
+    try {
+      await sleep(500);
+      console.log(`Fetching Espaces Atypiques property: ${url}`);
+      const res = await fetch(url, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) continue;
+      const html = await res.text();
+
+      const lds = extractJsonLdObjects(html);
+      const listing = lds.find(o => o['@type'] === 'RealEstateListing') || {};
+      const entity = listing.mainEntity || {};
+
+      const title = decodeHtmlEntities(listing.name || html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || '');
+      const rawPrice = listing.offers?.price ?? html.match(/(\d[\d\s\u00a0\u202f]{4,10})\s*(?:€|&euro;)/)?.[1];
+      const parsedPrice = typeof rawPrice === 'number' ? rawPrice : parsePrice(String(rawPrice || 'Prix sur demande'));
+      const description = decodeHtmlEntities(listing.description || '');
+
+      const excluded = isExcluded(title, description, 'Brest');
+      if (excluded) {
+        logFiltered('Espaces Atypiques', url, title, parsedPrice, excluded);
+        continue;
+      }
+
+      const ldSurface = entity.floorSize?.value ? Number(entity.floorSize.value) : null;
+      const surfaceNum = (Number.isFinite(ldSurface) && ldSurface > 0) ? ldSurface : extractSurface(title, description, '');
+      if (surfaceNum === null || surfaceNum < 85 || surfaceNum > 150) {
+        logFiltered('Espaces Atypiques', url, title, parsedPrice, `surface ${surfaceNum === null ? 'inconnue' : surfaceNum + ' m²'} hors 85-150 m²`);
+        continue;
+      }
+
+      if (isOutOfBudget(parsedPrice, url)) {
+        logFiltered('Espaces Atypiques', url, title, parsedPrice, `prix ${parsedPrice} € hors 300-600 k€`);
+        continue;
+      }
+
+      const entityType = String(entity['@type'] || '').toLowerCase();
+      const isMaison = entityType.includes('house') || entityType.includes('residence') || title.toLowerCase().includes('maison') || title.toLowerCase().includes('manoir');
+      const pieces = entity.numberOfRooms ? String(entity.numberOfRooms) : '';
+      const chambres = description.match(/\b(\d+|deux|trois|quatre|cinq)\s*chambre/i)?.[1] || '';
+      const floor = description.match(/\b(\d+)(?:er|e|[eè]me)\s*[eé]tage/i)?.[1] || '';
+
+      const ldImages = Array.isArray(listing.image) ? listing.image : (listing.image ? [listing.image] : []);
+      const htmlPhotos = extractPhotosFromHtml(html);
+      const photos = [...new Set([...ldImages, ...htmlPhotos])]
+        .filter(u => typeof u === 'string' && !u.includes('/images/nego/'))
+        .slice(0, 12);
+
+      results.push({
+        source: 'Espaces Atypiques',
+        url,
+        photos,
+        title,
+        price: formatPrice(parsedPrice),
+        location: 'Brest',
+        description,
+        type: isMaison ? 'Maison' : 'Appartement',
+        publicationDate: listing.datePosted || null,
+        specs: {
+          surface: surfaceNum + ' m²',
+          pieces,
+          floor,
+          prestations: chambres ? `Chambres: ${chambres}` : ''
+        }
+      });
+    } catch (err) {
+      console.error(`Error scraping Espaces Atypiques property ${url}:`, err.message);
+    }
+  }
+
+  return results;
+}
+
+async function scrapeFoncia() {
+  console.log('--- SCRAPING FONCIA BREST ---');
+  const candidates = [];
+  const seenUrls = new Set();
+
+  for (let page = 1; page <= 6; page++) {
+    try {
+      const pageUrl = page === 1
+        ? 'https://fr.foncia.com/achat/brest-29200'
+        : `https://fr.foncia.com/achat/brest-29200/page-${page}`;
+      console.log(`Fetching Foncia Brest page ${page}...`);
+      const res = await fetch(pageUrl, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) {
+        if (page > 1 && res.status === 404) break;
+        console.error(`Error fetching Foncia page ${page}: Status ${res.status}`);
+        break;
+      }
+      const html = await res.text();
+      const parts = html.split(/href="(\/achat\/brest-29200\/(?:appartement|maison)\/\d+\.htm)"/i);
+      if (parts.length < 3) break;
+
+      let newOnPage = 0;
+      for (let i = 1; i < parts.length; i += 2) {
+        const rel = parts[i];
+        const fullUrl = 'https://fr.foncia.com' + rel;
+        if (seenUrls.has(fullUrl)) continue;
+        seenUrls.add(fullUrl);
+        newOnPage++;
+
+        const ctx = (parts[i - 1]?.slice(-400) || '') + (parts[i + 1]?.slice(0, 600) || '');
+        const pMatch = ctx.match(/(\d{2,3}[\s\u00a0\u202f]\d{3})\s*(?:&nbsp;)?(?:€|&euro;)/);
+        const sMatch = ctx.match(/(\d+(?:[.,]\d+)?)\s*m²/i);
+        const cardPrice = pMatch ? parseInt(pMatch[1].replace(/\D/g, ''), 10) : null;
+        const cardSurf = sMatch ? parseFloat(sMatch[1].replace(',', '.')) : null;
+        if (cardSurf !== null && (cardSurf < 85 || cardSurf > 150)) continue;
+        if (cardPrice !== null && (cardPrice < 250000 || cardPrice > 600000)) continue;
+        candidates.push({ url: fullUrl, cardPrice, cardSurf });
+      }
+      if (newOnPage === 0) break;
+      await sleep(300);
+    } catch (e) {
+      console.error(`Error fetching Foncia page ${page}:`, e.message);
+      break;
+    }
+  }
+
+  console.log(`Found ${candidates.length} Brest candidate(s) in range on Foncia.`);
+  const results = [];
+
+  for (const item of candidates) {
+    try {
+      await sleep(500);
+      console.log(`Fetching Foncia property: ${item.url}`);
+      const res = await fetch(item.url, { headers: { 'User-Agent': AGENCY_UA }, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) continue;
+      const html = await res.text();
+
+      const lds = extractJsonLdObjects(html);
+      const prop = lds.find(o => /^(?:apartment|house|singlefamilyresidence|residence)$/i.test(String(o['@type'] || ''))) || {};
+
+      const titleTag = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+      const title = decodeHtmlEntities(prop.name || html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || titleTag);
+      const titlePrice = titleTag.match(/-\s*([\d\s\u00a0\u202f]+)\s*€/)?.[1];
+      const parsedPrice = parsePrice(titlePrice || (item.cardPrice ? String(item.cardPrice) : 'Prix sur demande'));
+      const description = decodeHtmlEntities(prop.description || '');
+
+      const excluded = isExcluded(title, description, 'Brest');
+      if (excluded) {
+        logFiltered('Foncia', item.url, title, parsedPrice, excluded);
+        continue;
+      }
+
+      const ldSurf = prop.floorSize?.value ? Number(prop.floorSize.value) : null;
+      const surfaceNum = (Number.isFinite(ldSurf) && ldSurf > 0) ? ldSurf : extractSurface(title, description, item.cardSurf ? `${item.cardSurf} m²` : '');
+      if (surfaceNum === null || surfaceNum < 85 || surfaceNum > 150) {
+        logFiltered('Foncia', item.url, title, parsedPrice, `surface ${surfaceNum === null ? 'inconnue' : surfaceNum + ' m²'} hors 85-150 m²`);
+        continue;
+      }
+
+      if (isOutOfBudget(parsedPrice, item.url)) {
+        logFiltered('Foncia', item.url, title, parsedPrice, `prix ${parsedPrice} € hors 300-600 k€`);
+        continue;
+      }
+
+      const isMaison = item.url.includes('/maison/') || String(prop['@type'] || '').toLowerCase().includes('house') || title.toLowerCase().includes('maison');
+      const pieces = prop.numberOfRooms ? String(prop.numberOfRooms) : '';
+      const floor = prop.floorLevel !== undefined && prop.floorLevel !== null ? String(prop.floorLevel) : '';
+      const chambres = description.match(/\b(\d+)\s*chambre/i)?.[1] || '';
+
+      results.push({
+        source: 'Foncia',
+        url: item.url,
+        photos: extractPhotosFromHtml(html),
+        title,
+        price: formatPrice(parsedPrice),
+        location: 'Brest',
+        description,
+        type: isMaison ? 'Maison' : 'Appartement',
+        specs: {
+          surface: surfaceNum + ' m²',
+          pieces,
+          floor,
+          prestations: chambres ? `Chambres: ${chambres}` : ''
+        }
+      });
+    } catch (err) {
+      console.error(`Error scraping Foncia property ${item.url}:`, err.message);
+    }
+  }
+
   return results;
 }
 
@@ -1843,7 +2428,7 @@ async function markSoldProperties(seenIds, sourcesRun, leboncoinTypeFilter = nul
     // 2. Page 404 sur un lien d'agence
     if (!reason) {
       for (const [key, url] of Object.entries(links)) {
-        if (key === 'leboncoin') continue;
+        if (siteOfLinkKey(key) === 'leboncoin') continue;
         if (await checkUrlIs404(url)) {
           reason = `page 404 sur ${url}`;
           break;
@@ -1870,7 +2455,15 @@ function priceNumberOf(priceStr) {
 
 // Identifiant stable d'une annonce, dérivé de son lien (repli : empreinte du lien).
 function extractListingId(url) {
-  const match = url.match(/\/(\d+)(?:\.htm)?$/) || url.match(/\/(\d+)\/?$/) || url.match(/\+(\d+)/) || url.match(/\/bien\/([^\/]+)\/?$/) || url.match(/_(\d+-\d+)\/?$/) || url.match(/annonce-(\d+)/) || url.match(/ref(\d+)/);
+  const match = url.match(/\/(\d+)(?:\.htm)?$/)
+    || url.match(/\/(\d+)\/?$/)
+    || url.match(/\+(\d+)/)
+    || url.match(/\/bien\/([^\/]+)\/?$/)
+    || url.match(/_(\d+-\d+)\/?$/)
+    || url.match(/annonce-(\d+)/)
+    || url.match(/ref(\d+)/)
+    || url.match(/-(\d+eaf(?:-\d+)?)\/?$/i)
+    || url.match(/-(\d{5,})\/?$/);
   if (match) return match[1];
   return 'h' + crypto.createHash('sha1').update(url).digest('hex').slice(0, 10);
 }
@@ -1978,9 +2571,11 @@ async function saveOrUpdateProperty(p) {
 
   let screenshotBuffer = p.screenshotBuffer;
   const quickScore = p.quickScore || quickScoreProperty(p.title, p.description, p.location, p.type);
-  if (!screenshotBuffer && quickScore >= 5.0 && (p.source === 'Agence Henry' || p.source === 'Barraine' || p.source === 'Human')) {
-    console.log(`High score listing needs a screenshot (quickScore: ${quickScore}). Capturing...`);
-    screenshotBuffer = await captureHenryScreenshot(p.url);
+  if (!screenshotBuffer && quickScore >= 5.0 && p.source !== 'Leboncoin' && p.source !== 'Luxior') {
+    if (await isChromeDebugReady()) {
+      console.log(`High score listing needs a screenshot (quickScore: ${quickScore}). Capturing...`);
+      screenshotBuffer = await captureHenryScreenshot(p.url);
+    }
   }
 
   // Les statuts « vendu / compromis / offre » sont conservés d'un relevé à l'autre.
@@ -2051,13 +2646,34 @@ async function saveOrUpdateProperty(p) {
   return targetId;
 }
 
+const AGENCY_SOURCES = ['henry', 'barraine', 'luxior', 'laforet', 'century21', 'espaces_atypiques', 'foncia'];
+const HTTP_AGENCY_SOURCES = ['henry', 'barraine', 'laforet', 'century21', 'espaces_atypiques', 'foncia'];
+
+function parseOptionalInt(argv, prefix) {
+  const arg = argv.find(a => a.startsWith(prefix));
+  if (!arg) return null;
+  const val = parseInt(arg.slice(prefix.length).trim(), 10);
+  if (!Number.isFinite(val) || val <= 0) {
+    throw new Error(`Valeur numérique invalide pour ${prefix} : ${arg.slice(prefix.length)}`);
+  }
+  return val;
+}
+
 function parseArgs(argv) {
-  const all = ['leboncoin', 'henry', 'luxior', 'barraine', 'human'];
+  const all = ['leboncoin', ...AGENCY_SOURCES, 'human'];
   const sourcesArg = argv.find(a => a.startsWith('--sources='));
-  const sources = sourcesArg ? sourcesArg.slice('--sources='.length).split(',').map(s => s.trim()).filter(Boolean) : all;
-  const unknown = sources.filter(s => !all.includes(s));
+  const rawSources = sourcesArg
+    ? sourcesArg.slice('--sources='.length).split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+    : ['leboncoin', ...AGENCY_SOURCES];
+  const expanded = [];
+  for (const s of rawSources) {
+    if (s === 'agencies') expanded.push(...AGENCY_SOURCES);
+    else if (s === 'http_agencies') expanded.push(...HTTP_AGENCY_SOURCES);
+    else expanded.push(s);
+  }
+  const unknown = expanded.filter(s => !all.includes(s));
   if (unknown.length > 0) {
-    throw new Error(`Sources inconnues : ${unknown.join(', ')} (valeurs possibles : ${all.join(', ')})`);
+    throw new Error(`Sources inconnues : ${unknown.join(', ')} (valeurs possibles : ${all.join(', ')}, agencies, http_agencies)`);
   }
   const typeArg = argv.find(a => a.startsWith('--real-estate-type='));
   const rawType = typeArg ? typeArg.slice('--real-estate-type='.length).trim().toLowerCase() : 'all';
@@ -2070,12 +2686,21 @@ function parseArgs(argv) {
   if (!realEstateType) {
     throw new Error(`Type de bien inconnu : ${rawType} (valeurs possibles : all, maisons, appartements)`);
   }
-  return { sources: new Set(sources), dryRun: argv.includes('--dry-run'), realEstateType };
+  const modeArg = argv.find(a => a.startsWith('--mode='));
+  const mode = modeArg ? modeArg.slice('--mode='.length).trim().toLowerCase() : 'full';
+  if (mode !== 'full' && mode !== 'recent') {
+    throw new Error(`Mode inconnu : ${mode} (valeurs possibles : full, recent)`);
+  }
+  const priceMin = parseOptionalInt(argv, '--price-min=');
+  const priceMax = parseOptionalInt(argv, '--price-max=');
+  const maxPagesLimit = parseOptionalInt(argv, '--max-pages=');
+  return { sources: new Set(expanded), dryRun: argv.includes('--dry-run'), realEstateType, mode, priceMin, priceMax, maxPagesLimit };
 }
 
-function pipelineName(sources, realEstateType = 'all') {
-  const suffix = realEstateType !== 'all' && sources.has('leboncoin') ? `-${realEstateType}` : '';
-  if (sources.has('leboncoin')) return (sources.size === 1 ? 'fetch-leboncoin' : 'fetch-all') + suffix;
+function pipelineName(sources, realEstateType = 'all', mode = 'full') {
+  const typeSuffix = realEstateType !== 'all' && sources.has('leboncoin') ? `-${realEstateType}` : '';
+  const modeSuffix = mode === 'recent' && sources.has('leboncoin') ? '-recent' : '';
+  if (sources.has('leboncoin')) return (sources.size === 1 ? 'fetch-leboncoin' : 'fetch-all') + typeSuffix + modeSuffix;
   return 'fetch-agencies';
 }
 
@@ -2092,14 +2717,14 @@ function printNewListings() {
 }
 
 async function run() {
-  const { sources, dryRun, realEstateType } = parseArgs(process.argv.slice(2));
+  const { sources, dryRun, realEstateType, mode, priceMin, priceMax, maxPagesLimit } = parseArgs(process.argv.slice(2));
   const leboncoinTypeFilter = realEstateType === 'maisons' ? 'Maison' : realEstateType === 'appartements' ? 'Appartement' : null;
-  console.log(`Starting Brest real estate fetch scraper (sources: ${[...sources].join(', ')}${realEstateType !== 'all' ? `, type: ${realEstateType}` : ''}${dryRun ? ', DRY-RUN' : ''})...`);
+  console.log(`Starting Brest real estate fetch scraper (sources: ${[...sources].join(', ')}${realEstateType !== 'all' ? `, type: ${realEstateType}` : ''}${sources.has('leboncoin') ? `, mode: ${mode}` : ''}${dryRun ? ', DRY-RUN' : ''})...`);
 
   store = new ListingStore({ dryRun });
   await store.load();
   console.log(`${store.rows.size} annonces connues en base.`);
-  await store.startRun(pipelineName(sources, realEstateType));
+  await store.startRun(pipelineName(sources, realEstateType, mode));
 
   const failures = [];
   const sourceRuns = {};
@@ -2109,9 +2734,13 @@ async function run() {
 
     const scrapers = [
       ['henry', () => scrapeHenry()],
-      ['leboncoin', () => scrapeLeboncoin(lastSearchTime, dryRun, { realEstateType })],
+      ['leboncoin', () => scrapeLeboncoin(lastSearchTime, dryRun, { realEstateType, mode, priceMin, priceMax, maxPagesLimit })],
       ['luxior', () => scrapeLuxior()],
       ['barraine', () => scrapeBarraine()],
+      ['laforet', () => scrapeLaforet()],
+      ['century21', () => scrapeCentury21()],
+      ['espaces_atypiques', () => scrapeEspacesAtypiques()],
+      ['foncia', () => scrapeFoncia()],
       ['human', () => scrapeHuman()]
     ];
 
@@ -2125,30 +2754,36 @@ async function run() {
         const raw = await scrape();
         const isLbcObj = key === 'leboncoin' && raw && !Array.isArray(raw);
         const results = isLbcObj ? raw.results : raw;
+        const rawCount = isLbcObj ? (raw.rawCount ?? results.length) : results.length;
         const partial = isLbcObj ? Boolean(raw.partial) : false;
         const blocked = isLbcObj ? Boolean(raw.blocked) : false;
+        const skipSoldDetection = isLbcObj ? Boolean(raw.skipSoldDetection) : false;
         if (blocked) leboncoinBlocked = true;
 
         allResults.push(...results);
         foundBySource[key] = results.length;
+        const lbcEmptyOrBlocked = isLbcObj && (blocked || rawCount === 0);
         sourceRuns[key] = {
           started_at,
           finished_at: new Date().toISOString(),
           found: results.length,
-          status: results.length === 0 ? 'empty' : (partial ? 'partial' : 'ok')
+          status: lbcEmptyOrBlocked ? 'empty' : (partial ? 'partial' : (results.length === 0 && !isLbcObj ? 'empty' : 'ok'))
         };
-        if (results.length === 0) {
-          // Une source muette (blocage, page vide) ne doit pas servir à déclarer des annonces vendues.
+        if (lbcEmptyOrBlocked) {
           console.warn(`[WARNING] Aucune annonce récupérée sur ${key} : source ignorée pour la détection des ventes.`);
           store.audit({ type: 'warning', source: key, title: key, detail: 'aucune annonce récupérée (blocage ou page vide)' });
-          if (key === 'leboncoin') {
-            leboncoinBlocked = true;
-            failures.push(`${key}: aucune annonce récupérée (blocage anti-bot ou page vide)`);
-          }
+          leboncoinBlocked = true;
+          failures.push(`${key}: aucune annonce récupérée (blocage anti-bot ou page vide)`);
+        } else if (!isLbcObj && results.length === 0) {
+          // Une agence avec 0 bien correspondant aux critères stricts ne doit pas servir à déclarer des annonces vendues.
+          console.warn(`[WARNING] Aucune annonce retenue sur ${key} : source ignorée pour la détection des ventes.`);
+          store.audit({ type: 'warning', source: key, title: key, detail: 'aucune annonce retenue (hors critères ou page vide)' });
         } else if (partial) {
           console.warn(`[WARNING] Relevé ${key} incomplet (pagination interrompue par le coupe-circuit) : source ignorée pour la détection des ventes.`);
           store.audit({ type: 'warning', source: key, title: key, detail: 'relevé partiel (pagination interrompue)' });
           failures.push(`${key}: relevé partiel (pagination interrompue par blocage)`);
+        } else if (skipSoldDetection) {
+          console.log(`[INFO] Relevé ${key} en mode léger/tranche (${results.length} annonce(s) retenue(s) sur ${rawCount} lue(s)) : détection des ventes ignorée sur cette passe.`);
         } else {
           succeeded.add(key);
         }

@@ -47,7 +47,7 @@ Ce document décrit le fonctionnement global de la plateforme d'analyse et de re
 ## 1. Ce que propose l'application ImmoBrest
 
 ImmoBrest est une plateforme automatisée de recherche, d'évaluation et de consultation de biens immobiliers sur Brest centre. Elle permet de :
-- **Agréger les annonces** issues de plusieurs sources (Leboncoin, Agence Henry, Luxior, Barraine, Human Immobilier).
+- **Agréger les annonces** issues de plusieurs sources (Leboncoin, Agence Henry, Luxior, Barraine, Laforêt, Century 21, Espaces Atypiques, Foncia, Human Immobilier).
 - **Filtrer strictement** selon la surface (85–150m²) et le budget (300k–600k€).
 - **Dédoublonner automatiquement** les annonces publiées sur plusieurs portails.
 - **Sécuriser la base active via un Sas d'attente** afin de vérifier les nouvelles annonces avant publication.
@@ -118,7 +118,9 @@ flowchart TD
 
 ### 🔍 `leboncoin_fetch` (Ingestion & Gestion du Sas)
 - **Scraper d'annonces** : `node --env-file=.env .agents/skills/leboncoin_fetch/scripts/fetch_listings.js`
-  - `--sources=leboncoin,henry,luxior,barraine,human` : limite les sources interrogées (toutes par défaut). L'ensemble de la veille quotidienne (**Leboncoin, Agence Henry, Barraine, Luxior**) s'exécute en local sur le PC RAFIKII via `scripts/run_local_fetch.ps1` (Chrome en debug) et l'automatisation quotidienne Antigravity (10h00), qui publie le bilan ou les alertes d'échec dans Slack `#immobrest` via `scripts/notify_slack.js`. Le dossier étant synchronisé entre PC, le script ne fait rien sur un autre poste (sauf variable `IMMO_FETCH_HOST`). Le workflow `.github/workflows/fetch-cloud.yml` est conservé en déclenchement manuel uniquement. **Human est en pause** : son site répond 403 aux scrapers (cloud comme PC), ne pas chercher à contourner cette protection.
+  - `--sources=leboncoin,henry,luxior,barraine,laforet,century21,espaces_atypiques,foncia,human` (ou alias `agencies` pour les 7 agences actives, `http_agencies` pour les 6 agences sans Chrome).
+  - `--mode=recent|full` (`recent` : mode léger Leboncoin sur `300-600 k€`, 1 à 2 pages max, arrêt dès qu'une page n'a aucune annonce nouvelle/modifiée, sans détection des ventes ; `full` : relevé complet `250-600 k€` pour la détection des ventes), `--price-min=<€>`, `--price-max=<€>`, `--max-pages=<n>` pour découper en tranches plus fines.
+  - L'ensemble de la veille quotidienne s'exécute en local sur le PC RAFIKII via `scripts/run_local_fetch.ps1` (Chrome en debug pour Leboncoin et Luxior) et les automatisations Antigravity, qui publient le bilan ou les alertes d'échec dans Slack `#immobrest` via `scripts/notify_slack.js`. Le dossier étant synchronisé entre PC, le script ne fait rien sur un autre poste (sauf variable `IMMO_FETCH_HOST`). Le workflow `.github/workflows/fetch-cloud.yml` est conservé en déclenchement manuel uniquement. **Human est en pause** : son site répond 403 aux scrapers (cloud comme PC), ne pas chercher à contourner cette protection.
   - `--dry-run` : exécute tout le pipeline sans rien écrire dans la base.
   - Le scoring est lancé automatiquement à la fin, et chaque exécution est tracée dans `immo_run_log`.
 - **Lister le Sas d'attente** : `node --env-file=.env .agents/skills/leboncoin_fetch/scripts/manage_sas.js list`
@@ -135,6 +137,13 @@ flowchart TD
   - Annonces Henry : la première photo de la fiche Henry est lue par Gemini ; un bandeau « offre acceptée / sous offre / vendu » fait passer l'annonce en « Vendu ou retiré de la vente » (résultat gardé par photo dans `ai_analysis.photo_banner`). DeepSeek ne lit pas les images : sans quota Gemini, la vérification attend le relevé suivant.
   - Leboncoin : quand Chrome est ouvert en mode debug, les fiches sans photos ou sans date de publication sont ouvertes pour relever les photos et la date de création de l'annonce.
   - Relancer ensuite le scoring pour appliquer les nouvelles analyses (le fetch le fait automatiquement).
+
+### 📍 `listing_geolocate` (Géolocalisation & Audit bâtiment)
+- **Trouver les candidats DPE ADEME d'une annonce** : `node --env-file=.env .agents/skills/listing_geolocate/scripts/geolocate_listing.js candidates <ref|id>`
+- **Télécharger l'imagerie de vérification (OrthoHR IGN + Plan IGN + Panoramax 360°)** : `node --env-file=.env .agents/skills/listing_geolocate/scripts/geolocate_listing.js imagery "<adresse ou lat,lon>"`
+- **Auditer un bâtiment (BAN, BDNB, copro RNIC, syndic, DPE, PLU, ABF, DVF immeuble)** : `node --env-file=.env .agents/skills/listing_geolocate/scripts/geolocate_listing.js audit "<adresse>" [--dpe=<num>]`
+- **Capitaliser l'adresse vérifiée et le diagnostic en base Supabase** : `node --env-file=.env .agents/skills/listing_geolocate/scripts/geolocate_listing.js save <ref|id> "<adresse>" [--dpe=<num>] [--visual="..."]`
+  - `fetch_listings.js` préserve toute adresse précise enregistrée dans `location` (et l'étage dans `floor`), et n'écrase jamais `notes`. Sur l'app Next.js, une adresse vérifiée affiche un lien direct vers `/enquete?q=<adresse>`.
 
 ### 💻 `leboncoin_display` (Consultation CLI)
 - **Afficher les annonces actives** : `node --env-file=.env .agents/skills/leboncoin_display/scripts/display_listings.js`

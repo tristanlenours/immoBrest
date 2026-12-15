@@ -14,7 +14,8 @@
         <p class="hub-desc">
           Cet outil agrège et suit en temps réel les annonces immobilières publiées sur
           <strong>Leboncoin</strong>, <strong>Agence Henry</strong>, <strong>Luxior</strong>,
-          <strong>Barraine</strong> et <strong>Human Immobilier</strong> — de leur apparition
+          <strong>Barraine</strong>, <strong>Laforêt</strong>, <strong>Century 21</strong>,
+          <strong>Espaces Atypiques</strong> et <strong>Foncia</strong> — de leur apparition
           jusqu'à leur retrait du marché. Chaque bien est enrichi d'un
           <strong>scoring personnalisé</strong> basé sur la localisation, l'étage, la terrasse,
           l'ascenseur et d'autres critères qualitatifs, et son

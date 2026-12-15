@@ -1,18 +1,26 @@
-﻿# Fetch quotidien complet en local (Leboncoin, Agence Henry, Barraine, Luxior), puis mise à jour du site.
+﻿# Fetch quotidien en local (Leboncoin + agences brestoises), puis mise à jour du site.
 # Human est en pause : son site répond 403 aux scrapers, y compris depuis ce PC.
 # Lancé par l'automatisation quotidienne Antigravity (« Veille quotidienne ImmoBrest »).
 #
 # Usage manuel :
-#   powershell -File scripts\run_local_fetch.ps1                                              # exécution complète
-#   powershell -File scripts\run_local_fetch.ps1 -RealEstateType maisons                      # passe 1 : maisons + agences
-#   powershell -File scripts\run_local_fetch.ps1 -RealEstateType appartements -Sources leboncoin  # passe 2 : appartements (2h plus tard)
-#   powershell -File scripts\run_local_fetch.ps1 -DryRun                                      # scrape sans rien écrire (base, git)
+#   powershell -File scripts\run_local_fetch.ps1 -Sources agencies                                                    # agences seules (7 sources)
+#   powershell -File scripts\run_local_fetch.ps1 -Sources http_agencies                                               # agences sans Chrome (6 sources)
+#   powershell -File scripts\run_local_fetch.ps1 -Sources leboncoin -RealEstateType maisons -Mode recent              # Leboncoin léger (nouveautés)
+#   powershell -File scripts\run_local_fetch.ps1 -Sources leboncoin -RealEstateType appartements -Mode recent         # Leboncoin léger appartements
+#   powershell -File scripts\run_local_fetch.ps1 -Sources leboncoin -RealEstateType maisons -Mode full                # Leboncoin complet (ventes)
+#   powershell -File scripts\run_local_fetch.ps1 -Sources leboncoin -RealEstateType appartements -PriceMin 300000 -PriceMax 420000
+#   powershell -File scripts\run_local_fetch.ps1 -DryRun                                                              # scrape sans rien écrire (base, git)
 
 param(
   [switch]$DryRun,
   [ValidateSet('all', 'maisons', 'appartements')]
   [string]$RealEstateType = 'all',
-  [string]$Sources = 'leboncoin,henry,barraine,luxior'
+  [ValidateSet('full', 'recent')]
+  [string]$Mode = 'full',
+  [int]$PriceMin = 0,
+  [int]$PriceMax = 0,
+  [int]$MaxPages = 0,
+  [string]$Sources = 'leboncoin,henry,barraine,luxior,laforet,century21,espaces_atypiques,foncia'
 )
 
 # Continue : git écrit sa progression sur stderr, ce que « Stop » traiterait comme une erreur.
@@ -33,7 +41,10 @@ if ($env:COMPUTERNAME -ne $fetchHost) {
 $logDir = Join-Path $root 'logs'
 New-Item -ItemType Directory -Force $logDir | Out-Null
 Get-ChildItem $logDir -Filter 'local_fetch_*.log' | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) } | Remove-Item -Force
-$logSuffix = if ($RealEstateType -ne 'all') { "_$RealEstateType" } else { '' }
+$logSuffix = ''
+if ($Sources -eq 'agencies' -or $Sources -eq 'http_agencies') { $logSuffix = "_$Sources" }
+elseif ($RealEstateType -ne 'all') { $logSuffix = "_$RealEstateType" }
+if ($Mode -eq 'recent') { $logSuffix += '_recent' }
 Start-Transcript -Path (Join-Path $logDir ('local_fetch_{0:yyyyMMdd_HHmmss}{1}.log' -f (Get-Date), $logSuffix)) | Out-Null
 
 function Invoke-Native([string]$Exe, [string[]]$Arguments) {
@@ -61,7 +72,7 @@ try {
 
   # 1. Chrome en mode debug (profil dédié, connecté à Leboncoin) si une source Chrome est demandée
   $sourceList = $Sources.Split(',') | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ }
-  $needsChrome = ($sourceList -contains 'leboncoin') -or ($sourceList -contains 'luxior')
+  $needsChrome = ($sourceList -contains 'leboncoin') -or ($sourceList -contains 'luxior') -or ($sourceList -contains 'agencies')
   if ($needsChrome -and -not (Test-DebugPort)) {
     $chrome = @(
       "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
@@ -88,7 +99,10 @@ try {
   }
 
   # 3. Fetch (le code de sortie est non nul si une source échoue ; on continue pour mettre le site à jour)
-  $fetchArgs = @('--env-file=.env', '.agents/skills/leboncoin_fetch/scripts/fetch_listings.js', "--sources=$Sources", "--real-estate-type=$RealEstateType")
+  $fetchArgs = @('--env-file=.env', '.agents/skills/leboncoin_fetch/scripts/fetch_listings.js', "--sources=$Sources", "--real-estate-type=$RealEstateType", "--mode=$Mode")
+  if ($PriceMin -gt 0) { $fetchArgs += "--price-min=$PriceMin" }
+  if ($PriceMax -gt 0) { $fetchArgs += "--price-max=$PriceMax" }
+  if ($MaxPages -gt 0) { $fetchArgs += "--max-pages=$MaxPages" }
   if ($DryRun) { $fetchArgs += '--dry-run' }
   & node @fetchArgs 2>&1 | Out-Host
   if ($LASTEXITCODE -ne 0) {
