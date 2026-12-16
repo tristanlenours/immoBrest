@@ -1,5 +1,5 @@
 {
-  "last_update": "15 décembre 2026 à 20h37",
+  "last_update": "16 décembre 2026 à 20h45",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -1105,13 +1105,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Maison 130 m² Triangle d'Or avec jardin",
-      "price": "520 000 €",
-      "priceVal": 520000,
-      "prixM2": 4000,
+      "price": "509 600 €",
+      "priceVal": 509600,
+      "prixM2": 3920,
       "dvfComparison": {
-        "prixM2": 4000,
+        "prixM2": 3920,
         "medianM2": 2874,
-        "diffPct": 39,
+        "diffPct": 36,
         "sampleCount": 9,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -1171,6 +1171,12 @@
           "dateTs": 1795637156921,
           "price": "520 000 €",
           "priceVal": 520000
+        },
+        {
+          "date": "16 décembre 2026",
+          "dateTs": 1797450336353,
+          "price": "509 600 €",
+          "priceVal": 509600
         }
       ],
       "score": 9.4,
@@ -1185,14 +1191,14 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "12 décembre 2026 à 10h08",
-      "dateVal": 1797066480000,
+      "dateLast": "16 décembre 2026 à 20h45",
+      "dateVal": 1797450300000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité : rénové (+0.5)"
       ],
       "hasScreenshot": true,
-      "description": "CENTRE VILLE - TRIANGLE D'OR\nDans un secteur très recherché de Brest, à deux pas du centre ville, découvrez cette belle maison familiale rénovée et agrandie en 2020. Seuls les murs d'origine ont été conservés : le bien offre aujourd'hui le confort et la luminosité d'une construction neuve. Véritable atout rare en hyper-centre : un jardin clos avec dépendance. Elle dispose d'une pièce de vie de 45 m², d'une cuisine aménagée et équipée, trois chambres, mezzanine, salon TV, deux salles de bains et…\n\nVoir plus\nPasser la liste des médias\nListe des médias\nPhotos (11)\nLes informations clés\n\nType de vente\n\nAncien\n\nType de bien\n\nMaison\n\nSurface habitable\n\n130 m²\n\nSurface totale du terrain\n\n150 m²\n\nNombre de pièces\n\n6\n\nNombre de chambres\n\n3 ch.\n\nType de chauffage\n\nIndividuel\n\nMode de chauffage\n\nGaz\n\nVoir les 2 critères supplémentaires\nDiagnostics\n\nClasse énergie\n\nA\nB\nC\nD\nE\nF\nG\n\nGES\n\nA\nB\nC\nD\nE\nF\nG"
+      "description": "CENTRE VILLE - TRIANGLE D'OR \nDans un secteur très recherché de Brest, à deux pas du centre ville, découvrez cette belle maison familiale rénovée et agrandie en 2020. Seuls les murs d'origine ont été conservés : le bien offre aujourd'hui le confort et la luminosité d'une construction neuve. Véritable atout rare en hyper-centre : un jardin clos avec dépendance. Elle dispose d'une pièce de vie de 45 m², d'une cuisine aménagée et équipée, trois chambres, mezzanine, salon TV, deux salles de bains et buanderie. Nombreux rangements.\nA découvrir rapidement.\n\nUne annonce immobilière de notaire du site Immonot\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 150 € et 1 630 € sur les années 2021, 2022 et 2023 (abonnements compris).\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
     },
     {
       "folder": "leboncoin_3060135944",
@@ -3175,8 +3181,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "12 décembre 2026 à 10h08",
-      "dateVal": 1797066480000,
+      "dateLast": "16 décembre 2026 à 20h45",
+      "dateVal": 1797450300000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
@@ -3812,8 +3818,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "12 décembre 2026 à 10h08",
-      "dateVal": 1797066480000,
+      "dateLast": "16 décembre 2026 à 20h45",
+      "dateVal": 1797450300000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -5329,8 +5335,8 @@
       "pieces": "7 pièces",
       "prestations": "Chambres: 5 ch.",
       "dateFirst": "6 décembre 2026 à 13h19",
-      "dateLast": "12 décembre 2026 à 10h08",
-      "dateVal": 1797066480000,
+      "dateLast": "16 décembre 2026 à 20h45",
+      "dateVal": 1797450300000,
       "maluses": [
         "Pas de terrasse/jardin (-0.75)",
         "Malus surface (> 130m²) (-1.0)",
