@@ -9,7 +9,7 @@ outline: deep
   <div class="detail-header-left">
     <span class="detail-source-badge" style="font-family: monospace; margin-right: 8px;" title="Référence">A20261215</span>
     <span class="detail-source-badge">Espaces Atypiques</span>
-    <span class="detail-status-badge status-actif" style="margin-left: 8px;">⏳ En attente (Sas)</span>
+    <span class="detail-status-badge status-actif" style="margin-left: 8px;">Actif</span>
     <span class="detail-quartier-badge" style="margin-left: 8px;">📍 Triangle d'Or (Tiers 1)</span>
   </div>
   <div class="detail-header-right">
@@ -114,7 +114,7 @@ Exclusivité Espaces Atypiques! Au coeur de Brest, dans le Triangle d'Or, cet ap
 
 * **Prestations supplémentaires** : Chambres: Trois
 * **Date de première vue** : 15 décembre 2026 à 20h37
-* **Dernière vue** : 18 décembre 2026 à 10h06
+* **Dernière vue** : 19 décembre 2026 à 10h05
 
 
 
