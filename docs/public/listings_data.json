@@ -1190,7 +1190,7 @@
       "ref": "M20260718-6",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Maison 130 m² Triangle d'Or avec jardin",
+      "title": "Maison 130 m² Triangle d'Or avec vue rade, à rénover",
       "price": "520 000 €",
       "priceVal": 520000,
       "prixM2": 4000,
@@ -1271,7 +1271,7 @@
           "priceVal": 520000
         }
       ],
-      "score": 9.4,
+      "score": 7.6,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -1286,8 +1286,10 @@
       "dateLast": "19 décembre 2026 à 10h05",
       "dateVal": 1797671100000,
       "maluses": [
+        "Pas de terrasse/jardin (-0.75)",
         "Pas de parking/garage (-1.13)",
-        "Bonus qualité : rénové (+0.5)"
+        "Malus état (gros travaux) (-1.0)",
+        "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
       "description": "Maison à vendre Brest CENTRE, situé dans un cadre exceptionnel avec une très jolie vue sur la rade, cette maison des années 30 vous propose un séjour double au rez-de chaussée, à l'étage, 2 chambres et une salle d'eau et 2 chambres au second et un bureau au troisième. Toiture et isolation des combles récentes, fenêtres PVC, Travaux à prévoir.\n\nUne annonce immobilière de notaire du site Immonot\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
