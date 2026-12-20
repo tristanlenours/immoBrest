@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -161,8 +161,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: Trois",
       "dateFirst": "15 décembre 2026 à 20h37",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1927,6 +1927,18 @@
           "dateTs": 1797671140253,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "20 décembre 2026",
+          "dateTs": 1797757385322,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "20 décembre 2026",
+          "dateTs": 1797757388196,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1941,8 +1953,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3396,8 +3408,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3574,8 +3586,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4389,8 +4401,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "20 décembre 2026 à 10h03",
+      "dateVal": 1797757380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
