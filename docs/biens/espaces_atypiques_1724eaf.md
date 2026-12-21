@@ -114,7 +114,7 @@ Exclusivité Espaces Atypiques! Au coeur de Brest, dans le Triangle d'Or, cet ap
 
 * **Prestations supplémentaires** : Chambres: Trois
 * **Date de première vue** : 15 décembre 2026 à 20h37
-* **Dernière vue** : 20 décembre 2026 à 10h03
+* **Dernière vue** : 21 décembre 2026 à 10h06
 
 
 

@@ -1,5 +1,5 @@
 {
-  "last_update": "19 décembre 2026 à 10h05",
+  "last_update": "21 décembre 2026 à 10h06",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -161,8 +161,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: Trois",
       "dateFirst": "15 décembre 2026 à 20h37",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1191,13 +1191,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Maison 130 m² Triangle d'Or avec vue rade, à rénover",
-      "price": "520 000 €",
-      "priceVal": 520000,
-      "prixM2": 4000,
+      "price": "509 600 €",
+      "priceVal": 509600,
+      "prixM2": 3920,
       "dvfComparison": {
-        "prixM2": 4000,
+        "prixM2": 3920,
         "medianM2": 2874,
-        "diffPct": 39,
+        "diffPct": 36,
         "sampleCount": 9,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -1269,9 +1269,15 @@
           "dateTs": 1797671139707,
           "price": "520 000 €",
           "priceVal": 520000
+        },
+        {
+          "date": "21 décembre 2026",
+          "dateTs": 1797844007140,
+          "price": "509 600 €",
+          "priceVal": 509600
         }
       ],
-      "score": 7.6,
+      "score": 8.4,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -1281,18 +1287,17 @@
       "surface": "130 m²",
       "surfaceVal": 130,
       "pieces": "6 pièces",
-      "prestations": "Chambres: 4 ch.",
+      "prestations": "Chambres: 3 ch.",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
-        "Pas de terrasse/jardin (-0.75)",
         "Pas de parking/garage (-1.13)",
         "Malus état (gros travaux) (-1.0)",
         "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
-      "description": "Maison à vendre Brest CENTRE, situé dans un cadre exceptionnel avec une très jolie vue sur la rade, cette maison des années 30 vous propose un séjour double au rez-de chaussée, à l'étage, 2 chambres et une salle d'eau et 2 chambres au second et un bureau au troisième. Toiture et isolation des combles récentes, fenêtres PVC, Travaux à prévoir.\n\nUne annonce immobilière de notaire du site Immonot\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
+      "description": "CENTRE VILLE - TRIANGLE D'OR \nDans un secteur très recherché de Brest, à deux pas du centre ville, découvrez cette belle maison familiale rénovée et agrandie en 2020. Seuls les murs d'origine ont été conservés : le bien offre aujourd'hui le confort et la luminosité d'une construction neuve. Véritable atout rare en hyper-centre : un jardin clos avec dépendance. Elle dispose d'une pièce de vie de 45 m², d'une cuisine aménagée et équipée, trois chambres, mezzanine, salon TV, deux salles de bains et buanderie. Nombreux rangements.\nA découvrir rapidement.\n\nUne annonce immobilière de notaire du site Immonot\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 150 € et 1 630 € sur les années 2021, 2022 et 2023 (abonnements compris).\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
     },
     {
       "folder": "leboncoin_3060135944",
@@ -1939,6 +1944,18 @@
           "dateTs": 1797757388196,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "21 décembre 2026",
+          "dateTs": 1797844001359,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "21 décembre 2026",
+          "dateTs": 1797844007629,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1953,8 +1970,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3323,8 +3340,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "29 octobre 2026 à 14h37",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas de parking/garage (-1.13)",
@@ -3408,8 +3425,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3586,8 +3603,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3960,8 +3977,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -4401,8 +4418,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "20 décembre 2026 à 10h03",
-      "dateVal": 1797757380000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4493,8 +4510,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3, Exposition: Sud Est, Garage: 1",
       "dateFirst": "7 septembre 2026 à 21h33",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Malus surface (> 130m²) (-1.0)",
@@ -5477,8 +5494,8 @@
       "pieces": "7 pièces",
       "prestations": "Chambres: 5 ch.",
       "dateFirst": "6 décembre 2026 à 13h19",
-      "dateLast": "19 décembre 2026 à 10h05",
-      "dateVal": 1797671100000,
+      "dateLast": "21 décembre 2026 à 10h06",
+      "dateVal": 1797843960000,
       "maluses": [
         "Pas de terrasse/jardin (-0.75)",
         "Malus surface (> 130m²) (-1.0)",
