@@ -2239,7 +2239,7 @@
           "priceVal": 598000
         }
       ],
-      "score": 6.5,
+      "score": 5,
       "status": "Actif",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Siam",
@@ -2257,6 +2257,7 @@
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
         "Pas de terrasse/jardin (-1.5)",
+        "Pas de parking/garage (-1.5)",
         "Malus surface (> 130m²) (-1.0)",
         "Bonus qualité : rénové (+0.5)"
       ],
@@ -5720,7 +5721,7 @@
       "ref": "A20261224-2",
       "isSas": true,
       "source": "Leboncoin",
-      "title": "Appartement 94 m² Saint-Martin",
+      "title": "Appartement 94 m² Saint-Martin avec parking et balcon",
       "price": "343 688 €",
       "priceVal": 343688,
       "prixM2": 3656,
@@ -5777,7 +5778,7 @@
           "priceVal": 343688
         }
       ],
-      "score": 5.2,
+      "score": 5.5,
       "status": "Sas d'attente",
       "location": "Brest 29200 Saint-Martin",
       "quartier": "Saint-Martin",
@@ -5793,10 +5794,10 @@
       "dateVal": 1798110480000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
-        "Pas dernier étage (-1)",
-        "Pas seul à l'étage (-1)",
+        "Pas dernier étage (-0.75)",
+        "Pas seul à l'étage (-0.75)",
         "Malus surface (< 95m²) (-1.0)",
-        "Bonus qualité : suite parentale (+0.2)"
+        "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
       "description": "A vendre, exclusivité, à BREST, secteur Saint Martin, appartement T5, 3 chambres, 95 m2, balcon, ascenseur, place de stationnement\n\nTitre : BREST Saint-Martin – Appartement 3 chambres de 94 m² avec balcon, ascenseur et stationnement\n\nEXCLUSIVITÉ – En plein cœur du quartier Saint-Martin, au 1er étage d'une résidence de 2009 avec ascenseur, cet appartement de 94 m² en parfait état vous attend.\n\nL'entrée dessert un séjour lumineux de près de 28 m², qui ouvre sur un beau balcon d'environ 13 m², et une cuisine indépendante de 11,7 m². Côté jour, une première chambre profite de sa propre salle d'eau : parfaite en suite parentale ou pour recevoir famille et amis en toute indépendance. Côté nuit, un dégagement mène à deux autres chambres de 9,7 à 13,4 m², une salle de bains et un WC séparé.\n\nVous profiterez aussi du chauffage urbain, de radiateurs remplacés il y a deux ans et de volets roulants électriques. Une place de stationnement complète l'ensemble.\n\nAtout appréciable : le ravalement est déjà voté et pris en charge par le vendeur. Le mobilier peut être cédé avec l'appartement si vous le souhaitez.\n\nCommerces, écoles, halles Saint-Martin et transports à pied : idéal pour une famille ou un investissement.\n\nContactez votre agence ORPI L2M IMMOBILIER - [Coordonnées masquées].\n\nMentions légales :\nPrix : 343 688 € honoraires inclus, à la charge de l'acquéreur (5,75 % TTC du prix hors honoraires), soit 325 000 € hors honoraires. Bien en copropriété : 34 lots principaux. Charges courantes : 2 360 €/an (syndic, entretien, chauffage, eau froide, espaces verts). Procédure en cours : [à compléter]. DPE : classe C – GES : classe A – Estimation des coûts annuels d'énergie : 1018€ - 1378 € Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr\nRéférence agence : 2801\nRéférence annonce : AYLH-S6R-Y75\nDate de réalisation du diagnostic : 17/12/2026\nLe prix indiqué comprend les honoraires à la charge de l'acquéreur : 5,75% TTC du prix du bien hors honoraires\nPrix hors honoraires : 325 000 €\n\nA propos de la copropriété :\nNombre de lots : 60\nCharges prévisionnelles annuelles : 2360 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 018 € et 1 378 € sur les années 2021, 2022 et 2023 (abonnements compris)."
@@ -5806,7 +5807,7 @@
       "ref": "A20261224-4",
       "isSas": true,
       "source": "Leboncoin",
-      "title": "Appartement 109 m² Triangle d'Or avec jardin",
+      "title": "Appartement 109 m² Triangle d'Or avec balcon",
       "price": "411 000 €",
       "priceVal": 411000,
       "prixM2": 3771,
@@ -5863,7 +5864,7 @@
           "priceVal": 411000
         }
       ],
-      "score": 5.5,
+      "score": 6.4,
       "status": "Sas d'attente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -5879,9 +5880,9 @@
       "dateVal": 1798110480000,
       "maluses": [
         "Pas dernier étage (-1)",
-        "Pas seul à l'étage (-1)",
-        "Pas d'ascenseur (-1)",
-        "Pas de parking/garage (-1.5)",
+        "Pas seul à l'étage (-0.75)",
+        "Pas d'ascenseur (-0.75)",
+        "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
@@ -5892,7 +5893,7 @@
       "ref": "A20261224",
       "isSas": true,
       "source": "Leboncoin",
-      "title": "Appartement 87 m² Triangle d'Or avec jardin",
+      "title": "Appartement 87 m² Triangle d'Or avec jardin et parking",
       "price": "308 924 €",
       "priceVal": 308924,
       "prixM2": 3551,
@@ -5949,7 +5950,7 @@
           "priceVal": 308924
         }
       ],
-      "score": 6.6,
+      "score": 6.8,
       "status": "Sas d'attente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -5964,11 +5965,11 @@
       "dateLast": "24 décembre 2026 à 12h08",
       "dateVal": 1798110480000,
       "maluses": [
-        "Pas dernier étage (-1)",
-        "Pas seul à l'étage (-1)",
-        "Pas d'ascenseur (-1)",
+        "Pas dernier étage (-0.75)",
+        "Pas seul à l'étage (-0.75)",
+        "Pas d'ascenseur (-0.75)",
         "Malus surface (< 95m²) (-1.0)",
-        "Bonus qualité : rare, beaux volumes, privatif (+0.6)"
+        "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
       "description": "Duplex de 5 pièces principales\n\nUn bien rare en centre-ville, offrant de beaux volumes, un extérieur privatif et des places de stationnements. Il se compose, d'une double pièce de vie avec accès direct au jardin, ainsi que d'une cuisine aménagée et équipée. À l'étage, vous retrouverez un espace nuit comprenant 3 chambres, une salle de bains et une salle d'eau.  Proposition d'aménagement virtuel non contractuelle en dernière photo. Honoraires à charge acquéreur : 4.72%\nRéférence annonce : 200-2756\nDate de réalisation du diagnostic : 04/10/2023\nPrix hors honoraires : 295 000 €\n\nA propos de la copropriété :\nCharges prévisionnelles annuelles : 615 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 220 € et 1 680 € par an. Prix moyens des énergies indexés sur l'année Non communiqué (abonnements compris)"
