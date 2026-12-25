@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -161,8 +161,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: Trois",
       "dateFirst": "15 décembre 2026 à 20h37",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1981,6 +1981,18 @@
           "dateTs": 1798103250798,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "25 décembre 2026",
+          "dateTs": 1798189386624,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "25 décembre 2026",
+          "dateTs": 1798189390781,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -1995,8 +2007,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3463,8 +3475,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3641,8 +3653,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4456,8 +4468,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
+      "dateLast": "25 décembre 2026 à 10h03",
+      "dateVal": 1798189380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -5629,6 +5641,264 @@
       "description": "Maison de ville 7 pièces 150 m²\n\nEXCLUSIVITÉ   Brest hypercentre   Maison de caractère avec jardin et 5 chambres\n Entre la rue Colbert et la rue de Lyon, dans une rue calme à sens unique, cette maison de ville de 1950 cache, à l'arrière, un jardin arboré avec terrasse. Parquets, portes à panneaux, escalier en bois et hauteur sous plafond de 2,80 m donnent du caractère à l'ensemble.\n Au rez-de-chaussée, là pièce de vie totalise 35 m2 et profitent d'une double exposition est-ouest. Côté jardin, la cuisine de 15 m2 accueille une table pour les repas du quotidien. Le séjour  s'organise autour de la cheminée.\n Les deux étages se partagent cinq chambres, un dressing, une salle de bains et une salle d'eau. Chaque niveau dispose de WC.\n Accessible depuis l'intérieur, le sous-sol offre près de 44 m2 répartis en deux espaces, dont une buanderie.\n La maison est équipée de fenêtres en PVC à double vitrage, de volets persiennes et d'une ventilation double flux. Le chauffage est assuré par une chaudière au gaz de ville de 2006, entretenue. La toiture en zinc a été vérifiée. Le budget d'énergie communiqué est d'environ 1 600 EUR par an. La taxe foncière s'élève à 1 946 EUR.\n A noter la possibilité d'extension sur le rez-de-chaussée ou de surélévation.\n\nSurface : 150 m²\n\nConsommation énergie primaire : Non communiqué\nConsommation énergie finale : 0 kWh/m²/an"
     },
     {
+      "folder": "leboncoin_3331668161",
+      "ref": "A20261224-2",
+      "isSas": false,
+      "source": "Leboncoin",
+      "title": "Appartement 94 m² Saint-Martin avec parking et balcon",
+      "price": "343 688 €",
+      "priceVal": 343688,
+      "prixM2": 3656,
+      "dvfComparison": {
+        "prixM2": 3656,
+        "medianM2": 2156,
+        "diffPct": 70,
+        "sampleCount": 314,
+        "scopeLabel": "Saint-Martin",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2026-06-12",
+            "adresse": "15 RUE KERABECAM",
+            "surface": 84,
+            "prix": 206850,
+            "prixM2": 2469
+          },
+          {
+            "date": "2026-05-29",
+            "adresse": "60 RUE BRUAT",
+            "surface": 104,
+            "prix": 257500,
+            "prixM2": 2476
+          },
+          {
+            "date": "2026-05-26",
+            "adresse": "30 RUE BRANDA",
+            "surface": 87,
+            "prix": 211765,
+            "prixM2": 2424
+          },
+          {
+            "date": "2026-05-06",
+            "adresse": "47 RUE VICTOR HUGO",
+            "surface": 92,
+            "prix": 300000,
+            "prixM2": 3257
+          },
+          {
+            "date": "2026-04-29",
+            "adresse": "28 RUE YVES COLLET",
+            "surface": 93,
+            "prix": 180000,
+            "prixM2": 1935
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "24 décembre 2026",
+          "dateTs": 1798110517565,
+          "price": "343 688 €",
+          "priceVal": 343688
+        }
+      ],
+      "score": 5.5,
+      "status": "Actif",
+      "location": "Brest 29200 Saint-Martin",
+      "quartier": "Saint-Martin",
+      "tier": 2,
+      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3331668161",
+      "type": "Appartement",
+      "surface": "94 m²",
+      "surfaceVal": 94,
+      "pieces": "4 pièces",
+      "prestations": "Chambres: 3 ch.",
+      "dateFirst": "24 décembre 2026 à 12h08",
+      "dateLast": "24 décembre 2026 à 12h08",
+      "dateVal": 1798110480000,
+      "maluses": [
+        "Localisation : -2.0 Tiers 2",
+        "Pas dernier étage (-0.75)",
+        "Pas seul à l'étage (-0.75)",
+        "Malus surface (< 95m²) (-1.0)",
+        "Bonus qualité (+0.0)"
+      ],
+      "hasScreenshot": true,
+      "description": "A vendre, exclusivité, à BREST, secteur Saint Martin, appartement T5, 3 chambres, 95 m2, balcon, ascenseur, place de stationnement\n\nTitre : BREST Saint-Martin – Appartement 3 chambres de 94 m² avec balcon, ascenseur et stationnement\n\nEXCLUSIVITÉ – En plein cœur du quartier Saint-Martin, au 1er étage d'une résidence de 2009 avec ascenseur, cet appartement de 94 m² en parfait état vous attend.\n\nL'entrée dessert un séjour lumineux de près de 28 m², qui ouvre sur un beau balcon d'environ 13 m², et une cuisine indépendante de 11,7 m². Côté jour, une première chambre profite de sa propre salle d'eau : parfaite en suite parentale ou pour recevoir famille et amis en toute indépendance. Côté nuit, un dégagement mène à deux autres chambres de 9,7 à 13,4 m², une salle de bains et un WC séparé.\n\nVous profiterez aussi du chauffage urbain, de radiateurs remplacés il y a deux ans et de volets roulants électriques. Une place de stationnement complète l'ensemble.\n\nAtout appréciable : le ravalement est déjà voté et pris en charge par le vendeur. Le mobilier peut être cédé avec l'appartement si vous le souhaitez.\n\nCommerces, écoles, halles Saint-Martin et transports à pied : idéal pour une famille ou un investissement.\n\nContactez votre agence ORPI L2M IMMOBILIER - [Coordonnées masquées].\n\nMentions légales :\nPrix : 343 688 € honoraires inclus, à la charge de l'acquéreur (5,75 % TTC du prix hors honoraires), soit 325 000 € hors honoraires. Bien en copropriété : 34 lots principaux. Charges courantes : 2 360 €/an (syndic, entretien, chauffage, eau froide, espaces verts). Procédure en cours : [à compléter]. DPE : classe C – GES : classe A – Estimation des coûts annuels d'énergie : 1018€ - 1378 € Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr\nRéférence agence : 2801\nRéférence annonce : AYLH-S6R-Y75\nDate de réalisation du diagnostic : 17/12/2026\nLe prix indiqué comprend les honoraires à la charge de l'acquéreur : 5,75% TTC du prix du bien hors honoraires\nPrix hors honoraires : 325 000 €\n\nA propos de la copropriété :\nNombre de lots : 60\nCharges prévisionnelles annuelles : 2360 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 018 € et 1 378 € sur les années 2021, 2022 et 2023 (abonnements compris)."
+    },
+    {
+      "folder": "leboncoin_3334400940",
+      "ref": "A20261224-4",
+      "isSas": false,
+      "source": "Leboncoin",
+      "title": "Appartement 109 m² Triangle d'Or avec balcon",
+      "price": "411 000 €",
+      "priceVal": 411000,
+      "prixM2": 3771,
+      "dvfComparison": {
+        "prixM2": 3771,
+        "medianM2": 2763,
+        "diffPct": 36,
+        "sampleCount": 182,
+        "scopeLabel": "Triangle d'Or",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2026-06-04",
+            "adresse": "26 RUE D AIGUILLON",
+            "surface": 101,
+            "prix": 128990,
+            "prixM2": 1277
+          },
+          {
+            "date": "2026-05-20",
+            "adresse": "5 RUE BENJAMIN DELESSERT",
+            "surface": 100,
+            "prix": 300000,
+            "prixM2": 2990
+          },
+          {
+            "date": "2026-05-07",
+            "adresse": "5 RUE JEAN MACE",
+            "surface": 110,
+            "prix": 256000,
+            "prixM2": 2327
+          },
+          {
+            "date": "2026-05-04",
+            "adresse": "63 RUE DE LYON",
+            "surface": 99,
+            "prix": 370000,
+            "prixM2": 3737
+          },
+          {
+            "date": "2026-04-28",
+            "adresse": "41 RUE DU CHATEAU",
+            "surface": 98,
+            "prix": 320700,
+            "prixM2": 3272
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "24 décembre 2026",
+          "dateTs": 1798110517974,
+          "price": "411 000 €",
+          "priceVal": 411000
+        }
+      ],
+      "score": 6.4,
+      "status": "Actif",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "quartier": "Triangle d'Or",
+      "tier": 1,
+      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3334400940",
+      "type": "Appartement",
+      "surface": "109 m²",
+      "surfaceVal": 109,
+      "pieces": "5 pièces",
+      "prestations": "Chambres: 3 ch.",
+      "dateFirst": "24 décembre 2026 à 12h08",
+      "dateLast": "24 décembre 2026 à 12h08",
+      "dateVal": 1798110480000,
+      "maluses": [
+        "Pas dernier étage (-1)",
+        "Pas seul à l'étage (-0.75)",
+        "Pas d'ascenseur (-0.75)",
+        "Pas de parking/garage (-1.13)",
+        "Bonus qualité (+0.0)"
+      ],
+      "hasScreenshot": true,
+      "description": "Appartement 5 pièces 109 m²\n\nBrest, quartier triangle d'Or, place wilson,\nbeau T5 de 109m² + chambre de service au 7è étage et cave au sous sol;\nL'appartement comprend :\nVaste Hall, Salle à manger Salon donnant sur balcon avec belle vue sur la place Wilson et le jardin, 3 chambres, cuisine, salle de bain, toilettes\n\nPrix : 395000€ nets vendeur\nhonoraires : 4,05% 16000€\n\nDPE E 279\nGES E 60\n\nRenseignements\nMarie José Tanguy\nImmobilier 29\n\nSurface : 109 m²\nDate de réalisation du diagnostic énergétique : 30/11/2026\n\nConsommation énergie primaire : 216 kWh/m²/an\nConsommation énergie finale : 216 kWh/m²/an"
+    },
+    {
+      "folder": "leboncoin_3334653598",
+      "ref": "A20261224",
+      "isSas": false,
+      "source": "Leboncoin",
+      "title": "Appartement 87 m² Triangle d'Or avec jardin et parking",
+      "price": "308 924 €",
+      "priceVal": 308924,
+      "prixM2": 3551,
+      "dvfComparison": {
+        "prixM2": 3551,
+        "medianM2": 2763,
+        "diffPct": 29,
+        "sampleCount": 182,
+        "scopeLabel": "Triangle d'Or",
+        "yearsLabel": "2025–2026",
+        "comparables": [
+          {
+            "date": "2026-06-12",
+            "adresse": "15 RUE KERABECAM",
+            "surface": 84,
+            "prix": 206850,
+            "prixM2": 2469
+          },
+          {
+            "date": "2026-06-04",
+            "adresse": "26 RUE D AIGUILLON",
+            "surface": 101,
+            "prix": 128990,
+            "prixM2": 1277
+          },
+          {
+            "date": "2026-06-02",
+            "adresse": "4 RUE COLBERT",
+            "surface": 83,
+            "prix": 340000,
+            "prixM2": 4072
+          },
+          {
+            "date": "2026-05-29",
+            "adresse": "15 RUE KERABECAM",
+            "surface": 74,
+            "prix": 233000,
+            "prixM2": 3132
+          },
+          {
+            "date": "2026-05-21",
+            "adresse": "2 RUE LOUIS PASTEUR",
+            "surface": 84,
+            "prix": 200000,
+            "prixM2": 2381
+          }
+        ]
+      },
+      "priceHistory": [
+        {
+          "date": "24 décembre 2026",
+          "dateTs": 1798110517272,
+          "price": "308 924 €",
+          "priceVal": 308924
+        }
+      ],
+      "score": 6.8,
+      "status": "Actif",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "quartier": "Triangle d'Or",
+      "tier": 1,
+      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3334653598",
+      "type": "Appartement",
+      "surface": "87 m²",
+      "surfaceVal": 87,
+      "pieces": "5 pièces",
+      "prestations": "Chambres: 3 ch.",
+      "dateFirst": "24 décembre 2026 à 12h08",
+      "dateLast": "24 décembre 2026 à 12h08",
+      "dateVal": 1798110480000,
+      "maluses": [
+        "Pas dernier étage (-0.75)",
+        "Pas seul à l'étage (-0.75)",
+        "Pas d'ascenseur (-0.75)",
+        "Malus surface (< 95m²) (-1.0)",
+        "Bonus qualité (+0.0)"
+      ],
+      "hasScreenshot": true,
+      "description": "Duplex de 5 pièces principales\n\nUn bien rare en centre-ville, offrant de beaux volumes, un extérieur privatif et des places de stationnements. Il se compose, d'une double pièce de vie avec accès direct au jardin, ainsi que d'une cuisine aménagée et équipée. À l'étage, vous retrouverez un espace nuit comprenant 3 chambres, une salle de bains et une salle d'eau.  Proposition d'aménagement virtuel non contractuelle en dernière photo. Honoraires à charge acquéreur : 4.72%\nRéférence annonce : 200-2756\nDate de réalisation du diagnostic : 04/10/2023\nPrix hors honoraires : 295 000 €\n\nA propos de la copropriété :\nCharges prévisionnelles annuelles : 615 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 220 € et 1 680 € par an. Prix moyens des énergies indexés sur l'année Non communiqué (abonnements compris)"
+    },
+    {
       "folder": "luxior_a-vendre-superbe-appartement-centre-ville-3-chambres-ascenseur-126m2",
       "ref": "A20260923-2",
       "isSas": false,
@@ -5715,264 +5985,5 @@
       "description": "Nouveauté Luxior. En plein coeur de Brest, à deux pas de la place de la Liberté, découvrez ce superbe appartement de 126 m² entièrement rénové, situé au 4e étage avec ascenseur et seul sur son palier. Dès l'entrée, il séduit par ses volumes remarquables, sa luminosité et la qualité de ses prestations. La pièce maîtresse : près de 58 m² de pièce de vie, avec une cuisine ouverte entièrement équipée et parfaitement intégrée à l'ensemble. Un espace généreux et chaleureux, prolongé par une arrière-cuisine et une buanderie. La partie nuit offre trois belles chambres, de nombreux rangements et menuiseries sur mesure, ainsi qu'une salle de bains avec baignoire et douche. Décoration aboutie, belles finitions, double vitrage, dalle béton, cave : un appartement clé en main où chaque détail a été pensé pour conjuguer esthétique, confort et fonctionnalité. Un bien rare en centre-ville, aussi agréable à vivre qu'à regarder. REFERENCE LUXIOR IMMOBILIER 26657BH (4.05 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 6 lots – dont 5 lots habitation. (Pas de procédure en cours).Charges annuelles : 1800 euros."
     }
   ],
-  "sas_listings": [
-    {
-      "folder": "leboncoin_3331668161",
-      "ref": "A20261224-2",
-      "isSas": true,
-      "source": "Leboncoin",
-      "title": "Appartement 94 m² Saint-Martin avec parking et balcon",
-      "price": "343 688 €",
-      "priceVal": 343688,
-      "prixM2": 3656,
-      "dvfComparison": {
-        "prixM2": 3656,
-        "medianM2": 2156,
-        "diffPct": 70,
-        "sampleCount": 314,
-        "scopeLabel": "Saint-Martin",
-        "yearsLabel": "2025–2026",
-        "comparables": [
-          {
-            "date": "2026-06-12",
-            "adresse": "15 RUE KERABECAM",
-            "surface": 84,
-            "prix": 206850,
-            "prixM2": 2469
-          },
-          {
-            "date": "2026-05-29",
-            "adresse": "60 RUE BRUAT",
-            "surface": 104,
-            "prix": 257500,
-            "prixM2": 2476
-          },
-          {
-            "date": "2026-05-26",
-            "adresse": "30 RUE BRANDA",
-            "surface": 87,
-            "prix": 211765,
-            "prixM2": 2424
-          },
-          {
-            "date": "2026-05-06",
-            "adresse": "47 RUE VICTOR HUGO",
-            "surface": 92,
-            "prix": 300000,
-            "prixM2": 3257
-          },
-          {
-            "date": "2026-04-29",
-            "adresse": "28 RUE YVES COLLET",
-            "surface": 93,
-            "prix": 180000,
-            "prixM2": 1935
-          }
-        ]
-      },
-      "priceHistory": [
-        {
-          "date": "24 décembre 2026",
-          "dateTs": 1798110517565,
-          "price": "343 688 €",
-          "priceVal": 343688
-        }
-      ],
-      "score": 5.5,
-      "status": "Sas d'attente",
-      "location": "Brest 29200 Saint-Martin",
-      "quartier": "Saint-Martin",
-      "tier": 2,
-      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3331668161",
-      "type": "Appartement",
-      "surface": "94 m²",
-      "surfaceVal": 94,
-      "pieces": "4 pièces",
-      "prestations": "Chambres: 3 ch.",
-      "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
-      "maluses": [
-        "Localisation : -2.0 Tiers 2",
-        "Pas dernier étage (-0.75)",
-        "Pas seul à l'étage (-0.75)",
-        "Malus surface (< 95m²) (-1.0)",
-        "Bonus qualité (+0.0)"
-      ],
-      "hasScreenshot": true,
-      "description": "A vendre, exclusivité, à BREST, secteur Saint Martin, appartement T5, 3 chambres, 95 m2, balcon, ascenseur, place de stationnement\n\nTitre : BREST Saint-Martin – Appartement 3 chambres de 94 m² avec balcon, ascenseur et stationnement\n\nEXCLUSIVITÉ – En plein cœur du quartier Saint-Martin, au 1er étage d'une résidence de 2009 avec ascenseur, cet appartement de 94 m² en parfait état vous attend.\n\nL'entrée dessert un séjour lumineux de près de 28 m², qui ouvre sur un beau balcon d'environ 13 m², et une cuisine indépendante de 11,7 m². Côté jour, une première chambre profite de sa propre salle d'eau : parfaite en suite parentale ou pour recevoir famille et amis en toute indépendance. Côté nuit, un dégagement mène à deux autres chambres de 9,7 à 13,4 m², une salle de bains et un WC séparé.\n\nVous profiterez aussi du chauffage urbain, de radiateurs remplacés il y a deux ans et de volets roulants électriques. Une place de stationnement complète l'ensemble.\n\nAtout appréciable : le ravalement est déjà voté et pris en charge par le vendeur. Le mobilier peut être cédé avec l'appartement si vous le souhaitez.\n\nCommerces, écoles, halles Saint-Martin et transports à pied : idéal pour une famille ou un investissement.\n\nContactez votre agence ORPI L2M IMMOBILIER - [Coordonnées masquées].\n\nMentions légales :\nPrix : 343 688 € honoraires inclus, à la charge de l'acquéreur (5,75 % TTC du prix hors honoraires), soit 325 000 € hors honoraires. Bien en copropriété : 34 lots principaux. Charges courantes : 2 360 €/an (syndic, entretien, chauffage, eau froide, espaces verts). Procédure en cours : [à compléter]. DPE : classe C – GES : classe A – Estimation des coûts annuels d'énergie : 1018€ - 1378 € Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr\nRéférence agence : 2801\nRéférence annonce : AYLH-S6R-Y75\nDate de réalisation du diagnostic : 17/12/2026\nLe prix indiqué comprend les honoraires à la charge de l'acquéreur : 5,75% TTC du prix du bien hors honoraires\nPrix hors honoraires : 325 000 €\n\nA propos de la copropriété :\nNombre de lots : 60\nCharges prévisionnelles annuelles : 2360 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 018 € et 1 378 € sur les années 2021, 2022 et 2023 (abonnements compris)."
-    },
-    {
-      "folder": "leboncoin_3334400940",
-      "ref": "A20261224-4",
-      "isSas": true,
-      "source": "Leboncoin",
-      "title": "Appartement 109 m² Triangle d'Or avec balcon",
-      "price": "411 000 €",
-      "priceVal": 411000,
-      "prixM2": 3771,
-      "dvfComparison": {
-        "prixM2": 3771,
-        "medianM2": 2763,
-        "diffPct": 36,
-        "sampleCount": 182,
-        "scopeLabel": "Triangle d'Or",
-        "yearsLabel": "2025–2026",
-        "comparables": [
-          {
-            "date": "2026-06-04",
-            "adresse": "26 RUE D AIGUILLON",
-            "surface": 101,
-            "prix": 128990,
-            "prixM2": 1277
-          },
-          {
-            "date": "2026-05-20",
-            "adresse": "5 RUE BENJAMIN DELESSERT",
-            "surface": 100,
-            "prix": 300000,
-            "prixM2": 2990
-          },
-          {
-            "date": "2026-05-07",
-            "adresse": "5 RUE JEAN MACE",
-            "surface": 110,
-            "prix": 256000,
-            "prixM2": 2327
-          },
-          {
-            "date": "2026-05-04",
-            "adresse": "63 RUE DE LYON",
-            "surface": 99,
-            "prix": 370000,
-            "prixM2": 3737
-          },
-          {
-            "date": "2026-04-28",
-            "adresse": "41 RUE DU CHATEAU",
-            "surface": 98,
-            "prix": 320700,
-            "prixM2": 3272
-          }
-        ]
-      },
-      "priceHistory": [
-        {
-          "date": "24 décembre 2026",
-          "dateTs": 1798110517974,
-          "price": "411 000 €",
-          "priceVal": 411000
-        }
-      ],
-      "score": 6.4,
-      "status": "Sas d'attente",
-      "location": "Brest 29200 Centre-ville - Triangle d'Or",
-      "quartier": "Triangle d'Or",
-      "tier": 1,
-      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3334400940",
-      "type": "Appartement",
-      "surface": "109 m²",
-      "surfaceVal": 109,
-      "pieces": "5 pièces",
-      "prestations": "Chambres: 3 ch.",
-      "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
-      "maluses": [
-        "Pas dernier étage (-1)",
-        "Pas seul à l'étage (-0.75)",
-        "Pas d'ascenseur (-0.75)",
-        "Pas de parking/garage (-1.13)",
-        "Bonus qualité (+0.0)"
-      ],
-      "hasScreenshot": true,
-      "description": "Appartement 5 pièces 109 m²\n\nBrest, quartier triangle d'Or, place wilson,\nbeau T5 de 109m² + chambre de service au 7è étage et cave au sous sol;\nL'appartement comprend :\nVaste Hall, Salle à manger Salon donnant sur balcon avec belle vue sur la place Wilson et le jardin, 3 chambres, cuisine, salle de bain, toilettes\n\nPrix : 395000€ nets vendeur\nhonoraires : 4,05% 16000€\n\nDPE E 279\nGES E 60\n\nRenseignements\nMarie José Tanguy\nImmobilier 29\n\nSurface : 109 m²\nDate de réalisation du diagnostic énergétique : 30/11/2026\n\nConsommation énergie primaire : 216 kWh/m²/an\nConsommation énergie finale : 216 kWh/m²/an"
-    },
-    {
-      "folder": "leboncoin_3334653598",
-      "ref": "A20261224",
-      "isSas": true,
-      "source": "Leboncoin",
-      "title": "Appartement 87 m² Triangle d'Or avec jardin et parking",
-      "price": "308 924 €",
-      "priceVal": 308924,
-      "prixM2": 3551,
-      "dvfComparison": {
-        "prixM2": 3551,
-        "medianM2": 2763,
-        "diffPct": 29,
-        "sampleCount": 182,
-        "scopeLabel": "Triangle d'Or",
-        "yearsLabel": "2025–2026",
-        "comparables": [
-          {
-            "date": "2026-06-12",
-            "adresse": "15 RUE KERABECAM",
-            "surface": 84,
-            "prix": 206850,
-            "prixM2": 2469
-          },
-          {
-            "date": "2026-06-04",
-            "adresse": "26 RUE D AIGUILLON",
-            "surface": 101,
-            "prix": 128990,
-            "prixM2": 1277
-          },
-          {
-            "date": "2026-06-02",
-            "adresse": "4 RUE COLBERT",
-            "surface": 83,
-            "prix": 340000,
-            "prixM2": 4072
-          },
-          {
-            "date": "2026-05-29",
-            "adresse": "15 RUE KERABECAM",
-            "surface": 74,
-            "prix": 233000,
-            "prixM2": 3132
-          },
-          {
-            "date": "2026-05-21",
-            "adresse": "2 RUE LOUIS PASTEUR",
-            "surface": 84,
-            "prix": 200000,
-            "prixM2": 2381
-          }
-        ]
-      },
-      "priceHistory": [
-        {
-          "date": "24 décembre 2026",
-          "dateTs": 1798110517272,
-          "price": "308 924 €",
-          "priceVal": 308924
-        }
-      ],
-      "score": 6.8,
-      "status": "Sas d'attente",
-      "location": "Brest 29200 Centre-ville - Triangle d'Or",
-      "quartier": "Triangle d'Or",
-      "tier": 1,
-      "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3334653598",
-      "type": "Appartement",
-      "surface": "87 m²",
-      "surfaceVal": 87,
-      "pieces": "5 pièces",
-      "prestations": "Chambres: 3 ch.",
-      "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
-      "maluses": [
-        "Pas dernier étage (-0.75)",
-        "Pas seul à l'étage (-0.75)",
-        "Pas d'ascenseur (-0.75)",
-        "Malus surface (< 95m²) (-1.0)",
-        "Bonus qualité (+0.0)"
-      ],
-      "hasScreenshot": true,
-      "description": "Duplex de 5 pièces principales\n\nUn bien rare en centre-ville, offrant de beaux volumes, un extérieur privatif et des places de stationnements. Il se compose, d'une double pièce de vie avec accès direct au jardin, ainsi que d'une cuisine aménagée et équipée. À l'étage, vous retrouverez un espace nuit comprenant 3 chambres, une salle de bains et une salle d'eau.  Proposition d'aménagement virtuel non contractuelle en dernière photo. Honoraires à charge acquéreur : 4.72%\nRéférence annonce : 200-2756\nDate de réalisation du diagnostic : 04/10/2023\nPrix hors honoraires : 295 000 €\n\nA propos de la copropriété :\nCharges prévisionnelles annuelles : 615 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 220 € et 1 680 € par an. Prix moyens des énergies indexés sur l'année Non communiqué (abonnements compris)"
-    }
-  ]
+  "sas_listings": []
 }
