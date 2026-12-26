@@ -641,9 +641,13 @@ const LEBONCOIN_PAGE_DELAY_MIN_MS = Number(process.env.LEBONCOIN_PAGE_DELAY_MIN_
 const LEBONCOIN_PAGE_DELAY_MAX_MS = Number(process.env.LEBONCOIN_PAGE_DELAY_MAX_MS) || 22_000;
 const LEBONCOIN_DETAIL_DELAY_MIN_MS = Number(process.env.LEBONCOIN_DETAIL_DELAY_MIN_MS) || 10_000;
 const LEBONCOIN_DETAIL_DELAY_MAX_MS = Number(process.env.LEBONCOIN_DETAIL_DELAY_MAX_MS) || 18_000;
-const LEBONCOIN_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_MAX_DETAIL_OPENS) || 15;
-const LEBONCOIN_RECENT_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_RECENT_MAX_DETAIL_OPENS) || 6;
+const LEBONCOIN_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_MAX_DETAIL_OPENS) || 8;
+const LEBONCOIN_RECENT_MAX_DETAIL_OPENS = Number(process.env.LEBONCOIN_RECENT_MAX_DETAIL_OPENS) || 4;
 const LEBONCOIN_MAX_CONSECUTIVE_EMPTY = 2;
+// Par défaut, on n'ouvre pas une fiche Leboncoin uniquement pour une capture si searchData
+// contient déjà la description complète et les photos (activer via LEBONCOIN_SCREENSHOTS=1).
+const LEBONCOIN_SCREENSHOTS_ENABLED = process.env.LEBONCOIN_SCREENSHOTS === '1';
+const LEBONCOIN_KEEP_TAB_ON_BLOCK = process.env.LEBONCOIN_KEEP_TAB_ON_BLOCK === '1';
 
 function filteredSnippetKey(subject, body) {
   return normalizeForDup(`${subject || ''}|${String(body || '').slice(0, 120)}`).slice(0, 80);
@@ -742,6 +746,8 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
   let filteredFromSearch = 0;
   let ingestedFromSearch = 0;
   let blocked = false;
+  let captchaDetected = false;
+  let diagScreenshot = null;
   let partial = false;
   let consecutiveEmptyDetails = 0;
 
@@ -818,11 +824,28 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
                 total: typeof searchData.total === 'number' ? searchData.total : null
               };
             }
+            const hasNextData = typeof window.__NEXT_DATA__ !== 'undefined' && window.__NEXT_DATA__ !== null;
+            const pagePropsKeys = hasNextData && window.__NEXT_DATA__?.props?.pageProps
+              ? Object.keys(window.__NEXT_DATA__.props.pageProps).slice(0, 10)
+              : [];
+            const rawText = (document.body?.innerText || '').replace(/\s+/g, ' ').trim();
+            const iframeSrcs = Array.from(document.querySelectorAll('iframe'))
+              .map(f => f.src || '')
+              .filter(Boolean)
+              .slice(0, 5);
+            const hasCaptcha = iframeSrcs.some(s => /captcha|datadome/i.test(s))
+              || /pas à un robot|vérification|captcha|datadome/i.test(rawText);
             return {
               ok: false,
               url: location.href,
               title: document.title,
-              readyState: document.readyState
+              readyState: document.readyState,
+              hasNextData,
+              pagePropsKeys,
+              bodyTextLen: rawText.length,
+              iframeSrcs,
+              hasCaptcha,
+              snippet: rawText.slice(0, 160)
             };
           })()`,
           returnByValue: true
@@ -840,7 +863,29 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
 
       if (ads === null) {
         if (diag) {
-          console.warn(`[DIAGNOSTIC] Page ${pageNum} sans searchData (url=${diag.url}, title="${diag.title}", readyState=${diag.readyState})`);
+          if (diag.hasCaptcha) captchaDetected = true;
+          const keysLabel = diag.pagePropsKeys?.length ? diag.pagePropsKeys.join(',') : 'aucune';
+          const framesLabel = diag.iframeSrcs?.length ? diag.iframeSrcs.join(',') : 'aucune';
+          console.warn(
+            `[DIAGNOSTIC] Page ${pageNum} sans searchData (url=${diag.url}, title="${diag.title}", readyState=${diag.readyState}, hasNextData=${diag.hasNextData}, hasCaptcha=${Boolean(diag.hasCaptcha)}, pagePropsKeys=${keysLabel}, iframes=${framesLabel}, bodyTextLen=${diag.bodyTextLen}, snippet="${(diag.snippet || '').replace(/"/g, "'")}")`
+          );
+          if (captchaDetected) {
+            console.warn('[DIAGNOSTIC] Vérification humaine / CAPTCHA détectée sur Leboncoin : validation manuelle requise dans Chrome.');
+          }
+        }
+        try {
+          const shot = await sendCommand('Page.captureScreenshot', { format: 'jpeg', quality: 65 });
+          if (shot?.data) {
+            const diagDir = path.resolve(__dirname, '../../../../logs');
+            fs.mkdirSync(diagDir, { recursive: true });
+            const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const diagFile = path.join(diagDir, `leboncoin_diag_page${pageNum}_${stamp}.jpg`);
+            fs.writeFileSync(diagFile, Buffer.from(shot.data, 'base64'));
+            diagScreenshot = diagFile;
+            console.warn(`[DIAGNOSTIC] Capture sauvegardée : ${diagFile}`);
+          }
+        } catch (shotErr) {
+          console.warn(`[DIAGNOSTIC] Impossible de sauvegarder la capture : ${shotErr.message}`);
         }
         blocked = true;
         if (pageNum > 1) partial = true;
@@ -893,7 +938,11 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
   } finally {
     try { cdp.ws.close(); } catch {}
     if (openedFreshTab && target?.id) {
-      await fetch(`http://127.0.0.1:9222/json/close/${target.id}`).catch(() => {});
+      if (blocked && LEBONCOIN_KEEP_TAB_ON_BLOCK) {
+        console.warn('[DIAGNOSTIC] Onglet Leboncoin laissé ouvert dans Chrome pour permettre une vérification manuelle.');
+      } else {
+        await fetch(`http://127.0.0.1:9222/json/close/${target.id}`).catch(() => {});
+      }
     }
   }
 
@@ -1006,11 +1055,11 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
       continue;
     }
 
-    // Si la description complète est déjà dans searchData, on n'ouvre la fiche que pour une capture
-    // d'annonce nouvelle/modifiée à fort score (>= 5/10) en mode complet, et dans la limite du quota d'ouvertures.
+    // Si la description complète est déjà dans searchData, on ingère directement sans ouvrir de fiche
+    // (sauf si LEBONCOIN_SCREENSHOTS=1 est explicitement activé pour capturer les forts scores en mode complet).
     if (!bodyTruncated) {
       const quickScore = quickScoreProperty(ad.subject || '', searchBody, city, searchType);
-      const wantsScreenshot = !isRecent && quickScore >= 5.0 && !(known && priceMatches);
+      const wantsScreenshot = LEBONCOIN_SCREENSHOTS_ENABLED && !isRecent && quickScore >= 5.0 && !(known && priceMatches);
       if (!wantsScreenshot || blocked || detailOpened >= effMaxDetailOpens) {
         if (searchSurfaceNum === null) {
           const reason = 'surface inconnue hors 85-150 m²';
@@ -1206,7 +1255,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
 
   saveFilteredCache(filteredCache, dryRun);
   console.log(`Leboncoin : ${detailOpened} fiche(s) ouverte(s), ${ingestedFromSearch} lue(s) depuis la liste, ${filteredFromSearch} filtrée(s) depuis la liste, ${filteredFromCache} écartée(s) d'après le cache.`);
-  return { results, rawCount: allAds.length, blocked, partial, skipSoldDetection };
+  return { results, rawCount: allAds.length, blocked, captchaDetected, diagScreenshot, partial, skipSoldDetection };
 }
 
 async function scrapeLuxior() {
@@ -2729,6 +2778,8 @@ async function run() {
   const failures = [];
   const sourceRuns = {};
   let leboncoinBlocked = false;
+  let leboncoinCaptcha = false;
+  let leboncoinDiagScreenshot = null;
   try {
     const lastSearchTime = sources.has('leboncoin') ? await store.lastLeboncoinSearch() : 0;
 
@@ -2757,8 +2808,11 @@ async function run() {
         const rawCount = isLbcObj ? (raw.rawCount ?? results.length) : results.length;
         const partial = isLbcObj ? Boolean(raw.partial) : false;
         const blocked = isLbcObj ? Boolean(raw.blocked) : false;
+        const captcha = isLbcObj ? Boolean(raw.captchaDetected) : false;
         const skipSoldDetection = isLbcObj ? Boolean(raw.skipSoldDetection) : false;
         if (blocked) leboncoinBlocked = true;
+        if (captcha) leboncoinCaptcha = true;
+        if (isLbcObj && raw.diagScreenshot) leboncoinDiagScreenshot = raw.diagScreenshot;
 
         allResults.push(...results);
         foundBySource[key] = results.length;
@@ -2874,6 +2928,32 @@ async function run() {
 
     printNewListings();
     await store.finishRun(failures.length > 0 ? 'error' : 'success', { sources: [...sources], foundBySource, sourceRuns, failures }, failures.join(' | ') || null);
+    try {
+      const statusFile = path.resolve(__dirname, '../../../../logs/last_fetch_status.json');
+      fs.mkdirSync(path.dirname(statusFile), { recursive: true });
+      const lbcStatus = !sources.has('leboncoin')
+        ? 'skipped'
+        : (leboncoinCaptcha ? 'captcha' : (leboncoinBlocked ? 'blocked' : (sourceRuns.leboncoin?.status || 'unknown')));
+      fs.writeFileSync(statusFile, JSON.stringify({
+        timestamp: new Date().toISOString(),
+        sources: [...sources],
+        realEstateType,
+        mode,
+        dryRun,
+        ok: failures.length === 0,
+        leboncoinStatus: lbcStatus,
+        leboncoinCaptcha,
+        leboncoinBlocked,
+        diagScreenshot: leboncoinDiagScreenshot,
+        uniqueCount: uniqueResults.length,
+        newCount: store.stats.new,
+        priceChangedCount: store.stats.priceChanged,
+        markedSoldCount: store.stats.markedSold,
+        failures
+      }, null, 2));
+    } catch (statusErr) {
+      console.warn(`[WARNING] Impossible d'écrire last_fetch_status.json : ${statusErr.message}`);
+    }
     console.log(failures.length > 0 ? `\nFetch completed with ${failures.length} error(s).` : '\nFetch completed successfully.');
     if (failures.length > 0) process.exitCode = 1;
   } catch (err) {
