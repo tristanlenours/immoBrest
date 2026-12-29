@@ -2329,7 +2329,7 @@
       "ref": "A20260622",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 119 m² Branda avec parking",
+      "title": "Appartement 119 m² Triangle d'Or avec vue mer",
       "price": "336 000 €",
       "priceVal": 336000,
       "prixM2": 2824,
@@ -2404,7 +2404,7 @@
           "priceVal": 336000
         }
       ],
-      "score": 8.8,
+      "score": 7.9,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
@@ -2419,9 +2419,10 @@
       "dateLast": "29 décembre 2026 à 12h01",
       "dateVal": 1798542060000,
       "maluses": [
-        "Pas dernier étage (-1)",
+        "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
-        "Bonus qualité : rénové (+0.5)"
+        "Pas de parking/garage (-1.13)",
+        "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
       "description": "Appartement 5 pièces 119 m²\n\nBREST Centre Gare\n500m de la Gare\nDans une copropriété avec ascenseur\nAu 5è étage\nBel appartement de 120m2 avec hauts plafonds et beaux parquets sur Dalle béton\n\nComposé d'un bel espace hall d'entrée, des rangements\nUn spacieux séjour et salon de 36m2 avec portes fenêtres exposés Sud-Ouest et une vue mer\nune cuisine avec loggia\n3 grandes chambres : 11 / 14 et 17m2\nsalle d'eau (douche) avec fenêtre\n\nChauffage Gaz individuel (2005) - Fenêtres PVC\nAccès immeuble : vigik, porte automatisée, interphone\nLocal vélo - cave individuelle\nFonciers 2026: 1630€\n\nSurfaces : 119.09m2 + cave individuelle\nImpôts fonciers : 1631€ dont TOM 172€\n\nPrix du bien honoraires inclus :  346 500€ (dont Honoraires: 16 500€ ttc - inclus charge Acquéreur)\n\nBien soumis à la copropriété : 14 appartements\nCharges de copropriété : (hors consommation d'eau) 1412€/an (ascenseur, assurances, espaces verts, syndic pro, entretien des communs) soit 117€/mois\nPas de procédure en cours signalé par le syndic\n\nConsommation énergétique : C 136kWh/an².an - Emission gaz à effet de serre : C 29kgCO2/m².an - Energie finale: 137kwh/m2/an\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1510€ et 2080€ par an. Prix moyens des énergies indexés sur l'année [2023] (abonnements compris)\n\n« Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr »\n\nSurface : 119 m²\n\nA propos de la copropriété :\nPas de procédure en cours\nNombre de lots : 14\nDate de réalisation du diagnostic énergétique : 17/11/2025\n\nConsommation énergie primaire : 136 kWh/m²/an\nConsommation énergie finale : 132.00 kWh/m²/an\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 510 € et 2 080 € sur les années 2021, 2022 et 2023 (abonnements compris).\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
