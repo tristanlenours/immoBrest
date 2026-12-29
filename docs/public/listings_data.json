@@ -2329,52 +2329,52 @@
       "ref": "A20260622",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 122 m² Branda avec parking",
-      "price": "319 900 €",
-      "priceVal": 319900,
-      "prixM2": 2622,
+      "title": "Appartement 119 m² Branda avec parking",
+      "price": "336 000 €",
+      "priceVal": 336000,
+      "prixM2": 2824,
       "dvfComparison": {
-        "prixM2": 2622,
-        "medianM2": 2446,
-        "diffPct": 7,
-        "sampleCount": 120,
-        "scopeLabel": "Branda",
+        "prixM2": 2824,
+        "medianM2": 2763,
+        "diffPct": 2,
+        "sampleCount": 182,
+        "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
         "comparables": [
-          {
-            "date": "2026-04-10",
-            "adresse": "5 RUE DE LA 2EME DB",
-            "surface": 138,
-            "prix": 330000,
-            "prixM2": 2386
-          },
-          {
-            "date": "2026-04-08",
-            "adresse": "2 RUE BRANDA",
-            "surface": 107,
-            "prix": 310000,
-            "prixM2": 2885
-          },
-          {
-            "date": "2026-03-10",
-            "adresse": "38 RUE YVES COLLET",
-            "surface": 134,
-            "prix": 229000,
-            "prixM2": 1705
-          },
-          {
-            "date": "2026-02-25",
-            "adresse": "46 BD GAMBETTA",
-            "surface": 137,
-            "prix": 298000,
-            "prixM2": 2170
-          },
           {
             "date": "2026-02-20",
             "adresse": "14 RUE BRANDA",
             "surface": 115,
             "prix": 340000,
             "prixM2": 2954
+          },
+          {
+            "date": "2026-01-29",
+            "adresse": "46 RUE DU CHATEAU",
+            "surface": 117,
+            "prix": 275000,
+            "prixM2": 2350
+          },
+          {
+            "date": "2026-06-04",
+            "adresse": "26 RUE D AIGUILLON",
+            "surface": 101,
+            "prix": 128990,
+            "prixM2": 1277
+          },
+          {
+            "date": "2026-05-20",
+            "adresse": "5 RUE BENJAMIN DELESSERT",
+            "surface": 100,
+            "prix": 300000,
+            "prixM2": 2990
+          },
+          {
+            "date": "2026-05-07",
+            "adresse": "5 RUE JEAN MACE",
+            "surface": 110,
+            "prix": 256000,
+            "prixM2": 2327
           }
         ]
       },
@@ -2396,30 +2396,35 @@
           "dateTs": 1796559579084,
           "price": "319 900 €",
           "priceVal": 319900
+        },
+        {
+          "date": "29 décembre 2026",
+          "dateTs": 1798542084039,
+          "price": "336 000 €",
+          "priceVal": 336000
         }
       ],
-      "score": 6.8,
+      "score": 8.8,
       "status": "Vendu ou retiré de la vente",
-      "location": "Brest",
-      "quartier": "Branda",
-      "tier": 2,
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "quartier": "Triangle d'Or",
+      "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3150523582",
       "type": "Appartement",
-      "surface": "122 m²",
-      "surfaceVal": 122,
+      "surface": "119 m²",
+      "surfaceVal": 119,
       "pieces": "5 pièces",
-      "prestations": "Double vitrage Fenêtre PVC Fenêtres coulissantes Abri de voiture",
+      "prestations": "Chambres: 3 ch.",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
-        "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
         "Bonus qualité : rénové (+0.5)"
       ],
       "hasScreenshot": true,
-      "description": "En plein coeur de Brest, sur la très recherchée Place de la Liberté, découvrez ce superbe appartement T5 de 116 m² habitables, offrant de beaux volumes, une excellente luminosité et un état d'entretien irréprochable.\n\nDès l'entrée, vous serez séduits par ses généreux espaces de vie et par son séjour baigné de lumière, bénéficiant d'une vue particulièrement agréable et dégagée sur les arbres, un véritable privilège en plein centre-ville.\n\nL'un de ses principaux atouts est qu'il ne nécessite aucun travaux. Les propriétaires ont réalisé de nombreuses rénovations ces dernières années : cuisine récente, salle de bains rénovée, peintures, électricité, chaudière gaz remplacée en 2021 et double vitrage. Vous pourrez vous installer immédiatement.\n\nL'appartement se compose d'un vaste séjour, d'une cuisine indépendante entièrement aménagée et équipée, de trois grandes chambres, d'une salle de bains, d'un WC indépendant, d'une loggia ainsi que d'une cave privative d'environ 12 m².\n\nVous apprécierez également le charme de l'ancien avec ses belles hauteurs sous plafond et ses volumes généreux. Sous la moquette actuelle se trouve un parquet massif d'origine, parfaitement conservé, qui pourra facilement être remis en valeur selon les envies des futurs propriétaires.\n\nSitué dans un immeuble de caractère avec ascenseur, cet appartement bénéficie d'un emplacement privilégié, à proximité immédiate des commerces, des transports, des écoles et de toutes les commodités du centre-ville.\n\nLa copropriété est bien entretenue et les principaux travaux de l'appartement ont déjà été réalisés, permettant aux futurs acquéreurs de profiter immédiatement des lieux sans prévoir de budget supplémentaire.\n\nSurface habitable : 116 m²\n\nSurface utile : environ 131,5 m² (loggia et cave comprises)\n\nDPE : C\n\nCharges de copropriété : environ 133 € par mois (hors travaux)\n\nTaxe foncière : 1 692 €\n\nUn bien rare sur le marché brestois, idéal pour une famille ou toute personne recherchant un appartement spacieux, lumineux, sans travaux, bénéficiant d'un ascenseur et d'un cadre de vie privilégié en plein coeur de Brest.\n\nLe bien est soumis au statut de la copropriété.\nHonoraires de 3.19 % TTC inclus à la charge de l'acquéreur (310 000 € hors honoraires)\nVotre agent commercial 3G IMMO sur place EI - Marc JONCOURT inscrit au RSAC de BREST n° 904 985 876\nSelon l'article L.561.5 du Code Monétaire et Financier, pour l'organisation de la visite, la présentation d'une pièce d'identité vous sera demandée.\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 970 € et 1 370 € par an. Prix moyens des énergies indexés sur l'année 2023 (abonnements compris)\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
+      "description": "Appartement 5 pièces 119 m²\n\nBREST Centre Gare\n500m de la Gare\nDans une copropriété avec ascenseur\nAu 5è étage\nBel appartement de 120m2 avec hauts plafonds et beaux parquets sur Dalle béton\n\nComposé d'un bel espace hall d'entrée, des rangements\nUn spacieux séjour et salon de 36m2 avec portes fenêtres exposés Sud-Ouest et une vue mer\nune cuisine avec loggia\n3 grandes chambres : 11 / 14 et 17m2\nsalle d'eau (douche) avec fenêtre\n\nChauffage Gaz individuel (2005) - Fenêtres PVC\nAccès immeuble : vigik, porte automatisée, interphone\nLocal vélo - cave individuelle\nFonciers 2026: 1630€\n\nSurfaces : 119.09m2 + cave individuelle\nImpôts fonciers : 1631€ dont TOM 172€\n\nPrix du bien honoraires inclus :  346 500€ (dont Honoraires: 16 500€ ttc - inclus charge Acquéreur)\n\nBien soumis à la copropriété : 14 appartements\nCharges de copropriété : (hors consommation d'eau) 1412€/an (ascenseur, assurances, espaces verts, syndic pro, entretien des communs) soit 117€/mois\nPas de procédure en cours signalé par le syndic\n\nConsommation énergétique : C 136kWh/an².an - Emission gaz à effet de serre : C 29kgCO2/m².an - Energie finale: 137kwh/m2/an\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1510€ et 2080€ par an. Prix moyens des énergies indexés sur l'année [2023] (abonnements compris)\n\n« Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr »\n\nSurface : 119 m²\n\nA propos de la copropriété :\nPas de procédure en cours\nNombre de lots : 14\nDate de réalisation du diagnostic énergétique : 17/11/2025\n\nConsommation énergie primaire : 136 kWh/m²/an\nConsommation énergie finale : 132.00 kWh/m²/an\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : entre 1 510 € et 2 080 € sur les années 2021, 2022 et 2023 (abonnements compris).\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
     },
     {
       "folder": "leboncoin_3172038629",
@@ -3103,8 +3108,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "4 novembre 2026 à 11h18",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -3189,8 +3194,8 @@
       "pieces": "6 pièces",
       "prestations": "Ascenseur, parkings privatifs souterrains, cave",
       "dateFirst": "18 juillet 2026 à 21h15",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3988,8 +3993,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 2 ch.",
       "dateFirst": "23 septembre 2026 à 21h00",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4157,8 +4162,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 2 ch.",
       "dateFirst": "30 septembre 2026 à 21h34",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4515,8 +4520,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "29 décembre 2026 à 10h03",
-      "dateVal": 1798534980000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -5761,8 +5766,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -5847,8 +5852,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -5933,8 +5938,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 12h01",
+      "dateVal": 1798542060000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
