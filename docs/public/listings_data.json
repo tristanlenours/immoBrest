@@ -6051,7 +6051,7 @@
           "priceVal": 0
         }
       ],
-      "score": 6,
+      "score": 7,
       "status": "Sas d'attente",
       "location": "BREST",
       "quartier": "Siam",
@@ -6066,9 +6066,9 @@
       "dateLast": "29 décembre 2026 à 10h03",
       "dateVal": 1798534980000,
       "maluses": [
-        "Pas dernier étage (-1)",
-        "Pas seul à l'étage (-1)",
-        "Pas de terrasse/jardin (-2)",
+        "Pas dernier étage (-0.75)",
+        "Pas seul à l'étage (-0.75)",
+        "Pas de terrasse/jardin (-1.5)",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": false,
