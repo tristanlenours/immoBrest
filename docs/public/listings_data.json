@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -161,8 +161,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: Trois",
       "dateFirst": "15 décembre 2026 à 20h37",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -2029,6 +2029,18 @@
           "dateTs": 1798448568970,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "29 décembre 2026",
+          "dateTs": 1798535004775,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "29 décembre 2026",
+          "dateTs": 1798535009599,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -2043,8 +2055,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3510,8 +3522,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3688,8 +3700,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "28 décembre 2026 à 10h02",
-      "dateVal": 1798448520000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4503,8 +4515,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -6020,5 +6032,47 @@
       "description": "Nouveauté Luxior. En plein coeur de Brest, à deux pas de la place de la Liberté, découvrez ce superbe appartement de 126 m² entièrement rénové, situé au 4e étage avec ascenseur et seul sur son palier. Dès l'entrée, il séduit par ses volumes remarquables, sa luminosité et la qualité de ses prestations. La pièce maîtresse : près de 58 m² de pièce de vie, avec une cuisine ouverte entièrement équipée et parfaitement intégrée à l'ensemble. Un espace généreux et chaleureux, prolongé par une arrière-cuisine et une buanderie. La partie nuit offre trois belles chambres, de nombreux rangements et menuiseries sur mesure, ainsi qu'une salle de bains avec baignoire et douche. Décoration aboutie, belles finitions, double vitrage, dalle béton, cave : un appartement clé en main où chaque détail a été pensé pour conjuguer esthétique, confort et fonctionnalité. Un bien rare en centre-ville, aussi agréable à vivre qu'à regarder. REFERENCE LUXIOR IMMOBILIER 26657BH (4.05 % honoraires TTC à la charge de l'acquéreur.) Copropriété de 6 lots – dont 5 lots habitation. (Pas de procédure en cours).Charges annuelles : 1800 euros."
     }
   ],
-  "sas_listings": []
+  "sas_listings": [
+    {
+      "folder": "luxior_bureaux-a-louer-brest-centre-ville-siam-3",
+      "ref": "A20261229",
+      "isSas": true,
+      "source": "Luxior",
+      "title": "Local professionnel 130 m² Siam",
+      "price": "Prix sur demande",
+      "priceVal": 0,
+      "prixM2": 0,
+      "dvfComparison": null,
+      "priceHistory": [
+        {
+          "date": "29 décembre 2026",
+          "dateTs": 1798535009115,
+          "price": "Prix sur demande",
+          "priceVal": 0
+        }
+      ],
+      "score": 6,
+      "status": "Sas d'attente",
+      "location": "BREST",
+      "quartier": "Siam",
+      "tier": 1,
+      "url": "https://luxior-immobilier.com/bien/bureaux-a-louer-brest-centre-ville-siam-3/",
+      "type": "Local professionnel",
+      "surface": "130 m²",
+      "surfaceVal": 130,
+      "pieces": "Non spécifié",
+      "prestations": "Chambres: , Garage: , Cave: ",
+      "dateFirst": "29 décembre 2026 à 10h03",
+      "dateLast": "29 décembre 2026 à 10h03",
+      "dateVal": 1798534980000,
+      "maluses": [
+        "Pas dernier étage (-1)",
+        "Pas seul à l'étage (-1)",
+        "Pas de terrasse/jardin (-2)",
+        "Bonus qualité (+0.0)"
+      ],
+      "hasScreenshot": false,
+      "description": "Brest centre, rue de Siam, à proximité immédiate du tram ALOUER plateau de bureaux en duplex d&rsquo;environ 130 m² avec ascenseur composé de 5 bureaux au 4ème et 3 bureaux et 1 salle de réunion au 5ème étage, très lumineux accessible par escalier (non PMR) et ascenseur. Loyer mensuel HT :1550 euros, honoraires d&rsquo;agence 5580 euros ttc en sus Charges annuelles : 5500 euros (Taxe foncière incluse) Gare SNCF à 5mn, bus, tramway REFERENCE LUXIOR : 26535YP"
+    }
+  ]
 }
