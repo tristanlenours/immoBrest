@@ -76,7 +76,7 @@ Brest centre, rue de Siam, à proximité immédiate du tram ALOUER plateau de bu
 
 * **Prestations supplémentaires** : Chambres: , Garage: , Cave: 
 * **Date de première vue** : 29 décembre 2026 à 10h03
-* **Dernière vue** : 29 décembre 2026 à 10h03
+* **Dernière vue** : 30 décembre 2026 à 10h03
 
 
 
