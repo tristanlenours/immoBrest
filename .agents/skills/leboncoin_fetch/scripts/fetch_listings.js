@@ -627,13 +627,13 @@ async function scrapeHenry() {
 // - locations=Brest_29200 (sans rayon 5 km) évite de charger les communes limitrophes hors Brest.
 // - real_estate_type peut être découpé en deux passes : maisons (1) ou appartements (2), ou les deux (1,2).
 // - mode=full : prix 250-600 k€ (pour revoir les biens suivis passés sous 300 k€) sur toutes les pages.
-// - mode=recent : prix 300-600 k€, 1 à 2 pages les plus récentes (triées par date), arrêt dès que tout est connu.
+// - mode=recent : prix 300-600 k€, 1 page la plus récente (35 annonces triées par date) par défaut pour éviter les CAPTCHA DataDome sur la page 2.
 function buildLeboncoinSearchUrl(realEstateType = 'all', { priceMin = 250000, priceMax = 600000 } = {}) {
   const typeParam = realEstateType === 'maisons' ? '1' : realEstateType === 'appartements' ? '2' : '1%2C2';
   return `https://www.leboncoin.fr/recherche?category=9&locations=Brest_29200&price=${priceMin}-${priceMax}&square=85-150&immo_sell_type=old&real_estate_type=${typeParam}&owner_type=all&sort=time&order=desc`;
 }
 const LEBONCOIN_MAX_PAGES = 10;
-const LEBONCOIN_RECENT_MAX_PAGES = Number(process.env.LEBONCOIN_RECENT_MAX_PAGES) || 2;
+const LEBONCOIN_RECENT_MAX_PAGES = Number(process.env.LEBONCOIN_RECENT_MAX_PAGES) || 1;
 const LEBONCOIN_PAGE_SIZE = 35;
 
 // Rythme modéré et bornes de sécurité pour éviter de solliciter Leboncoin trop rapidement.
@@ -730,6 +730,34 @@ async function openLeboncoinCdp(target, timeoutMs = CDP_TIMEOUT_MS) {
   }
 }
 
+const leboncoinAdIdOf = url => (/leboncoin\.fr\/.*?\/(\d+)(?:\.htm)?\/?(?:[?#].*)?$/.exec(String(url || '')) || [])[1] || null;
+
+// Annonce Leboncoin -> bien déjà connu, par n'importe lequel de ses liens : un bien vendu par plusieurs
+// agences a plusieurs annonces Leboncoin. Même priorité que ListingStore.findDuplicate : un bien gardé
+// passe avant la fiche d'origine du lien, qui peut être en corbeille.
+function indexLeboncoinLinks(rows) {
+  const priority = { approved: 0, sas: 1, rejected: 2 };
+  const index = new Map();
+  for (const row of [...rows].sort((a, b) => priority[a.review_status] - priority[b.review_status])) {
+    for (const url of Object.values(linksFromRow(row))) {
+      const adId = leboncoinAdIdOf(url);
+      if (adId && !index.has(adId)) index.set(adId, row);
+    }
+  }
+  return index;
+}
+
+// Prix à retenir pour un bien revu par un lien secondaire. Chaque agence affiche le sien : celui de
+// l'annonce principale fait foi, sinon le prix du bien alternerait d'un relevé à l'autre. Le prix d'un
+// lien secondaire n'est repris que si un relevé complet montre que l'annonce principale a disparu.
+function linkedAdPrice(known, runPrices, completeRun) {
+  const mainId = leboncoinAdIdOf(known.url);
+  if (runPrices.has(mainId)) return runPrices.get(mainId);
+  if (!completeRun) return known.price;
+  const prices = Object.values(linksFromRow(known)).map(leboncoinAdIdOf).filter(id => runPrices.has(id)).map(id => runPrices.get(id));
+  return prices.length === 0 || prices.includes(known.price) ? known.price : prices[0];
+}
+
 async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateType = 'all', mode = 'full', priceMin = null, priceMax = null, maxPagesLimit = null } = {}) {
   const isRecent = mode === 'recent';
   const effPriceMin = priceMin ?? (isRecent ? 300000 : 250000);
@@ -740,6 +768,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
   const searchUrl = buildLeboncoinSearchUrl(realEstateType, { priceMin: effPriceMin, priceMax: effPriceMax });
   console.log(`--- SCRAPING LEBONCOIN (type: ${realEstateType}, mode: ${mode}, prix: ${effPriceMin}-${effPriceMax} €, maxPages: ${effMaxPages}) ---`);
   const filteredCache = loadFilteredCache();
+  const linkIndex = indexLeboncoinLinks(store.all());
   const recheckCutoff = Date.now() - FILTERED_RECHECK_DAYS * 86400000;
   let detailOpened = 0;
   let filteredFromCache = 0;
@@ -915,10 +944,11 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
           const listingId = `leboncoin_${adId}`;
           const adPrice = (ad.price && ad.price.length > 0) ? ad.price[0] : null;
           const priceKey = adPrice ? adPrice.toString() : 'sur_demande';
-          const known = store.get(listingId);
+          const known = linkIndex.get(String(adId)) || store.get(listingId);
+          const isLinkedAd = known && leboncoinAdIdOf(known.url) !== String(adId);
           const snippet = filteredSnippetKey(ad.subject, ad.body);
           const cached = known ? null : filteredCache[listingId];
-          const isKnownSamePrice = known && (known.review_status === 'rejected' || known.price === (adPrice !== null ? Number(adPrice) : null));
+          const isKnownSamePrice = known && (known.review_status === 'rejected' || isLinkedAd || known.price === (adPrice !== null ? Number(adPrice) : null));
           const isCachedSame = cached && cached.price === priceKey
             && (cached.snippet ? cached.snippet === snippet : cached.index_date === (ad.index_date || null))
             && Date.parse(cached.checked_at) >= recheckCutoff;
@@ -949,6 +979,8 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
   console.log(`Extracted a total of ${allAds.length} unique ads from search results.`);
   
   const results = [];
+  const runPrices = new Map(allAds.map(({ ad }) => [String(ad.list_id), ad.price?.length > 0 ? Number(ad.price[0]) : null]));
+  const completeRun = !blocked && !skipSoldDetection;
   
   for (const item of allAds) {
     const url = item.url;
@@ -960,7 +992,7 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
     
     const sourceKey = 'leboncoin';
     const listingId = `${sourceKey}_${adId}`;
-    const known = store.get(listingId);
+    const known = linkIndex.get(String(adId)) || store.get(listingId);
     if (known && known.review_status === 'rejected') {
       console.log(`[SKIPPED - TRASHED] ${listingId} is in corbeille`);
       await touchRejected(known);
@@ -992,6 +1024,30 @@ async function scrapeLeboncoin(lastSearchTime = 0, dryRun = false, { realEstateT
     const searchBody = typeof ad.body === 'string' ? ad.body.trim() : '';
 
     const priceMatches = !!known && known.price === (adPrice !== null ? Number(adPrice) : null);
+
+    // Autre annonce Leboncoin d'un bien déjà suivi : rien à relire, on note seulement qu'il est en ligne.
+    if (known && leboncoinAdIdOf(known.url) !== String(adId)) {
+      const linkedPrice = linkedAdPrice(known, runPrices, completeRun);
+      console.log(`[SKIPPED DETAIL - LINKED] ${ad.subject} (${priceKey} €) | Autre lien de ${known.id}, prix retenu : ${linkedPrice ?? 'sur demande'}.`);
+      results.push({
+        source: 'Leboncoin',
+        url,
+        photos: photosFromLeboncoinAd(ad),
+        title: ad.subject,
+        price: formatPrice(linkedPrice),
+        location: city,
+        description: known.description || searchBody,
+        type: known.type || searchType,
+        publicationDate: null,
+        specs: {
+          surface: known.surface ? `${known.surface} m²` : surfaceStr,
+          pieces: known.pieces ? String(known.pieces) : pieces,
+          floor,
+          prestations: bedrooms
+        }
+      });
+      continue;
+    }
 
     // Annonce déjà suivie au même prix : inutile d'ouvrir la fiche, même si l'agence a remonté l'annonce (index_date).
     if (known && priceMatches) {
@@ -2973,6 +3029,7 @@ module.exports = {
   duplicateSuspicion,
   flagDuplicateSuspects,
   saveOrUpdateProperty,
+  scrapeLeboncoin,
   useStore(nextStore) {
     store = nextStore;
   }
