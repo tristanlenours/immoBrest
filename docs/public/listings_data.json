@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1295,8 +1295,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Pas de terrasse/jardin (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -2053,6 +2053,18 @@
           "dateTs": 1798621397247,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "31 décembre 2026",
+          "dateTs": 1798707807524,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "31 décembre 2026",
+          "dateTs": 1798707812001,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -2067,8 +2079,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3540,8 +3552,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3718,8 +3730,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "30 décembre 2026 à 10h03",
-      "dateVal": 1798621380000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4092,8 +4104,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -4533,8 +4545,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4625,8 +4637,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3, Exposition: Sud Est, Garage: 1",
       "dateFirst": "7 septembre 2026 à 21h33",
-      "dateLast": "24 décembre 2026 à 10h07",
-      "dateVal": 1798103220000,
+      "dateLast": "31 décembre 2026 à 10h03",
+      "dateVal": 1798707780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Malus surface (> 130m²) (-1.0)",
