@@ -1,5 +1,5 @@
 {
-  "last_update": "28 décembre 2026 à 12h08",
+  "last_update": "31 décembre 2026 à 12h02",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -1410,8 +1410,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -1429,13 +1429,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 119 m² Triangle d'Or avec deux balcons, seul à l'étage",
-      "price": "336 900 €",
-      "priceVal": 336900,
-      "prixM2": 2832,
+      "price": "309 900 €",
+      "priceVal": 309900,
+      "prixM2": 2605,
       "dvfComparison": {
-        "prixM2": 2832,
+        "prixM2": 2605,
         "medianM2": 2763,
-        "diffPct": 2,
+        "diffPct": -6,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -2065,11 +2065,17 @@
           "dateTs": 1798707812001,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "31 décembre 2026",
+          "dateTs": 1798714955040,
+          "price": "309 900 €",
+          "priceVal": 309900
         }
       ],
       "score": 7.9,
       "status": "Actif",
-      "location": "Brest - BRANDA",
+      "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3167557505",
@@ -2077,10 +2083,10 @@
       "surface": "118.95 m²",
       "surfaceVal": 118.95,
       "pieces": "5 pièces",
-      "prestations": "Chambres: 3",
+      "prestations": "Chambres: 3 ch.",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -2163,8 +2169,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2335,8 +2341,8 @@
       "pieces": "7 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2440,8 +2446,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "22 juin 2026 à 00h02",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2762,8 +2768,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas de terrasse/jardin (-1.5)",
         "Pas de parking/garage (-1.5)",
@@ -2930,8 +2936,8 @@
       "pieces": "6 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 21h46",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -2948,18 +2954,32 @@
       "ref": "A20260621-4",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Appartement 114 m² Triangle d'Or avec palier privatif",
-      "price": "317 000 €",
-      "priceVal": 317000,
-      "prixM2": 2781,
+      "title": "Appartement 117 m² Triangle d'Or avec palier privatif",
+      "price": "310 000 €",
+      "priceVal": 310000,
+      "prixM2": 2650,
       "dvfComparison": {
-        "prixM2": 2781,
+        "prixM2": 2650,
         "medianM2": 2763,
-        "diffPct": 1,
+        "diffPct": -4,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
         "comparables": [
+          {
+            "date": "2026-02-20",
+            "adresse": "14 RUE BRANDA",
+            "surface": 115,
+            "prix": 340000,
+            "prixM2": 2954
+          },
+          {
+            "date": "2026-01-29",
+            "adresse": "46 RUE DU CHATEAU",
+            "surface": 117,
+            "prix": 275000,
+            "prixM2": 2350
+          },
           {
             "date": "2026-06-04",
             "adresse": "26 RUE D AIGUILLON",
@@ -2980,20 +3000,6 @@
             "surface": 110,
             "prix": 256000,
             "prixM2": 2327
-          },
-          {
-            "date": "2026-05-04",
-            "adresse": "63 RUE DE LYON",
-            "surface": 99,
-            "prix": 370000,
-            "prixM2": 3737
-          },
-          {
-            "date": "2026-04-08",
-            "adresse": "2 RUE BRANDA",
-            "surface": 107,
-            "prix": 310000,
-            "prixM2": 2885
           }
         ]
       },
@@ -3009,31 +3015,35 @@
           "dateTs": 1795338439858,
           "price": "317 000 €",
           "priceVal": 317000
+        },
+        {
+          "date": "31 décembre 2026",
+          "dateTs": 1798714954317,
+          "price": "310 000 €",
+          "priceVal": 310000
         }
       ],
-      "score": 5.9,
+      "score": 8.1,
       "status": "Vendu ou retiré de la vente",
       "location": "Brest 29200 Centre-ville - Triangle d'Or",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3193625225",
       "type": "Appartement",
-      "surface": "114 m²",
-      "surfaceVal": 114,
-      "pieces": "4 pièces",
+      "surface": "117 m²",
+      "surfaceVal": 117,
+      "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "21 juin 2026 à 23h28",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
-        "Pas de terrasse/jardin (-1.5)",
-        "Pas d'ascenseur (-0.75)",
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
       ],
       "hasScreenshot": true,
-      "description": "BREST CENTRE ST LOUIS\n\nAu coeur du triangle d'or , au deuxième étage seul sur le palier d'une petite copropriété de 3 appartements, vaste appartement  de 114m² en parfait état. Cet appartement se compose : d'une vaste pièce de vie de 45 m² avec  cuisine ouverte aménagée et équipée (four, plaques, hotte, réfrigérateur, lave-vaisselle), d'un dégagement avec placards,  de 3 chambres spacieuses de 11, 15 et 22m² (dont 2 avec placards), salle de bain, wc. Pour les amoureux du centre ville. EXCLUSIVITE IROISE (3.93 % honoraires TTC à la charge de l'acquéreur.)\nRéférence annonce : 4738\nDate de réalisation du diagnostic : 25/10/2018\nLe prix indiqué comprend les honoraires à la charge de l'acquéreur : 3,93% TTC du prix du bien hors honoraires\nPrix hors honoraires : 305 000 €\n\nA propos de la copropriété :\nPas de procédure en cours\nCharges prévisionnelles annuelles : 1091 €\n\nMontant estimé des dépenses annuelles d'énergie pour un usage standard : 1214 € par an. Prix moyens des énergies indexés sur l'année Non communiqué (abonnements compris)"
+      "description": "A vendre 310K€ sur Brest (Finistère-29)\n Situé au cœur du centre-ville dans le triangle d'Or – 2ème étage avec ascenseur.\nAu sein d’un immeuble bourgeois bien entretenu, cet appartement spacieux et lumineux offre une\nsurface généreuse de 117m² avec de belles hauteurs sous plafond, parquet vitrifié et marbre.\nSitué à proximité immédiate des commerces, transports, écoles, université et commodités, il se\ncompose d’une entrée spacieuse, d’un salon-séjour, couloir, cuisine aménagée de 2024 et équipée,\nloggia, 3 chambres, placard, salle de bain et WC indépendant. Cave de 18 m².\nCopropriété de 10 lots d’habitation, pas de procédure en cours.\nLes fenêtres sont en double vitrage -PVC, vitrage phonique dans les chambres et moquette\nthermique, chaudière individuelle au gaz (décembre 2021), radiateurs en fonte avec robinet\nthermostatique, garde-corps rénovés (décembre 2025).\nCe logement est adapté pour une famille et toutes professions libérales.\nAgence s’abstenir - Vente de particulier à particulier"
     },
     {
       "folder": "leboncoin_3206752663",
@@ -3133,8 +3143,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "4 novembre 2026 à 11h18",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -3219,8 +3229,8 @@
       "pieces": "6 pièces",
       "prestations": "Ascenseur, parkings privatifs souterrains, cave",
       "dateFirst": "18 juillet 2026 à 21h15",
-      "dateLast": "29 décembre 2026 à 12h01",
-      "dateVal": 1798542060000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -3552,8 +3562,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4018,8 +4028,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 2 ch.",
       "dateFirst": "23 septembre 2026 à 21h00",
-      "dateLast": "29 décembre 2026 à 12h01",
-      "dateVal": 1798542060000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4187,8 +4197,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 2 ch.",
       "dateFirst": "30 septembre 2026 à 21h34",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas seul à l'étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4272,8 +4282,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "28 décembre 2026 à 12h08",
-      "dateVal": 1798456080000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Localisation : -4.0 Tiers 3",
         "Pas dernier étage (-0.75)",
@@ -4363,8 +4373,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "24 décembre 2026 à 12h08",
-      "dateVal": 1798110480000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -4545,8 +4555,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4808,8 +4818,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -5791,8 +5801,8 @@
       "pieces": "4 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -5877,8 +5887,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas seul à l'étage (-0.75)",
@@ -5963,8 +5973,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3 ch.",
       "dateFirst": "24 décembre 2026 à 12h08",
-      "dateLast": "30 décembre 2026 à 12h01",
-      "dateVal": 1798628460000,
+      "dateLast": "31 décembre 2026 à 12h02",
+      "dateVal": 1798714920000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
