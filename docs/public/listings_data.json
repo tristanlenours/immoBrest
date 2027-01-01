@@ -1,5 +1,5 @@
 {
-  "last_update": "31 décembre 2026 à 19h31",
+  "last_update": "1 janvier 2027 à 09h33",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1295,8 +1295,8 @@
       "pieces": "6 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Pas de terrasse/jardin (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -1429,13 +1429,13 @@
       "isSas": false,
       "source": "Leboncoin",
       "title": "Appartement 119 m² Triangle d'Or avec deux balcons, seul à l'étage",
-      "price": "309 900 €",
-      "priceVal": 309900,
-      "prixM2": 2605,
+      "price": "336 900 €",
+      "priceVal": 336900,
+      "prixM2": 2832,
       "dvfComparison": {
-        "prixM2": 2605,
+        "prixM2": 2832,
         "medianM2": 2763,
-        "diffPct": -6,
+        "diffPct": 2,
         "sampleCount": 182,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
@@ -2071,11 +2071,17 @@
           "dateTs": 1798714955040,
           "price": "309 900 €",
           "priceVal": 309900
+        },
+        {
+          "date": "1 janvier 2027",
+          "dateTs": 1798792410458,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
       "status": "Actif",
-      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "location": "Brest - BRANDA",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3167557505",
@@ -2083,10 +2089,10 @@
       "surface": "118.95 m²",
       "surfaceVal": 118.95,
       "pieces": "5 pièces",
-      "prestations": "Chambres: 3 ch.",
+      "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "31 décembre 2026 à 12h02",
-      "dateVal": 1798714920000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3563,8 +3569,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "31 décembre 2026 à 19h31",
-      "dateVal": 1798741860000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3741,8 +3747,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4115,8 +4121,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -4556,8 +4562,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "31 décembre 2026 à 12h02",
-      "dateVal": 1798714920000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4648,8 +4654,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3, Exposition: Sud Est, Garage: 1",
       "dateFirst": "7 septembre 2026 à 21h33",
-      "dateLast": "31 décembre 2026 à 10h03",
-      "dateVal": 1798707780000,
+      "dateLast": "1 janvier 2027 à 09h33",
+      "dateVal": 1798792380000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Malus surface (> 130m²) (-1.0)",
