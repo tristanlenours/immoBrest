@@ -1,5 +1,5 @@
 {
-  "last_update": "1 janvier 2027 à 19h31",
+  "last_update": "2 janvier 2027 à 09h33",
   "listings": [
     {
       "folder": "barraine_58615772",
@@ -75,8 +75,8 @@
       "pieces": "5 pièces",
       "prestations": "Non spécifiées",
       "dateFirst": "18 juillet 2026 à 23h57",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -809,8 +809,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre aluminium Volets roulants électriques Abri de voiture Accès PMR Ascenseur Fibre optique Vidéo surveillance Vidéophone",
       "dateFirst": "21 juin 2026 à 23h52",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -989,8 +989,8 @@
       "pieces": "4 pièces",
       "prestations": "Double vitrage Internet Digicode Fibre optique Local à vélo",
       "dateFirst": "14 octobre 2026 à 22h17",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de terrasse/jardin (-1.5)",
@@ -1088,8 +1088,8 @@
       "pieces": "5 pièces",
       "prestations": "Double vitrage Fenêtre PVC Internet Digicode Gardien Interphone Ascenseur",
       "dateFirst": "14 novembre 2026 à 13h27",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas seul à l'étage (-0.75)",
@@ -1190,25 +1190,18 @@
       "ref": "M20260718-6",
       "isSas": false,
       "source": "Leboncoin",
-      "title": "Maison 130 m² Triangle d'Or avec vue rade",
-      "price": "520 000 €",
-      "priceVal": 520000,
-      "prixM2": 4000,
+      "title": "Maison 117 m² Triangle d'Or avec vue rade",
+      "price": "359 000 €",
+      "priceVal": 359000,
+      "prixM2": 3068,
       "dvfComparison": {
-        "prixM2": 4000,
+        "prixM2": 3068,
         "medianM2": 2874,
-        "diffPct": 39,
+        "diffPct": 7,
         "sampleCount": 9,
         "scopeLabel": "Triangle d'Or",
         "yearsLabel": "2025–2026",
         "comparables": [
-          {
-            "date": "2026-05-28",
-            "adresse": "18 RUE DE LYON",
-            "surface": 136,
-            "prix": 220000,
-            "prixM2": 1618
-          },
           {
             "date": "2025-10-23",
             "adresse": "36 RUE YVES COLLET",
@@ -1229,6 +1222,13 @@
             "surface": 111,
             "prix": 348000,
             "prixM2": 3135
+          },
+          {
+            "date": "2026-05-28",
+            "adresse": "18 RUE DE LYON",
+            "surface": 136,
+            "prix": 220000,
+            "prixM2": 1618
           },
           {
             "date": "2025-12-12",
@@ -1281,30 +1281,34 @@
           "dateTs": 1798103250149,
           "price": "520 000 €",
           "priceVal": 520000
+        },
+        {
+          "date": "2 janvier 2027",
+          "dateTs": 1798878825004,
+          "price": "359 000 €",
+          "priceVal": 359000
         }
       ],
-      "score": 7.6,
+      "score": 9.5,
       "status": "Vendu ou retiré de la vente",
-      "location": "Brest 29200 Centre-ville - Triangle d'Or",
+      "location": "Brest 29200 Saint-Michel",
       "quartier": "Triangle d'Or",
       "tier": 1,
       "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3005528482",
       "type": "Maison",
-      "surface": "130 m²",
-      "surfaceVal": 130,
-      "pieces": "6 pièces",
+      "surface": "117 m²",
+      "surfaceVal": 117,
+      "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "18 juillet 2026 à 21h54",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
-        "Pas de terrasse/jardin (-0.75)",
-        "Pas de parking/garage (-1.13)",
         "Malus état (gros travaux) (-1.0)",
         "Bonus qualité : vue mer (+0.5)"
       ],
       "hasScreenshot": true,
-      "description": "Maison à vendre Brest CENTRE, situé dans un cadre exceptionnel avec une très jolie vue sur la rade, cette maison des années 30 vous propose un séjour double au rez-de chaussée, à l'étage, 2 chambres et une salle d'eau et 2 chambres au second et un bureau au troisième. Toiture et isolation des combles récentes, fenêtres PVC, Travaux à prévoir.\n\nUne annonce immobilière de notaire du site Immonot\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr"
+      "description": "FINISTERE - Brest (29200) - A VENDRE - MAISON DE CHARME DES ANNEES 30 DE 150 M² AVEC JARDIN CLOS ET GARAGE - 4 CHAMBRES - RENOVATION DE 2019  - VUE MER - RARE\n\n***** VIDEO EN LIGNE SUR LE SITE ICOMI FRANCE ***** BREST - GAMBETTA/SAINT MICHEL *****  En couple ou en famille à la recherche d'une maison de charme des années 30 ? Génial ! Cette pépite possède une espace de vie comprenant un salon séjour de 35 m² et une cuisine attenante très tendance. Les volumes sont bien sur amplifiées par la hauteur sous plafond.  A l'étage, les 4 chambres sont généreuses dont celle du 2nd étage de +30m² (usage actuelle salle de jeux). Le garage est très pratique et idéal pour votre voiture, motos, vélo. Le jardin clos de mur pourra accueillir sans souci votre SPA. A noter que le jardin possède une ouverture coté rue permettant un accès aisé pour du stationnement additionnel (1 à 2 voitures, camping car ou bateau). La rénovation date de 2019 et a été faite par des professionnels. Le charme est au rendez-vous dans cette maison historique d'avant guerre. Les services (commerces, écoles, administrations, transports) sont à proximité immédiate. L'accès à la Gare et au centre ville se fait à pied. SURFACES - utile 186m² - habitable 117m² - opérationnelle 134m² - référence 141m².. DPE : D (178) - GES : D (37) - Coût annuel d'énergie entre 1930€ et 2650€. Bien non soumis à la copropriété. Les honoraires sont à la charge de l'acheteur d'un montant de 17000 € soit 342000 € net vendeur (4.97%). Laissez-vous charmer par une visite. . Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques www.georisques.gouv.fr. Prix révisé à la baisse..  Réf.: 188752-314903 - ICOMI FRANCE IMMOBILIER  - MADEC ARNAUD - [Coordonnées masquées]  - [Coordonnées masquées] - Agent Commercial EI - RSAC BREST 442 450 607 -\nRéférence annonce : 314903\nDate de réalisation du diagnostic : 30/07/2025\nPrix hors honoraires : 342 000 €"
     },
     {
       "folder": "leboncoin_3060135944",
@@ -2077,6 +2081,18 @@
           "dateTs": 1798792410458,
           "price": "336 900 €",
           "priceVal": 336900
+        },
+        {
+          "date": "2 janvier 2027",
+          "dateTs": 1798878820633,
+          "price": "309 900 €",
+          "priceVal": 309900
+        },
+        {
+          "date": "2 janvier 2027",
+          "dateTs": 1798878825495,
+          "price": "336 900 €",
+          "priceVal": 336900
         }
       ],
       "score": 7.9,
@@ -2091,8 +2107,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 juin 2026 à 00h03",
-      "dateLast": "1 janvier 2027 à 19h31",
-      "dateVal": 1798828260000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Pas dernier étage (-1)",
         "Pas de parking/garage (-1.13)",
@@ -3569,8 +3585,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4",
       "dateFirst": "4 août 2026 à 23h11",
-      "dateLast": "1 janvier 2027 à 19h31",
-      "dateVal": 1798828260000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas seul à l'étage (-0.75)",
@@ -3747,8 +3763,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3",
       "dateFirst": "22 août 2026 à 11h28",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Pas dernier étage (-0.75)",
@@ -4121,8 +4137,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4 ch.",
       "dateFirst": "1 novembre 2026 à 10h53",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Pas de parking/garage (-1.13)",
         "Bonus qualité (+0.0)"
@@ -4562,8 +4578,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 4, Garage: 0, Cave: 1",
       "dateFirst": "8 octobre 2026 à 21h05",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Pas dernier étage (-0.75)",
         "Pas de parking/garage (-1.13)",
@@ -4654,8 +4670,8 @@
       "pieces": "5 pièces",
       "prestations": "Chambres: 3, Exposition: Sud Est, Garage: 1",
       "dateFirst": "7 septembre 2026 à 21h33",
-      "dateLast": "1 janvier 2027 à 09h33",
-      "dateVal": 1798792380000,
+      "dateLast": "2 janvier 2027 à 09h33",
+      "dateVal": 1798878780000,
       "maluses": [
         "Localisation : -2.0 Tiers 2",
         "Malus surface (> 130m²) (-1.0)",
